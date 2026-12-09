@@ -120,7 +120,8 @@ def campo(r: dict, *nomes: str) -> str:
 # --------------------------------------------------------------------------- montagem
 
 def esfera(nat_jur: str) -> str:
-    if nat_jur.startswith("1"):
+    # 1xxx = administração pública; 2011/2038/2054 = empresa pública, economia mista, consórcio
+    if nat_jur.startswith("1") or nat_jur in CONFIG.get("naturezas_publicas_extra", []):
         return "público"
     if nat_jur.startswith("3"):
         return "filantrópico"
@@ -167,7 +168,7 @@ def montar(uf: str, competencia: str | None) -> dict:
         cod = f"{str(r['TIPEQUIP']).zfill(2)}{str(r['CODEQUIP']).zfill(2)}"
         tipo = cod[:2]
         peso = destaque.get(cod, pesos.get(tipo, 0))
-        if peso <= 0:
+        if peso <= 0 or any(x in nomes_eq.get(cod, "").lower() for x in CONFIG.get("excluir_nomes", [])):
             continue
         e = estab.setdefault(r["CNES"], {
             "cnes": r["CNES"], "ibge": r["CODUFMUN"], "tp_unid": r["TP_UNID"],
@@ -180,7 +181,7 @@ def montar(uf: str, competencia: str | None) -> dict:
         it["existentes"] += q_ex
         it["em_uso"] += q_uso
         it["sus"] = it["sus"] or str(r.get("IND_SUS")) == "1"
-        e["pontos"] += peso * min(q_ex, 10) + CONFIG["bonus_por_parado"] * peso * max(q_ex - q_uso, 0)
+        e["pontos"] += peso * min(q_ex, 10) + CONFIG["bonus_por_parado"] * peso * min(max(q_ex - q_uso, 0), CONFIG.get("max_parados_por_equipamento", 5))
     log(f"{len(estab)} estabelecimentos com equipamentos do nicho")
 
     # Cadastro (nome, endereço, contatos)
@@ -230,6 +231,7 @@ def montar(uf: str, competencia: str | None) -> dict:
             "razao_social": campo(c, "NO_RAZAO_SOCIAL"),
             "tipo": tipos_unid.get(e["tp_unid"].zfill(2), e["tp_unid"]),
             "esfera": esf,
+            "natureza_juridica": e["nat_jur"] or campo(c, "CO_NATUREZA_JUR"),
             "segmento": segmento,
             "municipio": mun.title() if mun.isupper() else mun,
             "interior": interior,

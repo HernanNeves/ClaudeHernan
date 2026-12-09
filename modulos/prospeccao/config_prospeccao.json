@@ -3,10 +3,10 @@
  "pesos_por_tipo": {
   "01": 5,
   "02": 0,
-  "03": 1,
-  "04": 2,
-  "05": 2,
-  "06": 2,
+  "03": 0.5,
+  "04": 1,
+  "05": 1,
+  "06": 1,
   "07": 0.5,
   "08": 0,
   "09": 0
@@ -44,7 +44,12 @@
   "0135": 4,
   "0107": 3,
   "0125": 3,
-  "0677": 3
+  "0677": 3,
+  "0667": 0,
+  "0668": 0,
+  "0670": 0,
+  "0679": 0,
+  "0685": 0
  },
  "bonus_por_parado": 1.0,
  "bonus_segmento": {
@@ -57,5 +62,21 @@
  "ibge_capital": {
   "AM": "130260"
  },
- "app_abordagem": "https://claude.ai/artifact/1jwuZbWwCU9x5nERW4LP7o"
+ "app_abordagem": "https://claude.ai/artifact/1jwuZbWwCU9x5nERW4LP7o",
+ "excluir_nomes": [
+  "veiculo",
+  "caminhao",
+  "embarcacao",
+  "ambulancia",
+  "lancha",
+  "motocicleta",
+  "computador",
+  "impressora"
+ ],
+ "max_parados_por_equipamento": 5,
+ "naturezas_publicas_extra": [
+  "2011",
+  "2038",
+  "2054"
+ ]
 }
