@@ -52,4 +52,5 @@ jobs:
           git config user.email "radar-bot@users.noreply.github.com"
           git add radar.db docs
           git diff --cached --quiet || git commit -m "Histórico $(date -u +%Y-%m-%d)"
+          git pull --rebase -X theirs origin main || true
           git push

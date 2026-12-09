@@ -62,7 +62,7 @@ _ultimo_request = 0.0
 
 
 def http_get(url: str, params: dict | None = None, binario: bool = False,
-             intervalo: float = 5.0, tentativas: int = 4):
+             intervalo: float = 5.0, tentativas: int = 4, timeout: float = 90):
     """GET com limite de ritmo (a API do PNCP bloqueia ~15 chamadas rápidas).
 
     Retorna dict/list (JSON), bytes (binario=True) ou None quando não há registros (204).
@@ -80,7 +80,7 @@ def http_get(url: str, params: dict | None = None, binario: bool = False,
             "User-Agent": "radar-licitacoes/0.1",
         })
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 if resp.status == 204:
                     return None
                 dados = resp.read()
@@ -128,7 +128,7 @@ def paginar(url: str, params: dict, tamanho: int, max_paginas: int = 50):
 def paginar_tolerante(url: str, params: dict, tamanho: int, max_paginas: int = 10):
     pagina = 1
     while pagina <= max_paginas:
-        resp = http_get(url, {**params, "pagina": pagina, "tamanhoPagina": tamanho}, tentativas=2)
+        resp = http_get(url, {**params, "pagina": pagina, "tamanhoPagina": tamanho}, tentativas=2, timeout=40)
         if not resp:
             return
         registros = resp.get("data", []) if isinstance(resp, dict) else resp
