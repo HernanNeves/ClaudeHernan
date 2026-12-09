@@ -1,0 +1,15 @@
+name: diag-cnes (temporário)
+on:
+  push:
+    branches: [claude/project-thread-hesjwf]
+    paths: [.github/workflows/diag-cnes.yml, modulos/prospeccao/diag.py]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyreaddbc dbfread
+      - run: python modulos/prospeccao/diag.py
