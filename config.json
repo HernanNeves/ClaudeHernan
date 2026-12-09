@@ -3,31 +3,118 @@
     "nome": "PCM Serviços de Manutenção",
     "cidade_base": "Manaus/AM",
     "porte": "confirmar (provável ME/EPP)",
-    "especialidades": ["raio-x", "arco cirúrgico", "mamógrafo", "autoclave"],
+    "especialidades": [
+      "raio-x",
+      "arco cirúrgico",
+      "mamógrafo",
+      "autoclave"
+    ],
     "atende_interior": true,
     "observacoes": "Empresa aberta em 2025. Preencher: certidões em dia, atestados disponíveis, registro em conselho, regime tributário."
   },
-  "ufs": ["AM"],
-  "modalidades_abertas": [6, 7, 8, 4, 12],
-  "modalidades_recentes": [8, 6],
+  "ufs": [
+    "AM"
+  ],
+  "modalidades_abertas": [
+    6,
+    7,
+    8,
+    4,
+    12
+  ],
+  "modalidades_recentes": [
+    8,
+    6
+  ],
   "dias_publicacao_recente": 10,
   "filtro": {
     "pontuacao_minima": 3,
-    "termos_fortes": ["engenharia clinica", "equipamentos medico-hospitalares", "equipamentos medico hospitalares",
-                       "equipamentos hospitalares", "equipamentos medicos", "equipamentos odonto-medico",
-                       "equipamentos de radiologia", "equipamentos de diagnostico por imagem"],
-    "servico": ["manutencao", "assistencia tecnica", "calibracao", "conserto", "reparo", "instalacao"],
-    "equipamentos": ["raio-x", "raio x", "raios x", "radiolog", "mamograf", "arco cirurgico", "arco em c",
-                     "autoclave", "esteriliza", "tomograf", "ultrassom", "ultrassonografia", "ressonancia",
-                     "monitor multiparametrico", "desfibrilador", "cardioversor", "ventilador pulmonar",
-                     "bisturi eletrico", "incubadora", "bomba de infusao", "eletrocardiograf", "hospitalar",
-                     "medico", "odontolog", "laboratori", "processadora de filmes", "digitalizador"],
-    "excluir": ["veiculo", "automotor", "ar condicionado", "ar-condicionado", "elevador", "predial",
-                "impressora", "informatica", "computador", "gerador de energia", "grupo gerador"]
+    "termos_fortes": [
+      "engenharia clinica",
+      "equipamentos medico-hospitalares",
+      "equipamentos medico hospitalares",
+      "equipamentos hospitalares",
+      "equipamentos medicos",
+      "equipamentos odontologicos",
+      "equipamentos odonto-medico",
+      "equipamentos laboratoriais",
+      "equipamentos de saude",
+      "equipamentos de radiologia",
+      "equipamentos de diagnostico por imagem"
+    ],
+    "servico": [
+      "manutencao",
+      "assistencia tecnica",
+      "calibracao",
+      "conserto",
+      "reparo",
+      "engenharia clinica"
+    ],
+    "equipamentos": [
+      "raio-x",
+      "raio x",
+      "raios x",
+      "radiolog",
+      "mamograf",
+      "arco cirurgico",
+      "arco em c",
+      "autoclave",
+      "esteriliza",
+      "tomograf",
+      "ultrassom",
+      "ultrassonografia",
+      "ressonancia",
+      "monitor multiparametrico",
+      "desfibrilador",
+      "cardioversor",
+      "ventilador pulmonar",
+      "bisturi eletrico",
+      "incubadora",
+      "bomba de infusao",
+      "eletrocardiograf",
+      "processadora de filmes",
+      "digitalizador"
+    ],
+    "excluir": [
+      "veiculo",
+      "automotor",
+      "ar condicionado",
+      "ar-condicionado",
+      "elevador",
+      "predial",
+      "impressora",
+      "informatica",
+      "computador",
+      "gerador de energia",
+      "grupo gerador",
+      "medicamento",
+      "veterinari",
+      "mobiliario",
+      "estruturas metalicas",
+      "material de consumo",
+      "limpeza"
+    ],
+    "termos_genericos": [
+      "hospitalar",
+      "medico",
+      "odontolog",
+      "laboratori"
+    ]
   },
   "historico": {
-    "ufs": ["AM", "PA", "RR", "RO", "AC", "AP"],
-    "modalidades": [6, 8, 4]
+    "ufs": [
+      "AM",
+      "PA",
+      "RR",
+      "RO",
+      "AC",
+      "AP"
+    ],
+    "modalidades": [
+      6,
+      8,
+      4
+    ]
   },
   "analise": {
     "modelo": "claude-opus-5-5",
@@ -35,5 +122,8 @@
     "limite_mb_documentos": 25,
     "meses_historico_orgao": 36
   },
-  "telegram": {"token": "", "chat_id": ""}
+  "telegram": {
+    "token": "",
+    "chat_id": ""
+  }
 }

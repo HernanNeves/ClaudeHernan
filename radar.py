@@ -125,6 +125,19 @@ def paginar(url: str, params: dict, tamanho: int, max_paginas: int = 50):
         pagina += 1
 
 
+def paginar_tolerante(url: str, params: dict, tamanho: int, max_paginas: int = 10):
+    pagina = 1
+    while pagina <= max_paginas:
+        resp = http_get(url, {**params, "pagina": pagina, "tamanhoPagina": tamanho}, tentativas=2)
+        if not resp:
+            return
+        registros = resp.get("data", []) if isinstance(resp, dict) else resp
+        yield from registros or []
+        if not registros or not (resp.get("paginasRestantes", 0) if isinstance(resp, dict) else 0):
+            return
+        pagina += 1
+
+
 # --------------------------------------------------------------------------- texto/filtro
 
 
@@ -143,14 +156,22 @@ def avaliar_objeto(texto: str, cfg: dict) -> tuple[int, list[str]]:
         if normalizar(termo) in t:
             return 0, [f"excluído por '{termo}'"]
     servico = [s for s in filtro["servico"] if normalizar(s) in t]
+    if not servico:
+        return 0, ["sem serviço de manutenção (provável compra)"]
     equip = [e for e in filtro["equipamentos"] if normalizar(e) in t]
+    generico = [e for e in filtro.get("termos_genericos", []) if normalizar(e) in t]
     forte = [f for f in filtro["termos_fortes"] if normalizar(f) in t]
     if forte:
         pontos += 3
         motivos += forte
-    if servico and equip:
+    if equip:
         pontos += 2 + min(len(equip), 3)
-        motivos += servico[:2] + equip[:3]
+        motivos += equip[:3]
+    elif generico:
+        pontos += 1
+        motivos += generico[:2]
+    if pontos:
+        motivos = servico[:2] + motivos
     return pontos, motivos
 
 
@@ -240,6 +261,11 @@ def comando_buscar(cfg: dict, analisar_top: int = 0, contexto_novos: bool = Fals
     hoje = dt.date.today()
     novos: list[dict] = []
     encontrados = 0
+    # Reaplica o filtro atual ao que já está no radar (o filtro pode ter sido ajustado).
+    for cid, obj in con.execute("SELECT id, objeto FROM contratacoes WHERE origem IN ('aberta','recente')").fetchall():
+        if avaliar_objeto(obj or "", cfg)[0] < cfg["filtro"]["pontuacao_minima"]:
+            con.execute("DELETE FROM contratacoes WHERE id=?", (cid,))
+    con.commit()
 
     def processar(r: dict, origem: str):
         nonlocal encontrados
@@ -431,9 +457,21 @@ def buscar_resultados(con: sqlite3.Connection, cid: str) -> None:
 # --------------------------------------------------------------------------- analisar
 
 
-def detalhar_contratacao(cid: str) -> dict:
+def detalhar_contratacao(cid: str, con: sqlite3.Connection | None = None) -> dict:
+    """Usa o registro salvo pelo radar; se não houver, tenta a API (o endpoint de detalhe mudou de endereço)."""
+    if con is not None:
+        row = con.execute("SELECT bruto FROM contratacoes WHERE id=?", (cid,)).fetchone()
+        if row and row[0]:
+            return json.loads(row[0])
     cnpj, ano, seq = partes_id(cid)
-    return http_get(f"{API_PNCP}/orgaos/{cnpj}/compras/{ano}/{seq}") or {}
+    for base in (f"{API_CONSULTA}/orgaos", f"{API_PNCP}/orgaos"):
+        try:
+            d = http_get(f"{base}/{cnpj}/compras/{ano}/{seq}", tentativas=2)
+            if isinstance(d, dict) and d.get("numeroControlePNCP"):
+                return d
+        except Exception as e:
+            print(f"  aviso: detalhe indisponível em {base}: {e}", file=sys.stderr)
+    return {}
 
 
 def baixar_documentos(cid: str, destino: Path, limite_mb: float) -> list[dict]:
@@ -475,15 +513,59 @@ def baixar_documentos(cid: str, destino: Path, limite_mb: float) -> list[dict]:
     return docs
 
 
+def compras_do_orgao(con: sqlite3.Connection, cnpj: str, meses: int, cfg: dict) -> list[dict]:
+    """Compras passadas do órgão no nicho (pregões e dispensas), com vencedores e preços."""
+    hoje = dt.date.today()
+    ini = hoje - dt.timedelta(days=30 * meses)
+    achados = []
+    while ini < hoje:
+        fim = min(ini + dt.timedelta(days=180), hoje)
+        for mod in cfg["historico"]["modalidades"]:
+            params = {"dataInicial": ini.strftime("%Y%m%d"), "dataFinal": fim.strftime("%Y%m%d"),
+                      "codigoModalidadeContratacao": mod, "cnpj": cnpj}
+            try:
+                for r in paginar(f"{API_CONSULTA}/contratacoes/publicacao", params, 50, max_paginas=10):
+                    if g(r.get("orgaoEntidade"), "cnpj") not in (None, cnpj):
+                        continue  # a API pode ignorar o filtro sem avisar
+                    pontos, motivos = avaliar_objeto(
+                        f"{r.get('objetoCompra', '')} {r.get('informacaoComplementar', '')}", cfg)
+                    if pontos >= cfg["filtro"]["pontuacao_minima"] and r.get("numeroControlePNCP"):
+                        salvar(con, registro_para_linha(r, pontos, motivos, "historico"))
+                        achados.append(r["numeroControlePNCP"])
+            except Exception as e:
+                print(f"  aviso: compras do órgão indisponíveis ({e})", file=sys.stderr)
+        con.commit()
+        ini = fim + dt.timedelta(days=1)
+    saida = []
+    for cid in dict.fromkeys(achados):
+        if not con.execute("SELECT 1 FROM resultados_buscados WHERE id=?", (cid,)).fetchone():
+            buscar_resultados(con, cid)
+        row = con.execute("SELECT objeto, modalidade, valor_estimado, valor_homologado, publicacao FROM contratacoes "
+                          "WHERE id=?", (cid,)).fetchone()
+        res = con.execute("SELECT descricao, valor_unit_estimado, valor_unit_homologado, valor_total_homologado, "
+                          "fornecedor, porte FROM resultados WHERE id=?", (cid,)).fetchall()
+        saida.append({"id": cid, "objeto": row[0], "modalidade": row[1], "valor_estimado": row[2],
+                      "valor_homologado": row[3], "publicacao": row[4],
+                      "resultados": [dict(zip(["item", "unit_estimado", "unit_homologado", "total_homologado",
+                                               "vencedor", "porte"], x)) for x in res]})
+    return saida
+
+
 def historico_orgao(cnpj: str, meses: int, cfg: dict) -> dict:
-    """Contratos do próprio órgão (todos, marcando os do nicho) e compras do nicho na base local."""
+    """Contratos do próprio órgão (todos, marcando os do nicho)."""
     hoje = dt.date.today()
     contratos = []
     ini = hoje - dt.timedelta(days=30 * meses)
-    while ini < hoje:
+    indisponivel = None
+    while ini < hoje and not indisponivel:
         fim = min(ini + dt.timedelta(days=365), hoje)
         params = {"dataInicial": ini.strftime("%Y%m%d"), "dataFinal": fim.strftime("%Y%m%d"), "cnpjOrgao": cnpj}
-        for c in paginar(f"{API_CONSULTA}/contratos", params, 100, max_paginas=10):
+        try:
+            pagina = list(paginar_tolerante(f"{API_CONSULTA}/contratos", params, 100, max_paginas=10))
+        except Exception as e:
+            indisponivel = f"consulta de contratos do PNCP indisponível: {e}"
+            break
+        for c in pagina:
             # A API pode ignorar filtros sem avisar: confere o CNPJ do órgão no próprio registro.
             if g(c.get("orgaoEntidade"), "cnpj") not in (None, cnpj):
                 continue
@@ -496,7 +578,7 @@ def historico_orgao(cnpj: str, meses: int, cfg: dict) -> dict:
             })
         ini = fim + dt.timedelta(days=1)
     nicho = [c for c in contratos if c["do_nicho"]]
-    return {"contratos_do_nicho": nicho,
+    return {"contratos_do_nicho": nicho, "aviso": indisponivel,
             "total_contratos_periodo": len(contratos),
             "fornecedores_frequentes_do_orgao": contar([c["fornecedor"] for c in contratos])[:10]}
 
@@ -584,10 +666,12 @@ def comando_analisar(cfg: dict, cid: str, sem_ia: bool = False, so_contexto: boo
     con = abrir_db()
     cnpj, ano, seq = partes_id(cid)
     print(f"Analisando {cid}...")
-    detalhe = detalhar_contratacao(cid)
+    detalhe = detalhar_contratacao(cid, con)
     linha = registro_para_linha(detalhe, *avaliar_objeto(detalhe.get("objetoCompra", ""), cfg), "analisada") \
         if detalhe else None
     if linha:
+        linha.pop("origem")  # mantém a origem que o radar registrou
+        linha["origem"] = (con.execute("SELECT origem FROM contratacoes WHERE id=?", (cid,)).fetchone() or ["analisada"])[0]
         salvar(con, linha)
         con.commit()
     alvo = linha or {"id": cid, "cnpj": cnpj}
@@ -598,6 +682,8 @@ def comando_analisar(cfg: dict, cid: str, sem_ia: bool = False, so_contexto: boo
     docs = [] if so_contexto else baixar_documentos(cid, pasta, cfg["analise"]["limite_mb_documentos"])
     print("  histórico do órgão...")
     hist_orgao = historico_orgao(cnpj, cfg["analise"]["meses_historico_orgao"], cfg)
+    hist_orgao["compras_do_nicho_com_resultados"] = compras_do_orgao(
+        con, cnpj, cfg["analise"]["meses_historico_orgao"], cfg)
     print("  histórico de órgãos semelhantes...")
     hist_sem = historico_semelhantes(con, alvo, cfg)
     con.close()
