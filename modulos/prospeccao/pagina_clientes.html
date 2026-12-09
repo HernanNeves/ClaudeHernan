@@ -3,17 +3,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Clientes para prospectar</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--mute:light-dark(#5b5f66,#9db3a7);--line:light-dark(#e3e6e4,#1f3a2c);--green:#00a862;--warn:light-dark(#b3261e,#ff8a80)}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-header{background:var(--green);color:#04150c;padding:32px max(5vw,16px)}h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05}
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f7,#07130d);--card:light-dark(#fff,#0d1f16);--ink:light-dark(#0b0b10,#e9f5ee);--mute:light-dark(#5b5f66,#9db3a7);--line:light-dark(#e2e7e4,#1f3a2c);--green:#00a862;--warn:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+header{background:var(--green);color:#04150c;padding:32px max(5vw,16px)}h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600}h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05}
 header p{margin:10px 0 0;max-width:70ch}nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:14px}nav a{color:#04150c;font-weight:600}
 main{max-width:980px;margin:0 auto;padding:24px max(5vw,16px)}
 .filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:8px}
-label{display:grid;gap:4px;font-size:13px;color:var(--mute)}input,select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute)}input,select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .check{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}.check input{min-height:auto;width:20px;height:20px}
 .resumo{color:var(--mute);margin:8px 0 0}
-.card{border-bottom:1px solid var(--line);padding:22px 0}.card h2{margin:4px 0 6px;font-size:21px;line-height:1.2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.card h2{margin:4px 0 6px;font-size:21px;line-height:1.2}
 .meta{margin:0;color:var(--mute);font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;padding:0;list-style:none}
 .chips li{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px}.chips li.parado{border-color:var(--warn);color:var(--warn);font-weight:600}
 dl{display:flex;flex-wrap:wrap;gap:6px 28px;margin:10px 0}dt{color:var(--mute);font-size:13px}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
