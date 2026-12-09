@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: radar
+  group: cnes
   cancel-in-progress: false
 
 jobs:
