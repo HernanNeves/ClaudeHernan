@@ -1,0 +1,267 @@
+{
+  "licitacao": {
+    "id": "04011805000191-1-000062/2026",
+    "cnpj": "04011805000191",
+    "ano": 2026,
+    "seq": 62,
+    "uf": "AM",
+    "municipio": "Tabatinga",
+    "orgao": "MUNICIPIO DE TABATINGA",
+    "unidade": "MUNICIPIO DE TABATINGA/AM ",
+    "esfera": "M",
+    "modalidade": "Pregão - Eletrônico",
+    "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA DE EQUIPAMENTOS ODONTOLÓGICOS, COM FORNECIMENTO DE PEÇAS E ACESSÓRIOS SOB DEMANDA, INCLUINDO SERVIÇOS DE INSTALAÇÃO, DESMONTAGEM E REMONTAGEM DE EQUIPAMENTOS, PARA ATENDER ÀS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE DE TABATINGA/AM.",
+    "valor_estimado": 306272.4,
+    "valor_homologado": null,
+    "situacao": "Divulgada no PNCP",
+    "abertura": "2026-11-27T17:51:21",
+    "encerramento": "2026-12-14T11:30:00",
+    "publicacao": "2026-11-27T17:51:25",
+    "link": "https://licitanet.com.br/sessao/209568",
+    "pontos": 4,
+    "motivos": "manutencao, equipamentos odontologicos, odontolog",
+    "visto_em": "2026-12-09T23:07:31",
+    "origem": "aberta"
+  },
+  "itens": [
+    {
+      "numero": 8267265,
+      "descricao": "Manutenção Preventiva de Equipamentos Odontológicos.",
+      "quantidade": 390.0,
+      "unidade": "Hora Técnica",
+      "valor_unit_estimado": 241.16,
+      "valor_total": 94052.4,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 8267266,
+      "descricao": "Manutenção Corretiva de Equipamentos Odontológicos.",
+      "quantidade": 600.0,
+      "unidade": "Hora Técnica",
+      "valor_unit_estimado": 241.16,
+      "valor_total": 144696.0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 8267267,
+      "descricao": "Instalação e desmontagem de Equipamentos Odontológicos",
+      "quantidade": 100.0,
+      "unidade": "Hora Técnica",
+      "valor_unit_estimado": 241.16,
+      "valor_total": 24116.0,
+      "beneficio_me_epp": "Participação exclusiva para ME/EPP",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 8267268,
+      "descricao": "Limite financeiro máximo estimado para fornecimento de peças e acessórios sob demanda, destinados às manutenções preventivas e corretivas.",
+      "quantidade": 43408.0,
+      "unidade": "UNID",
+      "valor_unit_estimado": 1.0,
+      "valor_total": 43408.0,
+      "beneficio_me_epp": "Participação exclusiva para ME/EPP",
+      "criterio": "Menor preço"
+    }
+  ],
+  "documentos": [],
+  "historico_do_orgao": {
+    "contratos_do_nicho": [
+      {
+        "objeto": "[LICITANET] - [LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM MANUTENÇÃO DE EQUIPAMENTOS ODONTOLÓGICOS – INSTALAÇÃO, DESMONTAGEM E MÃO DE OBRA – HORA TÉCNICA COM FORNECIMENTO DE PEÇAS PARA ATENDER AS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE.",
+        "fornecedor": "ORNEY HILARIO",
+        "valor_global": 34040.0,
+        "assinatura": "2025-06-01",
+        "vigencia_fim": "2025-10-01",
+        "do_nicho": true,
+        "controle": "04011805000191-2-000016/2025"
+      }
+    ],
+    "aviso": null,
+    "total_contratos_periodo": 89,
+    "fornecedores_frequentes_do_orgao": [
+      [
+        "ADSON SOUZA DOS SANTOS",
+        4
+      ],
+      [
+        "VANDERLEI DAMASCENO ZAGURI",
+        3
+      ],
+      [
+        "LS COMERCIO DE COMPUTADORES LTDA",
+        2
+      ],
+      [
+        "MARIEL PIRES LOPES",
+        2
+      ],
+      [
+        "ÁDILA LEYLANDE PIRES GRAÇA TAVARES",
+        2
+      ],
+      [
+        "VERITAS VINCIT HOLDING LTDA",
+        2
+      ],
+      [
+        "EDIGAR GOUVEIA DA SILVA",
+        2
+      ],
+      [
+        "FADA MADRINHA EDITORA LTDA",
+        2
+      ],
+      [
+        "VF SHOWS PRODUCOES LTDA",
+        2
+      ],
+      [
+        "SCM CONSTRUCOES LTDA",
+        2
+      ]
+    ],
+    "compras_do_nicho_com_resultados": [
+      {
+        "id": "04011805000191-1-000034/2025",
+        "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM MANUTENÇÃO DE EQUIPAMENTOS ODONTOLÓGICOS – INSTALAÇÃO, DESMONTAGEM E MÃO DE OBRA – HORA TÉCNICA COM FORNECIMENTO DE PEÇAS PARA ATENDER AS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE.",
+        "modalidade": "Dispensa",
+        "valor_estimado": 34040.0,
+        "valor_homologado": 34040.0,
+        "publicacao": "2025-06-20T13:45:56",
+        "resultados": [
+          {
+            "item": "Montagem/Instalação de cadeira odontológica",
+            "unit_estimado": 1260.0,
+            "unit_homologado": 1260.0,
+            "total_homologado": 2520.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Desmontagem de cadeira odontológico",
+            "unit_estimado": 530.0,
+            "unit_homologado": 530.0,
+            "total_homologado": 530.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Instalação de ultrassom odontológica",
+            "unit_estimado": 435.0,
+            "unit_homologado": 435.0,
+            "total_homologado": 1740.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Manutenção Corretiva  hora técnica com fornecimento de peça em equipamento odontológico  ",
+            "unit_estimado": 225.0,
+            "unit_homologado": 225.0,
+            "total_homologado": 29250.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "04011805000191-1-000062/2026",
+        "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA DE EQUIPAMENTOS ODONTOLÓGICOS, COM FORNECIMENTO DE PEÇAS E ACESSÓRIOS SOB DEMANDA, INCLUINDO SERVIÇOS DE INSTALAÇÃO, DESMONTAGEM E REMONTAGEM DE EQUIPAMENTOS, PARA ATENDER ÀS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE DE TABATINGA/AM.",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 306272.4,
+        "valor_homologado": null,
+        "publicacao": "2026-11-27T17:51:25",
+        "resultados": []
+      }
+    ]
+  },
+  "historico_de_orgaos_semelhantes": {
+    "contratacoes_semelhantes": [
+      {
+        "id": "04011805000191-1-000034/2025",
+        "orgao": "MUNICIPIO DE TABATINGA",
+        "municipio": "Tabatinga",
+        "uf": "AM",
+        "modalidade": "Dispensa",
+        "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM MANUTENÇÃO DE EQUIPAMENTOS ODONTOLÓGICOS – INSTALAÇÃO, DESMONTAGEM E MÃO DE OBRA – HORA TÉCNICA COM FORNECIMENTO DE PEÇAS PARA ATENDER AS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE.",
+        "valor_estimado": 34040.0,
+        "valor_homologado": 34040.0,
+        "publicacao": "2025-06-20T13:45:56",
+        "resultados": [
+          {
+            "item": "Montagem/Instalação de cadeira odontológica",
+            "qtd": 2.0,
+            "unit_estimado": 1260.0,
+            "unit_homologado": 1260.0,
+            "total_homologado": 2520.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Desmontagem de cadeira odontológico",
+            "qtd": 1.0,
+            "unit_estimado": 530.0,
+            "unit_homologado": 530.0,
+            "total_homologado": 530.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Instalação de ultrassom odontológica",
+            "qtd": 4.0,
+            "unit_estimado": 435.0,
+            "unit_homologado": 435.0,
+            "total_homologado": 1740.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Manutenção Corretiva  hora técnica com fornecimento de peça em equipamento odontológico  ",
+            "qtd": 130.0,
+            "unit_estimado": 225.0,
+            "unit_homologado": 225.0,
+            "total_homologado": 29250.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "63678320000115-1-000138/2026",
+        "orgao": "FUNDACAO HOSPITALAR DE HEMATOLOGIA E HEMOTERAPIA DO AMAZONAS",
+        "municipio": "Manaus",
+        "uf": "AM",
+        "modalidade": "Dispensa",
+        "objeto": "SERVIÇO DE ENGENHARIA CLÍNICA-HEMOAM",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-11-30T09:21:18",
+        "resultados": []
+      }
+    ],
+    "desconto_medio_sobre_estimado": 0.0,
+    "desconto_mediano_sobre_estimado": 0.0,
+    "amostras_desconto": 1,
+    "vencedores_mais_frequentes": [
+      [
+        "ORNEY HILARIO",
+        4
+      ]
+    ],
+    "aviso": "Base local vazia ou pequena: rode `python radar.py historico` para enriquecer."
+  },
+  "empresa": {
+    "nome": "PCM Serviços de Manutenção",
+    "cidade_base": "Manaus/AM",
+    "porte": "confirmar (provável ME/EPP)",
+    "especialidades": [
+      "raio-x",
+      "arco cirúrgico",
+      "mamógrafo",
+      "autoclave"
+    ],
+    "atende_interior": true,
+    "observacoes": "Empresa aberta em 2025. Preencher: certidões em dia, atestados disponíveis, registro em conselho, regime tributário."
+  }
+}
