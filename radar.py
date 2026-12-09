@@ -19,6 +19,7 @@ import base64
 import datetime as dt
 import io
 import json
+import os
 import re
 import sqlite3
 import statistics
@@ -256,7 +257,7 @@ def salvar(con: sqlite3.Connection, linha: dict) -> bool:
 # --------------------------------------------------------------------------- buscar
 
 
-def comando_buscar(cfg: dict, analisar_top: int = 0, contexto_novos: bool = False) -> list[dict]:
+def comando_buscar(cfg: dict, analisar_top: int = 0, contexto_novos: bool = False, planos: int = 0) -> list[dict]:
     con = abrir_db()
     hoje = dt.date.today()
     novos: list[dict] = []
@@ -321,10 +322,25 @@ def comando_buscar(cfg: dict, analisar_top: int = 0, contexto_novos: bool = Fals
                 comando_analisar(cfg, linha["id"], so_contexto=True)
             except Exception as e:
                 print(f"  falha ao montar contexto de {linha['id']}: {e}", file=sys.stderr)
+    if planos and not os.environ.get("ANTHROPIC_API_KEY"):
+        print("Sem ANTHROPIC_API_KEY: planos automáticos desligados.")
+    elif planos:
+        # Gera o plano de cada oportunidade aberta que ainda não tem um (as de prazo mais curto primeiro).
+        feitos = 0
+        for linha in abertas:
+            if feitos >= planos:
+                break
+            if (REL_DIR / "editais" / re.sub(r"[^\w]", "_", linha["id"]) / "plano_para_ganhar.md").exists():
+                continue
+            feitos += 1
+            try:
+                comando_analisar(cfg, linha["id"])
+            except (Exception, SystemExit) as e:
+                print(f"  falha ao gerar plano de {linha['id']}: {e}", file=sys.stderr)
     for linha in sorted(novos, key=lambda x: -(x["pontos"] or 0))[:analisar_top]:
         try:
             comando_analisar(cfg, linha["id"], sem_ia=False)
-        except Exception as e:  # um edital com problema não pode parar o radar
+        except (Exception, SystemExit) as e:  # um edital com problema não pode parar o radar
             print(f"  falha ao analisar {linha['id']}: {e}", file=sys.stderr)
     con.close()
     return novos
@@ -786,6 +802,7 @@ def main(argv=None) -> None:
     b = sub.add_parser("buscar", help="busca oportunidades no PNCP")
     b.add_argument("--analisar", type=int, default=0, help="gera o plano para as N melhores novas")
     b.add_argument("--contexto", action="store_true", help="monta o contexto.json (histórico) de cada nova")
+    b.add_argument("--planos", type=int, default=0, help="gera com IA o plano de até N abertas sem plano (precisa de ANTHROPIC_API_KEY)")
     h = sub.add_parser("historico", help="monta a base de licitações semelhantes")
     h.add_argument("--meses", type=int, default=24)
     a = sub.add_parser("analisar", help="plano específico para ganhar uma licitação")
@@ -795,7 +812,7 @@ def main(argv=None) -> None:
     args = p.parse_args(argv)
     cfg = carregar_config()
     if args.cmd == "buscar":
-        comando_buscar(cfg, args.analisar, args.contexto)
+        comando_buscar(cfg, args.analisar, args.contexto, args.planos)
     elif args.cmd == "historico":
         comando_historico(cfg, args.meses)
     elif args.cmd == "analisar":
