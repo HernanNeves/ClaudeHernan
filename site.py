@@ -10,6 +10,8 @@ import shutil
 import sqlite3
 from pathlib import Path
 
+import plano_previo
+
 BASE = Path(__file__).resolve().parent
 DOCS = BASE / "docs"
 PAGINA_PLANO = "https://claude.ai/artifact/YVWfyTmZzuHaM6MpFZSydM"
@@ -81,6 +83,9 @@ def main() -> None:
             shutil.copy(pasta / "contexto.json", ctx_dir / f"{nome}.json")
         if (pasta / "plano_para_ganhar.md").exists():
             plano = re.sub(r"^<!--.*?-->\s*", "", (pasta / "plano_para_ganhar.md").read_text(encoding="utf-8"))
+        previa = plano is None
+        if previa:
+            plano = plano_previo.montar(dict(r), contexto)
         link = r["link"] if "link" in r.keys() else None
         lista.append({
             "id": cid, "slug": nome, "orgao": r["orgao"], "municipio": r["municipio"], "uf": r["uf"],
@@ -92,7 +97,7 @@ def main() -> None:
             "itens": (contexto or {}).get("itens", []),
             "orgao_hist": (contexto or {}).get("historico_do_orgao"),
             "semelhantes": (contexto or {}).get("historico_de_orgaos_semelhantes"),
-            "plano": plano,
+            "plano": plano, "plano_previo": previa,
         })
 
     agora = dt.datetime.utcnow() - dt.timedelta(hours=4)  # horário de Manaus

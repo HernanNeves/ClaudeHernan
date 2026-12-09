@@ -184,7 +184,7 @@ function renderLista(){
   $("lista").innerHTML = l.map(x => { const p = prazoInfo(x.encerramento);
     return `<a class="item" href="#l/${encodeURIComponent(x.slug)}">
 <div class="prazo ${p.c}"><b>${esc(p.num)}</b><span>${esc(p.txt)}</span></div>
-<div><h2>${esc(x.municipio)} · ${esc(x.orgao)}</h2><p class="obj">${esc(x.objeto)}</p>${x.plano ? `<span class="tag">Plano pronto</span> ` : ""}${faltam(x.abertura) > 0 ? `<span class="tag abre">Propostas abrem em ${esc(dataBr(x.abertura))}</span>` : ""}</div>
+<div><h2>${esc(x.municipio)} · ${esc(x.orgao)}</h2><p class="obj">${esc(x.objeto)}</p>${x.plano && !x.plano_previo ? `<span class="tag">Plano com IA</span> ` : ""}${faltam(x.abertura) > 0 ? `<span class="tag abre">Propostas abrem em ${esc(dataBr(x.abertura))}</span>` : ""}</div>
 <div class="val">${esc(brl(x.valor_estimado))}<small>${esc(x.modalidade || "")}</small></div></a>`; }).join("");
 }
 function renderFuturas(){
@@ -236,7 +236,7 @@ ${https(x.sistema) ? `<a class="btn" href="${esc(x.sistema)}" target="_blank" re
 <nav class="sub" aria-label="Nesta licitação">${secs.map(([id, t]) => `<a href="#l/${encodeURIComponent(x.slug)}/${id}">${esc(t)}</a>`).join("")}</nav>`;
 
   h += `<section class="bloco" id="s-plano"><h3>Plano para ganhar</h3>`;
-  if (x.plano) h += `<p class="hint">Escrito pela IA a partir do edital e do histórico. Confira cada ponto no edital.</p><article class="plano">${md(x.plano)}</article>`;
+  if (x.plano) h += `<p class="hint">${x.plano_previo ? "Versão prévia gratuita, montada por regras com os dados do PNCP e o histórico. Quando o plano com IA for ativado, ele aparece aqui no lugar desta." : "Escrito pela IA a partir do edital e do histórico. Confira cada ponto no edital."}</p><article class="plano">${md(x.plano)}</article>`;
   else h += `<div class="semplano"><p>O plano desta licitação ainda não foi gerado. Ele aparece aqui sozinho quando o radar gerar o plano automático.</p>${https(DADOS.app) ? `<p>Se precisar dele antes, use o app da PCM: baixe os PDFs do edital no PNCP e anexe lá${x.contexto ? ', com os dados abaixo' : ''}.</p><div class="acoes"><a class="btn" href="${esc(DADOS.app)}" target="_blank" rel="noopener">Abrir app Licitações da PCM</a>${x.contexto ? `<a class="btn" href="${esc(x.contexto)}" download>Baixar dados desta licitação</a>` : ""}</div>` : ""}</div>`;
   h += `</section>`;
 
