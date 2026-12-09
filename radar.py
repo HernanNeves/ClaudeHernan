@@ -313,7 +313,10 @@ def comando_buscar(cfg: dict, analisar_top: int = 0, contexto_novos: bool = Fals
     if novos:
         notificar(cfg, montar_alerta(novos))
     if contexto_novos:
-        for linha in novos:
+        # Monta o histórico de toda oportunidade aberta que ainda não tem contexto.json.
+        for linha in abertas:
+            if (REL_DIR / "editais" / re.sub(r"[^\w]", "_", linha["id"]) / "contexto.json").exists():
+                continue
             try:
                 comando_analisar(cfg, linha["id"], so_contexto=True)
             except Exception as e:
