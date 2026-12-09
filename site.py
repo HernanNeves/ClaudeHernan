@@ -55,6 +55,15 @@ def main() -> None:
         "AND (encerramento IS NULL OR encerramento >= ?) ORDER BY encerramento", (hoje,)).fetchall()
     n_hist = con.execute("SELECT COUNT(*) FROM contratacoes").fetchone()[0]
     n_res = con.execute("SELECT COUNT(DISTINCT id) FROM resultados").fetchone()[0]
+    previstas = []
+    if con.execute("SELECT 1 FROM sqlite_master WHERE name='previstas'").fetchone():
+        inicio_mes = dt.date.today().replace(day=1).isoformat()
+        previstas = [{"orgao": p["orgao"], "municipio": p["municipio"], "uf": p["uf"], "ano": p["ano"],
+                      "descricao": p["descricao"], "categoria": p["categoria"], "unidade": p["unidade"],
+                      "valor": p["valor_total"], "data": p["data_desejada"]}
+                     for p in con.execute(
+                         "SELECT * FROM previstas WHERE data_desejada IS NULL OR data_desejada >= ? "
+                         "ORDER BY data_desejada IS NULL, data_desejada, valor_total DESC LIMIT 60", (inicio_mes,))]
     con.close()
 
     ctx_dir = DOCS / "contextos"
@@ -92,7 +101,8 @@ def main() -> None:
     secoes = [{"nome": n, "url": f"{p}/"} for n, p in (("Clientes", "clientes"), ("Preventivas", "preventivas"))
               if (DOCS / p / "index.html").exists()]
     dados = {"atualizado": agora.strftime("%d/%m/%Y às %H:%M"), "base_historico": n_hist,
-             "base_resultados": n_res, "app": PAGINA_PLANO, "secoes": secoes, "licitacoes": lista}
+             "base_resultados": n_res, "app": PAGINA_PLANO, "secoes": secoes, "licitacoes": lista,
+             "previstas": previstas}
     (DOCS / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, default=str), encoding="utf-8")
     modelo = (BASE / "site_modelo.html").read_text(encoding="utf-8")
     embutido = json.dumps(dados, ensure_ascii=False, default=str).replace("<", "\\u003c")

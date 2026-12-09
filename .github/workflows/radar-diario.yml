@@ -29,6 +29,10 @@ jobs:
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ]; then pip install -q anthropic; fi
           python radar.py buscar --contexto --planos 5
+      - name: Licitações futuras (planos anuais dos órgãos), às segundas ou quando rodar manualmente
+        if: always()
+        run: |
+          if [ "$(date +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then python radar.py previstas; fi
       - name: Gerar site
         if: always()
         run: python site.py

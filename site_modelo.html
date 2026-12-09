@@ -87,6 +87,12 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .semplano p{margin:0 0 12px}
 footer{color:var(--mute);font-size:14px;padding:0 0 40px}
 body.det .stats{display:none}body.det header.top{padding-bottom:28px}body.det main{padding-top:8px}
+.futuras{margin-top:36px}
+.fut-head h2{font-size:24px}.fut-head p{color:var(--mute);margin:6px 0 14px;max-width:70ch}
+.mes{text-align:center;border-radius:12px;padding:10px 6px;background:light-dark(#eef1ff,#141a33);color:light-dark(#3346a8,#a9b6ff)}
+.mes b{display:block;font:600 20px/1 "Space Grotesk",sans-serif;text-transform:capitalize}.mes span{font-size:12px;font-weight:600}
+.item.fut{cursor:default}.item.fut:hover{transform:none;border-color:var(--line)}
+.tag.abre{background:light-dark(#eef1ff,#141a33);color:light-dark(#3346a8,#a9b6ff)}
 [hidden]{display:none!important}
 @media (max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
 </style>
@@ -111,6 +117,10 @@ body.det .stats{display:none}body.det header.top{padding-bottom:28px}body.det ma
 <select id="ordem" aria-label="Ordenar"><option value="prazo">Prazo mais próximo</option><option value="valor">Maior valor</option></select>
 </div>
 <div class="lista" id="lista"></div>
+<section class="futuras" aria-labelledby="tFut">
+<div class="fut-head"><h2 id="tFut">Vêm aí</h2><p>Compras de manutenção que os órgãos colocaram no plano anual de contratações, antes de publicar o edital. É a hora de se apresentar ao órgão e preparar documentos e preços.</p></div>
+<div class="lista" id="futuras"></div>
+</section>
 </section>
 <section id="vDet" hidden></section>
 </main>
@@ -174,10 +184,20 @@ function renderLista(){
   $("lista").innerHTML = l.map(x => { const p = prazoInfo(x.encerramento);
     return `<a class="item" href="#l/${encodeURIComponent(x.slug)}">
 <div class="prazo ${p.c}"><b>${esc(p.num)}</b><span>${esc(p.txt)}</span></div>
-<div><h2>${esc(x.municipio)} · ${esc(x.orgao)}</h2><p class="obj">${esc(x.objeto)}</p>${x.plano ? `<span class="tag">Plano pronto</span>` : ""}</div>
+<div><h2>${esc(x.municipio)} · ${esc(x.orgao)}</h2><p class="obj">${esc(x.objeto)}</p>${x.plano ? `<span class="tag">Plano pronto</span> ` : ""}${faltam(x.abertura) > 0 ? `<span class="tag abre">Propostas abrem em ${esc(dataBr(x.abertura))}</span>` : ""}</div>
 <div class="val">${esc(brl(x.valor_estimado))}<small>${esc(x.modalidade || "")}</small></div></a>`; }).join("");
 }
-$("busca").addEventListener("input", renderLista);
+function renderFuturas(){
+  const q = norm($("busca").value), F = (DADOS.previstas || []).filter(p => !q || norm([p.orgao, p.municipio, p.descricao, p.unidade].join(" ")).includes(q));
+  if (!(DADOS.previstas || []).length) { $("futuras").innerHTML = `<div class="vazio">Nenhuma compra de manutenção prevista encontrada ainda. O radar lê os planos anuais dos órgãos toda segunda-feira.</div>`; return; }
+  if (!F.length) { $("futuras").innerHTML = `<div class="vazio">Nada previsto para essa busca.</div>`; return; }
+  $("futuras").innerHTML = F.map(p => { const d = dt(p.data);
+    const mes = d && !isNaN(d) ? d.toLocaleDateString("pt-BR", {month:"short"}).replace(".", "") : "—", ano = d && !isNaN(d) ? d.getFullYear() : p.ano;
+    return `<div class="item fut"><div class="mes"><b>${esc(mes)}</b><span>${esc(ano)}</span></div>
+<div><h2>${esc(p.municipio || "")}${p.municipio ? " · " : ""}${esc(nomeProprio(p.orgao))}</h2><p class="obj">${esc(caixa(p.descricao))}</p>${p.unidade ? `<span class="tag abre">${esc(nomeProprio(p.unidade))}</span>` : ""}</div>
+<div class="val">${esc(brl(p.valor))}<small>previsto para ${esc(p.data ? dataBr(p.data) : String(p.ano))}</small></div></div>`; }).join("");
+}
+$("busca").addEventListener("input", () => { renderLista(); renderFuturas(); });
 $("ordem").addEventListener("change", renderLista);
 
 /* detalhe */
@@ -267,7 +287,7 @@ function rota(){
   } else { document.title = "Licitações abertas · PCM"; $("vDet").dataset.slug = ""; }
 }
 addEventListener("hashchange", rota);
-renderLista(); rota();
+renderLista(); renderFuturas(); rota();
 </script>
 </body>
 </html>

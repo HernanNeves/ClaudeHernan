@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import csv
 import datetime as dt
 import io
 import json
@@ -194,7 +195,23 @@ def abrir_db() -> sqlite3.Connection:
         fornecedor TEXT, ni_fornecedor TEXT, porte TEXT,
         PRIMARY KEY (id, numero_item, ni_fornecedor))""")
     con.execute("""CREATE TABLE IF NOT EXISTS resultados_buscados (id TEXT PRIMARY KEY, em TEXT)""")
+    con.execute("""CREATE TABLE IF NOT EXISTS orgaos (
+        cnpj TEXT PRIMARY KEY, nome TEXT, uf TEXT, municipio TEXT, esfera TEXT, visto_em TEXT)""")
+    con.execute("""CREATE TABLE IF NOT EXISTS previstas (
+        cnpj TEXT, ano INTEGER, chave TEXT, orgao TEXT, uf TEXT, municipio TEXT, descricao TEXT,
+        categoria TEXT, unidade TEXT, valor_total REAL, data_desejada TEXT, pontos INTEGER,
+        visto_em TEXT, PRIMARY KEY (cnpj, ano, chave))""")
     return con
+
+
+def registrar_orgao(con: sqlite3.Connection, r: dict) -> None:
+    """Guarda todo órgão que aparece nas consultas (base para buscar os planos anuais)."""
+    org, uni = r.get("orgaoEntidade") or {}, r.get("unidadeOrgao") or {}
+    cnpj = g(org, "cnpj")
+    if cnpj:
+        con.execute("INSERT OR REPLACE INTO orgaos VALUES (?,?,?,?,?,?)",
+                    (cnpj, g(org, "razaosocial", "razaoSocial"), g(uni, "ufSigla"), g(uni, "municipioNome"),
+                     g(org, "esferaId"), dt.datetime.now().isoformat(timespec="seconds")))
 
 
 def g(d: dict | None, *chaves, padrao=None):
@@ -270,6 +287,7 @@ def comando_buscar(cfg: dict, analisar_top: int = 0, contexto_novos: bool = Fals
 
     def processar(r: dict, origem: str):
         nonlocal encontrados
+        registrar_orgao(con, r)
         if not r.get("numeroControlePNCP"):
             return
         texto = f"{r.get('objetoCompra', '')} {r.get('informacaoComplementar', '')}"
@@ -421,6 +439,7 @@ def comando_historico(cfg: dict, meses: int) -> None:
                           "dataFinal": janela_fim.strftime("%Y%m%d"),
                           "codigoModalidadeContratacao": mod, "uf": uf}
                 for r in paginar(f"{API_CONSULTA}/contratacoes/publicacao", params, 50, max_paginas=40):
+                    registrar_orgao(con, r)
                     pontos, motivos = avaliar_objeto(
                         f"{r.get('objetoCompra', '')} {r.get('informacaoComplementar', '')}", cfg)
                     if pontos >= cfg["filtro"]["pontuacao_minima"] and r.get("numeroControlePNCP"):
@@ -435,6 +454,110 @@ def comando_historico(cfg: dict, meses: int) -> None:
         print(f"  resultados {i}/{len(ids)}: {cid}")
         buscar_resultados(con, cid)
     con.close()
+
+
+# --------------------------------------------------------------------------- licitações futuras (PCA)
+
+
+def _coluna(cab: list[str], *pistas: str) -> str | None:
+    norm = {c: re.sub(r"[^a-z]", "", normalizar(c)) for c in cab}
+    for p in pistas:
+        for c, n in norm.items():
+            if p in n:
+                return c
+    return None
+
+
+def _numero(v) -> float | None:
+    v = str(v or "").strip()
+    if not v:
+        return None
+    if "," in v:
+        v = v.replace(".", "").replace(",", ".")
+    try:
+        return float(v)
+    except ValueError:
+        return None
+
+
+def _data_iso(v) -> str | None:
+    v = str(v or "").strip()
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", v) or None
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    m = re.match(r"(\d{2})/(\d{2})/(\d{4})", v)
+    return f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else None
+
+
+def ler_csv_pca(bruto: bytes) -> list[dict]:
+    for cod in ("utf-8-sig", "latin-1"):
+        try:
+            texto = bruto.decode(cod)
+            break
+        except UnicodeDecodeError:
+            continue
+    amostra = texto[:4000]
+    sep = ";" if amostra.count(";") > amostra.count(",") else ","
+    return list(csv.DictReader(io.StringIO(texto), delimiter=sep))
+
+
+def comando_previstas(cfg: dict) -> None:
+    """Lê o Plano de Contratações Anual (PCA) dos órgãos conhecidos e guarda as compras previstas do nicho."""
+    con = abrir_db()
+    hoje = dt.date.today()
+    ufs = cfg.get("previstas", {}).get("ufs", cfg["ufs"])
+    orgaos = con.execute(f"SELECT cnpj, nome, uf, municipio FROM orgaos WHERE uf IN ({','.join('?' * len(ufs))})",
+                         ufs).fetchall()
+    anos = [hoje.year, hoje.year + 1]
+    print(f"Planos anuais: {len(orgaos)} órgãos x anos {anos}")
+    cab_mostrado = False
+    achados = 0
+    for i, (cnpj, nome, uf, municipio) in enumerate(orgaos, 1):
+        for ano in anos:
+            try:
+                bruto = http_get(f"{API_PNCP}/orgaos/{cnpj}/pca/{ano}/csv", binario=True, tentativas=2, timeout=40)
+            except Exception as e:
+                print(f"  {cnpj} {ano}: falhou ({e})", file=sys.stderr)
+                continue
+            if not bruto:
+                continue
+            linhas = ler_csv_pca(bruto)
+            if not linhas:
+                continue
+            cab = list(linhas[0].keys())
+            if not cab_mostrado:
+                print("  colunas do CSV:", cab)
+                cab_mostrado = True
+            c_desc = _coluna(cab, "descricaoitem", "descricao", "objeto")
+            c_cat = _coluna(cab, "categoria")
+            c_val = _coluna(cab, "valortotal", "valororcamento", "valor")
+            c_data = _coluna(cab, "datadesejada", "data")
+            c_uni = _coluna(cab, "unidaderequisitante", "nomeunidade", "unidade")
+            c_classe = _coluna(cab, "classificacaosuperiornome", "pdmdescricao", "grupocontratacaonome")
+            c_num = _coluna(cab, "numeroitem", "item")
+            for k, ln in enumerate(linhas):
+                texto = " ".join(str(ln.get(c) or "") for c in (c_desc, c_classe, c_cat) if c)
+                pontos, _ = avaliar_objeto(texto, cfg)
+                if pontos < cfg["filtro"]["pontuacao_minima"]:
+                    continue
+                data = _data_iso(ln.get(c_data)) if c_data else None
+                if data and data < hoje.replace(day=1).isoformat():
+                    continue
+                chave = str(ln.get(c_num) or k) if c_num else str(k)
+                con.execute("INSERT OR REPLACE INTO previstas VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                            (cnpj, ano, chave, nome, uf, municipio, (ln.get(c_desc) or "").strip() if c_desc else texto,
+                             ln.get(c_cat) if c_cat else None, ln.get(c_uni) if c_uni else None,
+                             _numero(ln.get(c_val)) if c_val else None, data, pontos,
+                             dt.datetime.now().isoformat(timespec="seconds")))
+                achados += 1
+        con.commit()
+        if i % 20 == 0:
+            print(f"  {i}/{len(orgaos)} órgãos lidos, {achados} compras previstas do nicho")
+    con.execute("DELETE FROM previstas WHERE data_desejada IS NOT NULL AND data_desejada < ?",
+                (hoje.replace(day=1).isoformat(),))
+    con.commit()
+    con.close()
+    print(f"{achados} compras previstas do nicho encontradas nos planos anuais.")
 
 
 def partes_id(cid: str) -> tuple[str, int, int]:
@@ -805,6 +928,7 @@ def main(argv=None) -> None:
     b.add_argument("--planos", type=int, default=0, help="gera com IA o plano de até N abertas sem plano (precisa de ANTHROPIC_API_KEY)")
     h = sub.add_parser("historico", help="monta a base de licitações semelhantes")
     h.add_argument("--meses", type=int, default=24)
+    sub.add_parser("previstas", help="lê os planos anuais (PCA) e lista compras futuras do nicho")
     a = sub.add_parser("analisar", help="plano específico para ganhar uma licitação")
     a.add_argument("id", help="código PNCP, ex.: 04312401000108-1-000123/2026")
     a.add_argument("--sem-ia", action="store_true", help="só monta o pacote de contexto")
@@ -813,6 +937,8 @@ def main(argv=None) -> None:
     cfg = carregar_config()
     if args.cmd == "buscar":
         comando_buscar(cfg, args.analisar, args.contexto, args.planos)
+    elif args.cmd == "previstas":
+        comando_previstas(cfg)
     elif args.cmd == "historico":
         comando_historico(cfg, args.meses)
     elif args.cmd == "analisar":
