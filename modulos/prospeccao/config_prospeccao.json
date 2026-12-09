@@ -1,0 +1,61 @@
+{
+ "_leia": "Pesos da priorização. pesos_por_equipamento (código de 4 dígitos do CNES) vence pesos_por_tipo (2 primeiros dígitos). Peso 0 ignora o equipamento.",
+ "pesos_por_tipo": {
+  "01": 5,
+  "02": 0,
+  "03": 1,
+  "04": 2,
+  "05": 2,
+  "06": 2,
+  "07": 0.5,
+  "08": 0,
+  "09": 0
+ },
+ "pesos_por_equipamento": {
+  "0102": 8,
+  "0103": 8,
+  "0117": 8,
+  "0119": 8,
+  "0104": 8,
+  "0105": 8,
+  "0106": 8,
+  "0120": 8,
+  "0121": 8,
+  "0122": 8,
+  "0123": 8,
+  "0124": 8,
+  "0108": 7,
+  "0111": 6,
+  "0126": 6,
+  "0127": 6,
+  "0128": 6,
+  "0129": 6,
+  "0130": 6,
+  "0109": 6,
+  "0116": 5,
+  "0110": 5,
+  "0113": 4,
+  "0114": 4,
+  "0115": 4,
+  "0112": 4,
+  "0132": 4,
+  "0133": 4,
+  "0134": 4,
+  "0135": 4,
+  "0107": 3,
+  "0125": 3,
+  "0677": 3
+ },
+ "bonus_por_parado": 1.0,
+ "bonus_segmento": {
+  "Clínica/hospital particular em Manaus": 10,
+  "Público no interior": 8,
+  "Filantrópico": 5,
+  "Particular no interior": 4,
+  "Público em Manaus": 3
+ },
+ "ibge_capital": {
+  "AM": "130260"
+ },
+ "app_abordagem": "https://claude.ai/artifact/PENDENTE"
+}
