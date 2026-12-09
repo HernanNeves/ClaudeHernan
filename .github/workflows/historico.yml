@@ -1,0 +1,55 @@
+name: Montar histórico (rodar manualmente)
+
+on:
+  workflow_dispatch:
+    inputs:
+      meses:
+        description: "Quantos meses para trás"
+        default: "24"
+      ufs:
+        description: "Estados separados por vírgula"
+        default: "AM"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Varrer histórico do PNCP
+        timeout-minutes: 330
+        continue-on-error: true
+        env:
+          UFS: ${{ github.event.inputs.ufs }}
+          MESES: ${{ github.event.inputs.meses }}
+        run: |
+          python - <<'PY'
+          import json, os
+          cfg = json.load(open("config.json", encoding="utf-8"))
+          cfg["historico"]["ufs"] = [u.strip().upper() for u in os.environ["UFS"].split(",") if u.strip()]
+          json.dump(cfg, open("config.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          PY
+          python radar.py historico --meses "$MESES"
+          git checkout config.json
+      - name: Gerar site
+        if: always()
+        run: python site.py
+      - name: Salvar resultados
+        if: always()
+        run: |
+          git checkout config.json || true
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add radar.db docs
+          git diff --cached --quiet || git commit -m "Histórico $(date -u +%Y-%m-%d)"
+          git push

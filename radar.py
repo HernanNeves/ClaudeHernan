@@ -1,0 +1,717 @@
+#!/usr/bin/env python3
+"""
+Radar de licitações da PCM Serviços de Manutenção (MVP).
+
+Comandos:
+  python radar.py buscar [--analisar N]      busca oportunidades abertas e novas no PNCP
+  python radar.py historico [--meses 24]     monta a base de histórico (órgãos semelhantes)
+  python radar.py analisar <numeroControlePNCP> [--sem-ia]
+                                             gera o plano específico para ganhar UMA licitação
+
+Só usa a biblioteca padrão do Python, exceto o pacote `anthropic` (necessário apenas
+para a análise com IA). Com --sem-ia, o comando `analisar` monta o pacote de contexto
+(editais + histórico) para você enviar manualmente ao Claude.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import datetime as dt
+import io
+import json
+import re
+import sqlite3
+import statistics
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+CONFIG_PATH = BASE_DIR / "config.json"
+PLAYBOOK_PATH = BASE_DIR / "playbook_licitacoes.md"
+DB_PATH = BASE_DIR / "radar.db"
+REL_DIR = BASE_DIR / "relatorios"
+
+API_CONSULTA = "https://pncp.gov.br/api/consulta/v1"
+API_PNCP = "https://pncp.gov.br/api/pncp/v1"
+
+MODALIDADES = {
+    1: "Leilão - Eletrônico", 2: "Diálogo Competitivo", 3: "Concurso",
+    4: "Concorrência - Eletrônica", 5: "Concorrência - Presencial",
+    6: "Pregão - Eletrônico", 7: "Pregão - Presencial", 8: "Dispensa de Licitação",
+    9: "Inexigibilidade", 10: "Manifestação de Interesse", 11: "Pré-qualificação",
+    12: "Credenciamento", 13: "Leilão - Presencial",
+}
+
+# --------------------------------------------------------------------------- config
+
+
+def carregar_config() -> dict:
+    with open(CONFIG_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+# --------------------------------------------------------------------------- HTTP
+
+_ultimo_request = 0.0
+
+
+def http_get(url: str, params: dict | None = None, binario: bool = False,
+             intervalo: float = 5.0, tentativas: int = 4):
+    """GET com limite de ritmo (a API do PNCP bloqueia ~15 chamadas rápidas).
+
+    Retorna dict/list (JSON), bytes (binario=True) ou None quando não há registros (204).
+    """
+    global _ultimo_request
+    if params:
+        url = f"{url}?{urllib.parse.urlencode(params)}"
+    for tentativa in range(tentativas):
+        espera = intervalo - (time.time() - _ultimo_request)
+        if espera > 0:
+            time.sleep(espera)
+        _ultimo_request = time.time()
+        req = urllib.request.Request(url, headers={
+            "Accept": "application/json, */*",
+            "User-Agent": "radar-licitacoes/0.1",
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                if resp.status == 204:
+                    return None
+                dados = resp.read()
+                if binario:
+                    return dados
+                if not dados.strip():
+                    return None
+                return json.loads(dados.decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code == 204:
+                return None
+            if e.code == 404:
+                return None
+            if e.code in (429, 500, 502, 503, 504) and tentativa < tentativas - 1:
+                pausa = 60 if e.code == 429 else 15
+                print(f"  aviso: HTTP {e.code} em {url[:90]}... aguardando {pausa}s", file=sys.stderr)
+                time.sleep(pausa)
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError) as e:
+            if tentativa < tentativas - 1:
+                print(f"  aviso: falha de rede ({e}); tentando de novo", file=sys.stderr)
+                time.sleep(15)
+                continue
+            raise
+    return None
+
+
+def paginar(url: str, params: dict, tamanho: int, max_paginas: int = 50):
+    """Itera registros de endpoints paginados do PNCP (envelope com 'data')."""
+    pagina = 1
+    while pagina <= max_paginas:
+        resp = http_get(url, {**params, "pagina": pagina, "tamanhoPagina": tamanho})
+        if not resp:
+            return
+        registros = resp.get("data", []) if isinstance(resp, dict) else resp
+        for r in registros or []:
+            yield r
+        restantes = resp.get("paginasRestantes", 0) if isinstance(resp, dict) else 0
+        if not registros or not restantes:
+            return
+        pagina += 1
+
+
+# --------------------------------------------------------------------------- texto/filtro
+
+
+def normalizar(txt: str | None) -> str:
+    txt = unicodedata.normalize("NFKD", txt or "")
+    txt = "".join(c for c in txt if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", txt.lower())
+
+
+def avaliar_objeto(texto: str, cfg: dict) -> tuple[int, list[str]]:
+    """Pontua se o objeto da contratação é do nicho da PCM. Retorna (pontos, motivos)."""
+    t = normalizar(texto)
+    filtro = cfg["filtro"]
+    motivos, pontos = [], 0
+    for termo in filtro["excluir"]:
+        if normalizar(termo) in t:
+            return 0, [f"excluído por '{termo}'"]
+    servico = [s for s in filtro["servico"] if normalizar(s) in t]
+    equip = [e for e in filtro["equipamentos"] if normalizar(e) in t]
+    forte = [f for f in filtro["termos_fortes"] if normalizar(f) in t]
+    if forte:
+        pontos += 3
+        motivos += forte
+    if servico and equip:
+        pontos += 2 + min(len(equip), 3)
+        motivos += servico[:2] + equip[:3]
+    return pontos, motivos
+
+
+# --------------------------------------------------------------------------- banco local
+
+
+def abrir_db() -> sqlite3.Connection:
+    con = sqlite3.connect(DB_PATH)
+    con.execute("""CREATE TABLE IF NOT EXISTS contratacoes (
+        id TEXT PRIMARY KEY, cnpj TEXT, ano INTEGER, seq INTEGER, uf TEXT,
+        municipio TEXT, orgao TEXT, unidade TEXT, esfera TEXT, modalidade TEXT,
+        objeto TEXT, valor_estimado REAL, valor_homologado REAL, situacao TEXT,
+        abertura TEXT, encerramento TEXT, publicacao TEXT, link TEXT,
+        pontos INTEGER, motivos TEXT, origem TEXT, visto_em TEXT, notificado INTEGER DEFAULT 0,
+        bruto TEXT)""")
+    con.execute("""CREATE TABLE IF NOT EXISTS resultados (
+        id TEXT, numero_item INTEGER, descricao TEXT, quantidade REAL,
+        valor_unit_estimado REAL, valor_unit_homologado REAL, valor_total_homologado REAL,
+        fornecedor TEXT, ni_fornecedor TEXT, porte TEXT,
+        PRIMARY KEY (id, numero_item, ni_fornecedor))""")
+    con.execute("""CREATE TABLE IF NOT EXISTS resultados_buscados (id TEXT PRIMARY KEY, em TEXT)""")
+    return con
+
+
+def g(d: dict | None, *chaves, padrao=None):
+    """Busca a primeira chave existente (a API varia a grafia de alguns campos)."""
+    if not isinstance(d, dict):
+        return padrao
+    for c in chaves:
+        if c in d and d[c] not in (None, ""):
+            return d[c]
+    return padrao
+
+
+def registro_para_linha(r: dict, pontos: int, motivos: list[str], origem: str) -> dict:
+    org = r.get("orgaoEntidade") or {}
+    uni = r.get("unidadeOrgao") or {}
+    cnpj = g(org, "cnpj")
+    return {
+        "id": r.get("numeroControlePNCP"),
+        "cnpj": cnpj,
+        "ano": r.get("anoCompra"),
+        "seq": r.get("sequencialCompra"),
+        "uf": g(uni, "ufSigla"),
+        "municipio": g(uni, "municipioNome"),
+        "orgao": g(org, "razaosocial", "razaoSocial"),
+        "unidade": g(uni, "nomeUnidade"),
+        "esfera": g(org, "esferaId"),
+        "modalidade": r.get("modalidadeNome"),
+        "objeto": r.get("objetoCompra"),
+        "valor_estimado": r.get("valorTotalEstimado"),
+        "valor_homologado": r.get("valorTotalHomologado"),
+        "situacao": r.get("situacaoCompraNome"),
+        "abertura": r.get("dataAberturaProposta"),
+        "encerramento": r.get("dataEncerramentoProposta"),
+        "publicacao": r.get("dataPublicacaoPncp"),
+        "link": r.get("linkSistemaOrigem"),
+        "pontos": pontos,
+        "motivos": ", ".join(dict.fromkeys(motivos)),
+        "origem": origem,
+        "visto_em": dt.datetime.now().isoformat(timespec="seconds"),
+        "bruto": json.dumps(r, ensure_ascii=False),
+    }
+
+
+def salvar(con: sqlite3.Connection, linha: dict) -> bool:
+    """Insere ou atualiza. Retorna True se a contratação é nova no banco."""
+    existe = con.execute("SELECT 1 FROM contratacoes WHERE id=?", (linha["id"],)).fetchone()
+    cols = [c for c in linha if c != "visto_em" or not existe]
+    if existe and linha.get("origem") not in ("aberta", "recente"):
+        cols = [c for c in cols if c != "origem"]  # não tira do radar algo que ainda está aberto
+    if existe:
+        sets = ", ".join(f"{c}=?" for c in cols if c != "id")
+        con.execute(f"UPDATE contratacoes SET {sets} WHERE id=?",
+                    [linha[c] for c in cols if c != "id"] + [linha["id"]])
+    else:
+        con.execute(f"INSERT INTO contratacoes ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
+                    [linha[c] for c in cols])
+    return not existe
+
+
+# --------------------------------------------------------------------------- buscar
+
+
+def comando_buscar(cfg: dict, analisar_top: int = 0, contexto_novos: bool = False) -> list[dict]:
+    con = abrir_db()
+    hoje = dt.date.today()
+    novos: list[dict] = []
+    encontrados = 0
+
+    def processar(r: dict, origem: str):
+        nonlocal encontrados
+        if not r.get("numeroControlePNCP"):
+            return
+        texto = f"{r.get('objetoCompra', '')} {r.get('informacaoComplementar', '')}"
+        pontos, motivos = avaliar_objeto(texto, cfg)
+        if pontos < cfg["filtro"]["pontuacao_minima"]:
+            return
+        encontrados += 1
+        linha = registro_para_linha(r, pontos, motivos, origem)
+        if salvar(con, linha):
+            novos.append(linha)
+
+    for uf in cfg["ufs"]:
+        # 1) Contratações com recebimento de propostas em aberto
+        for mod in cfg["modalidades_abertas"]:
+            print(f"[{uf}] propostas em aberto - {MODALIDADES.get(mod, mod)}")
+            params = {"dataFinal": (hoje + dt.timedelta(days=120)).strftime("%Y%m%d"),
+                      "codigoModalidadeContratacao": mod, "uf": uf}
+            for r in paginar(f"{API_CONSULTA}/contratacoes/proposta", params, 50):
+                processar(r, "aberta")
+        # 2) Publicações recentes (pega dispensas rápidas e o que ainda não abriu propostas)
+        ini = hoje - dt.timedelta(days=cfg["dias_publicacao_recente"])
+        for mod in cfg["modalidades_recentes"]:
+            print(f"[{uf}] publicadas desde {ini:%d/%m} - {MODALIDADES.get(mod, mod)}")
+            params = {"dataInicial": ini.strftime("%Y%m%d"), "dataFinal": hoje.strftime("%Y%m%d"),
+                      "codigoModalidadeContratacao": mod, "uf": uf}
+            for r in paginar(f"{API_CONSULTA}/contratacoes/publicacao", params, 50):
+                processar(r, "recente")
+    con.commit()
+
+    REL_DIR.mkdir(exist_ok=True)
+    caminho = REL_DIR / f"{hoje:%Y-%m-%d}_radar.md"
+    abertas = con.execute(
+        "SELECT * FROM contratacoes WHERE origem IN ('aberta','recente') "
+        "AND (encerramento IS NULL OR encerramento >= ?) ORDER BY encerramento",
+        (hoje.isoformat(),)).fetchall()
+    cols = [d[0] for d in con.execute("SELECT * FROM contratacoes LIMIT 0").description]
+    abertas = [dict(zip(cols, a)) for a in abertas]
+    ids_novos = {n["id"] for n in novos}
+    caminho.write_text(montar_relatorio_radar(abertas, ids_novos), encoding="utf-8")
+    print(f"\n{encontrados} oportunidades do nicho; {len(novos)} novas. Relatório: {caminho}")
+
+    if novos:
+        notificar(cfg, montar_alerta(novos))
+    if contexto_novos:
+        for linha in novos:
+            try:
+                comando_analisar(cfg, linha["id"], so_contexto=True)
+            except Exception as e:
+                print(f"  falha ao montar contexto de {linha['id']}: {e}", file=sys.stderr)
+    for linha in sorted(novos, key=lambda x: -(x["pontos"] or 0))[:analisar_top]:
+        try:
+            comando_analisar(cfg, linha["id"], sem_ia=False)
+        except Exception as e:  # um edital com problema não pode parar o radar
+            print(f"  falha ao analisar {linha['id']}: {e}", file=sys.stderr)
+    con.close()
+    return novos
+
+
+def fmt_moeda(v) -> str:
+    if v in (None, ""):
+        return "não informado"
+    return "R$ " + f"{float(v):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def fmt_data(s) -> str:
+    if not s:
+        return "não informada"
+    try:
+        return dt.datetime.fromisoformat(str(s)[:19]).strftime("%d/%m/%Y %H:%M")
+    except ValueError:
+        return str(s)
+
+
+def montar_relatorio_radar(linhas: list[dict], ids_novos: set) -> str:
+    out = [f"# Radar de licitações - {dt.date.today():%d/%m/%Y}", "",
+           f"{len(linhas)} oportunidades do nicho com prazo em aberto "
+           f"({len(ids_novos)} novas desde a última busca).", ""]
+    for l in linhas:
+        novo = " 🆕" if l["id"] in ids_novos else ""
+        out += [f"## {l['orgao']} - {l['municipio']}/{l['uf']}{novo}",
+                f"- **Objeto:** {l['objeto']}",
+                f"- **Modalidade:** {l['modalidade']} | **Situação:** {l['situacao']}",
+                f"- **Valor estimado:** {fmt_moeda(l['valor_estimado'])}",
+                f"- **Propostas:** de {fmt_data(l['abertura'])} até {fmt_data(l['encerramento'])}",
+                f"- **Por que entrou:** {l['motivos']} (pontos: {l['pontos']})",
+                f"- **Código PNCP:** `{l['id']}`",
+                f"- **Link:** {l['link'] or 'https://pncp.gov.br/app/editais'}",
+                f"- Para o plano de ação: `python radar.py analisar \"{l['id']}\"`", ""]
+    return "\n".join(out)
+
+
+def montar_alerta(novos: list[dict]) -> str:
+    linhas = [f"Radar PCM: {len(novos)} licitação(ões) nova(s)"]
+    for l in novos[:10]:
+        linhas.append(f"\n• {l['orgao']} ({l['municipio']}/{l['uf']})\n  {str(l['objeto'])[:160]}\n"
+                      f"  {l['modalidade']} | {fmt_moeda(l['valor_estimado'])} | até {fmt_data(l['encerramento'])}\n"
+                      f"  {l['id']}")
+    return "\n".join(linhas)
+
+
+def notificar(cfg: dict, texto: str) -> None:
+    import os
+    tg = dict(cfg.get("telegram") or {})
+    tg["token"] = os.environ.get("TELEGRAM_TOKEN") or tg.get("token")
+    tg["chat_id"] = os.environ.get("TELEGRAM_CHAT_ID") or tg.get("chat_id")
+    if not (tg.get("token") and tg.get("chat_id")):
+        return
+    dados = urllib.parse.urlencode({"chat_id": tg["chat_id"], "text": texto[:4000]}).encode()
+    try:
+        urllib.request.urlopen(f"https://api.telegram.org/bot{tg['token']}/sendMessage", dados, timeout=30)
+    except Exception as e:
+        print(f"  aviso: não consegui enviar ao Telegram: {e}", file=sys.stderr)
+
+
+# --------------------------------------------------------------------------- histórico
+
+
+def comando_historico(cfg: dict, meses: int) -> None:
+    """Varre publicações passadas por UF e guarda as do nicho (base de órgãos semelhantes)."""
+    con = abrir_db()
+    hoje = dt.date.today()
+    inicio = hoje - dt.timedelta(days=30 * meses)
+    total = 0
+    for uf in cfg["historico"]["ufs"]:
+        for mod in cfg["historico"]["modalidades"]:
+            janela_ini = inicio
+            while janela_ini < hoje:
+                janela_fim = min(janela_ini + dt.timedelta(days=30), hoje)
+                print(f"[{uf}] {MODALIDADES.get(mod)} {janela_ini:%m/%Y}")
+                params = {"dataInicial": janela_ini.strftime("%Y%m%d"),
+                          "dataFinal": janela_fim.strftime("%Y%m%d"),
+                          "codigoModalidadeContratacao": mod, "uf": uf}
+                for r in paginar(f"{API_CONSULTA}/contratacoes/publicacao", params, 50, max_paginas=40):
+                    pontos, motivos = avaliar_objeto(
+                        f"{r.get('objetoCompra', '')} {r.get('informacaoComplementar', '')}", cfg)
+                    if pontos >= cfg["filtro"]["pontuacao_minima"] and r.get("numeroControlePNCP"):
+                        salvar(con, registro_para_linha(r, pontos, motivos, "historico"))
+                        total += 1
+                con.commit()
+                janela_ini = janela_fim + dt.timedelta(days=1)
+    print(f"{total} contratações do nicho guardadas. Buscando vencedores e preços...")
+    ids = [r[0] for r in con.execute(
+        "SELECT id FROM contratacoes WHERE id NOT IN (SELECT id FROM resultados_buscados)")]
+    for i, cid in enumerate(ids, 1):
+        print(f"  resultados {i}/{len(ids)}: {cid}")
+        buscar_resultados(con, cid)
+    con.close()
+
+
+def partes_id(cid: str) -> tuple[str, int, int]:
+    """'00394460000141-1-000123/2026' -> (cnpj, ano, sequencial)."""
+    m = re.match(r"^(\d{14})-\d+-(\d+)/(\d{4})$", cid.strip())
+    if not m:
+        raise ValueError(f"Código PNCP inválido: {cid}. Formato esperado: CNPJ-1-SEQUENCIAL/ANO")
+    return m.group(1), int(m.group(3)), int(m.group(2))
+
+
+def buscar_itens(cid: str) -> list[dict]:
+    cnpj, ano, seq = partes_id(cid)
+    itens = http_get(f"{API_PNCP}/orgaos/{cnpj}/compras/{ano}/{seq}/itens",
+                     {"pagina": 1, "tamanhoPagina": 100})
+    return itens if isinstance(itens, list) else (itens or {}).get("data", []) if itens else []
+
+
+def buscar_resultados(con: sqlite3.Connection, cid: str) -> None:
+    cnpj, ano, seq = partes_id(cid)
+    try:
+        itens = buscar_itens(cid)
+        for it in itens[:30]:
+            n = g(it, "numeroItem")
+            if n is None or it.get("temResultado") is False:
+                continue
+            res = http_get(f"{API_PNCP}/orgaos/{cnpj}/compras/{ano}/{seq}/itens/{n}/resultados") or []
+            for r in res if isinstance(res, list) else [res]:
+                con.execute("INSERT OR REPLACE INTO resultados VALUES (?,?,?,?,?,?,?,?,?,?)", (
+                    cid, n, g(it, "descricao"), g(r, "quantidadeHomologada", padrao=g(it, "quantidade")),
+                    g(it, "valorUnitarioEstimado"), g(r, "valorUnitarioHomologado"),
+                    g(r, "valorTotalHomologado"), g(r, "nomeRazaoSocialFornecedor", "razaoSocialFornecedor"),
+                    g(r, "niFornecedor"), g(r, "porteFornecedorNome", "porteFornecedor")))
+        con.execute("INSERT OR REPLACE INTO resultados_buscados VALUES (?,?)", (cid, dt.date.today().isoformat()))
+        con.commit()
+    except Exception as e:
+        print(f"    aviso: sem resultados para {cid}: {e}", file=sys.stderr)
+
+
+# --------------------------------------------------------------------------- analisar
+
+
+def detalhar_contratacao(cid: str) -> dict:
+    cnpj, ano, seq = partes_id(cid)
+    return http_get(f"{API_PNCP}/orgaos/{cnpj}/compras/{ano}/{seq}") or {}
+
+
+def baixar_documentos(cid: str, destino: Path, limite_mb: float) -> list[dict]:
+    """Baixa os arquivos do edital. ZIPs são abertos e os PDFs de dentro são usados."""
+    cnpj, ano, seq = partes_id(cid)
+    lista = http_get(f"{API_PNCP}/orgaos/{cnpj}/compras/{ano}/{seq}/arquivos") or []
+    destino.mkdir(parents=True, exist_ok=True)
+    docs, total = [], 0.0
+    for a in lista if isinstance(lista, list) else []:
+        url = g(a, "url", "uri", "link")
+        titulo = g(a, "titulo", "tipoDocumentoNome", padrao="documento")
+        if not url:
+            continue
+        try:
+            conteudo = http_get(url, binario=True)
+        except Exception as e:
+            docs.append({"titulo": titulo, "erro": str(e)})
+            continue
+        if not conteudo:
+            continue
+        arquivos = []
+        if conteudo[:2] == b"PK":
+            with zipfile.ZipFile(io.BytesIO(conteudo)) as z:
+                for nome in z.namelist():
+                    if nome.lower().endswith(".pdf"):
+                        arquivos.append((Path(nome).name, z.read(nome)))
+        elif conteudo[:4] == b"%PDF":
+            arquivos.append((f"{titulo}.pdf", conteudo))
+        else:
+            docs.append({"titulo": titulo, "url": url, "aviso": "formato não-PDF; leia manualmente"})
+        for nome, dados in arquivos:
+            nome_seguro = re.sub(r"[^\w.\- ]", "_", nome)[:120]
+            (destino / nome_seguro).write_bytes(dados)
+            mb = len(dados) / 1e6
+            incluir = total + mb <= limite_mb
+            total += mb if incluir else 0
+            docs.append({"titulo": titulo, "arquivo": str(destino / nome_seguro), "mb": round(mb, 2),
+                         "enviar_ia": incluir})
+    return docs
+
+
+def historico_orgao(cnpj: str, meses: int, cfg: dict) -> dict:
+    """Contratos do próprio órgão (todos, marcando os do nicho) e compras do nicho na base local."""
+    hoje = dt.date.today()
+    contratos = []
+    ini = hoje - dt.timedelta(days=30 * meses)
+    while ini < hoje:
+        fim = min(ini + dt.timedelta(days=365), hoje)
+        params = {"dataInicial": ini.strftime("%Y%m%d"), "dataFinal": fim.strftime("%Y%m%d"), "cnpjOrgao": cnpj}
+        for c in paginar(f"{API_CONSULTA}/contratos", params, 100, max_paginas=10):
+            # A API pode ignorar filtros sem avisar: confere o CNPJ do órgão no próprio registro.
+            if g(c.get("orgaoEntidade"), "cnpj") not in (None, cnpj):
+                continue
+            pontos, motivos = avaliar_objeto(g(c, "objetoContrato", padrao=""), cfg)
+            contratos.append({
+                "objeto": g(c, "objetoContrato"), "fornecedor": g(c, "nomeRazaoSocialFornecedor"),
+                "valor_global": g(c, "valorGlobal", "valorInicial"), "assinatura": g(c, "dataAssinatura"),
+                "vigencia_fim": g(c, "dataVigenciaFim"), "do_nicho": pontos >= cfg["filtro"]["pontuacao_minima"],
+                "controle": g(c, "numeroControlePNCP"),
+            })
+        ini = fim + dt.timedelta(days=1)
+    nicho = [c for c in contratos if c["do_nicho"]]
+    return {"contratos_do_nicho": nicho,
+            "total_contratos_periodo": len(contratos),
+            "fornecedores_frequentes_do_orgao": contar([c["fornecedor"] for c in contratos])[:10]}
+
+
+def contar(nomes) -> list[tuple[str, int]]:
+    cont: dict[str, int] = {}
+    for n in nomes:
+        if n:
+            cont[n] = cont.get(n, 0) + 1
+    return sorted(cont.items(), key=lambda x: -x[1])
+
+
+def historico_semelhantes(con: sqlite3.Connection, alvo: dict, cfg: dict, limite: int = 25) -> dict:
+    """Compras do nicho por outros órgãos, ordenadas por semelhança com a licitação alvo."""
+    termos_alvo = set(avaliar_objeto(alvo.get("objeto") or "", cfg)[1])
+    linhas = con.execute("SELECT id, cnpj, uf, municipio, orgao, esfera, modalidade, objeto, valor_estimado, "
+                         "valor_homologado, publicacao, motivos FROM contratacoes WHERE id != ?",
+                         (alvo["id"],)).fetchall()
+    pontuados = []
+    for (cid, cnpj, uf, mun, org, esf, mod, obj, ve, vh, pub, mot) in linhas:
+        termos = set((mot or "").split(", "))
+        s = len(termos & termos_alvo) * 2
+        s += 2 if uf == alvo.get("uf") else 0
+        s += 1 if esf and esf == alvo.get("esfera") else 0
+        s += 1 if cnpj == alvo.get("cnpj") else 0
+        if s > 0:
+            pontuados.append((s, {"id": cid, "orgao": org, "municipio": mun, "uf": uf, "modalidade": mod,
+                                  "objeto": obj, "valor_estimado": ve, "valor_homologado": vh,
+                                  "publicacao": pub}))
+    pontuados.sort(key=lambda x: (x[0], x[1]["publicacao"] or ""), reverse=True)
+    semelhantes = [p[1] for p in pontuados[:limite]]
+    for s in semelhantes:
+        res = con.execute("SELECT descricao, quantidade, valor_unit_estimado, valor_unit_homologado, "
+                          "valor_total_homologado, fornecedor, porte FROM resultados WHERE id=?",
+                          (s["id"],)).fetchall()
+        s["resultados"] = [dict(zip(["item", "qtd", "unit_estimado", "unit_homologado", "total_homologado",
+                                     "vencedor", "porte"], r)) for r in res]
+    descontos = [1 - s["valor_homologado"] / s["valor_estimado"] for s in semelhantes
+                 if s.get("valor_homologado") and s.get("valor_estimado")]
+    vencedores = contar(r["vencedor"] for s in semelhantes for r in s["resultados"])
+    return {
+        "contratacoes_semelhantes": semelhantes,
+        "desconto_medio_sobre_estimado": round(statistics.mean(descontos), 3) if descontos else None,
+        "desconto_mediano_sobre_estimado": round(statistics.median(descontos), 3) if descontos else None,
+        "amostras_desconto": len(descontos),
+        "vencedores_mais_frequentes": vencedores[:10],
+        "aviso": ("Base local vazia ou pequena: rode `python radar.py historico` para enriquecer."
+                  if len(linhas) < 20 else None),
+    }
+
+
+INSTRUCOES_PLANO = """Você é um consultor sênior de licitações públicas no Brasil, especialista em contratos de
+manutenção de equipamentos médico-hospitalares, assessorando a PCM Serviços de Manutenção (Manaus/AM).
+
+Monte o PLANO PARA GANHAR ESTA LICITAÇÃO ESPECÍFICA. Regras:
+- Baseie-se primeiro no edital e anexos enviados (cite item/cláusula e página sempre que possível),
+  depois no histórico do órgão e de órgãos semelhantes fornecido em JSON, e use a base de conhecimento
+  do sistema apenas como referência geral.
+- Não invente dados. Quando algo não estiver nos documentos, diga "não consta no edital" e indique o
+  que perguntar ao órgão (pedido de esclarecimento).
+- Datas: calcule as datas-limite reais (esclarecimento/impugnação, envio de proposta, sessão) a partir
+  das datas do edital. Hoje é {hoje}.
+- Seja prático e direto, em português do Brasil, escrito para o dono da empresa executar.
+
+Estrutura obrigatória (Markdown):
+1. Veredito: participar ou não, nota de atratividade de 0 a 10 e os 3 motivos principais.
+2. Resumo da licitação: órgão, objeto, lotes/itens, equipamentos e locais, valor estimado, modalidade,
+   critério de julgamento, modo de disputa, exclusividade ME/EPP, SRP, vigência, forma de pagamento.
+3. Calendário de ações com datas: do dia de hoje até a assinatura do contrato.
+4. Checklist de habilitação específico deste edital (cada documento exigido, com o item do edital,
+   e um alerta para o que costuma derrubar empresas). Destaque exigências técnicas difíceis.
+5. Riscos do termo de referência (peças, SLA no interior, logística, deslocamentos, multas, garantia,
+   pagamento) e, para cada um: aceitar e precificar, pedir esclarecimento ou impugnar. Traga o texto
+   pronto dos pedidos de esclarecimento/impugnação recomendados.
+6. Estratégia de preço: o que o histórico mostra (descontos praticados, preços homologados, vencedores
+   recorrentes e porte), faixa de lance sugerida em % do estimado, como calcular o preço mínimo (piso)
+   com os custos que devem entrar, e alerta de inexequibilidade.
+7. Concorrência: quem provavelmente vai disputar e como se diferenciar.
+8. Roteiro para o dia da sessão e para depois dela (proposta ajustada, documentos, recurso).
+9. O que fazer agora para ficar mais competitivo nas próximas licitações deste órgão.
+"""
+
+
+def comando_analisar(cfg: dict, cid: str, sem_ia: bool = False, so_contexto: bool = False) -> Path:
+    con = abrir_db()
+    cnpj, ano, seq = partes_id(cid)
+    print(f"Analisando {cid}...")
+    detalhe = detalhar_contratacao(cid)
+    linha = registro_para_linha(detalhe, *avaliar_objeto(detalhe.get("objetoCompra", ""), cfg), "analisada") \
+        if detalhe else None
+    if linha:
+        salvar(con, linha)
+        con.commit()
+    alvo = linha or {"id": cid, "cnpj": cnpj}
+    print("  itens...")
+    itens = buscar_itens(cid)
+    pasta = REL_DIR / "editais" / re.sub(r"[^\w]", "_", cid)
+    print("  documentos do edital...")
+    docs = [] if so_contexto else baixar_documentos(cid, pasta, cfg["analise"]["limite_mb_documentos"])
+    print("  histórico do órgão...")
+    hist_orgao = historico_orgao(cnpj, cfg["analise"]["meses_historico_orgao"], cfg)
+    print("  histórico de órgãos semelhantes...")
+    hist_sem = historico_semelhantes(con, alvo, cfg)
+    con.close()
+
+    contexto = {
+        "licitacao": {k: v for k, v in (linha or {}).items() if k not in ("bruto",)},
+        "itens": [{"numero": g(i, "numeroItem"), "descricao": g(i, "descricao"), "quantidade": g(i, "quantidade"),
+                   "unidade": g(i, "unidadeMedida"), "valor_unit_estimado": g(i, "valorUnitarioEstimado"),
+                   "valor_total": g(i, "valorTotal"), "beneficio_me_epp": g(i, "tipoBeneficioNome"),
+                   "criterio": g(i, "criterioJulgamentoNome")} for i in itens],
+        "documentos": [{k: v for k, v in d.items() if k != "arquivo"} | {"arquivo": Path(d["arquivo"]).name}
+                       if "arquivo" in d else d for d in docs],
+        "historico_do_orgao": hist_orgao,
+        "historico_de_orgaos_semelhantes": hist_sem,
+        "empresa": cfg["empresa"],
+    }
+    pasta.mkdir(parents=True, exist_ok=True)
+    (pasta / "contexto.json").write_text(json.dumps(contexto, ensure_ascii=False, indent=2, default=str),
+                                         encoding="utf-8")
+    instrucoes = INSTRUCOES_PLANO.format(hoje=dt.date.today().strftime("%d/%m/%Y"))
+    saida = pasta / "plano_para_ganhar.md"
+
+    if so_contexto:
+        print(f"Contexto salvo em {pasta / 'contexto.json'}")
+        return pasta
+    if sem_ia:
+        (pasta / "LEIA-ME.txt").write_text(
+            "Para gerar o plano sem API: abra o Claude (claude.ai), anexe os PDFs desta pasta, o arquivo\n"
+            "contexto.json e o playbook_licitacoes.md, e cole o texto de prompt.txt.\n", encoding="utf-8")
+        (pasta / "prompt.txt").write_text(instrucoes, encoding="utf-8")
+        print(f"Pacote de contexto pronto em {pasta}")
+        return pasta
+
+    plano = gerar_plano_com_ia(cfg, instrucoes, contexto, [d for d in docs if d.get("enviar_ia")])
+    cabecalho = (f"<!-- gerado em {dt.datetime.now():%d/%m/%Y %H:%M} | {cid} -->\n"
+                 f"> Rascunho gerado por IA. Revise e confirme tudo no edital antes de agir.\n\n")
+    saida.write_text(cabecalho + plano, encoding="utf-8")
+    print(f"Plano salvo em {saida}")
+    notificar(cfg, f"Plano pronto para {alvo.get('orgao') or cid}: {saida}")
+    return saida
+
+
+def gerar_plano_com_ia(cfg: dict, instrucoes: str, contexto: dict, docs: list[dict]) -> str:
+    try:
+        import anthropic
+    except ImportError:
+        sys.exit("Instale o pacote: pip install anthropic  (ou use --sem-ia)")
+    client = anthropic.Anthropic()
+    conteudo = []
+    for d in docs:
+        dados = base64.standard_b64encode(Path(d["arquivo"]).read_bytes()).decode()
+        conteudo.append({"type": "document", "title": Path(d["arquivo"]).name,
+                         "source": {"type": "base64", "media_type": "application/pdf", "data": dados}})
+    if not docs:
+        conteudo.append({"type": "text", "text": "ATENÇÃO: não foi possível baixar o edital em PDF. "
+                                                 "Trabalhe com os metadados e diga claramente o que falta verificar."})
+    conteudo.append({"type": "text", "text": "Dados estruturados (PNCP e histórico):\n```json\n" +
+                     json.dumps(contexto, ensure_ascii=False, default=str) + "\n```\n\n" + instrucoes})
+    sistema = [{"type": "text", "text": PLAYBOOK_PATH.read_text(encoding="utf-8"),
+                "cache_control": {"type": "ephemeral"}}]
+    try:
+        with client.beta.messages.stream(
+            model=cfg["analise"]["modelo"],
+            max_tokens=64000,
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+            thinking={"type": "adaptive"},
+            output_config={"effort": cfg["analise"].get("esforco", "high")},
+            system=sistema,
+            messages=[{"role": "user", "content": conteudo}],
+        ) as stream:
+            resp = stream.get_final_message()
+    except anthropic.AuthenticationError:
+        sys.exit("Credencial da API inválida. Rode `ant auth login` ou defina ANTHROPIC_API_KEY.")
+    except anthropic.RateLimitError:
+        sys.exit("Limite de uso da API atingido. Tente mais tarde.")
+    except anthropic.BadRequestError as e:
+        sys.exit(f"Requisição recusada pela API: {e.message}")
+    except anthropic.APIStatusError as e:
+        sys.exit(f"Erro da API ({e.status_code}): {e.message}")
+    except anthropic.APIConnectionError:
+        sys.exit("Sem conexão com a API da Anthropic.")
+    if resp.stop_reason == "refusal":
+        sys.exit("A IA recusou esta análise. Use --sem-ia e revise manualmente.")
+    texto = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+    if resp.stop_reason == "max_tokens":
+        texto += "\n\n> Aviso: a resposta foi cortada por tamanho."
+    return texto
+
+
+# --------------------------------------------------------------------------- CLI
+
+
+def main(argv=None) -> None:
+    p = argparse.ArgumentParser(description="Radar de licitações da PCM")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("buscar", help="busca oportunidades no PNCP")
+    b.add_argument("--analisar", type=int, default=0, help="gera o plano para as N melhores novas")
+    b.add_argument("--contexto", action="store_true", help="monta o contexto.json (histórico) de cada nova")
+    h = sub.add_parser("historico", help="monta a base de licitações semelhantes")
+    h.add_argument("--meses", type=int, default=24)
+    a = sub.add_parser("analisar", help="plano específico para ganhar uma licitação")
+    a.add_argument("id", help="código PNCP, ex.: 04312401000108-1-000123/2026")
+    a.add_argument("--sem-ia", action="store_true", help="só monta o pacote de contexto")
+    a.add_argument("--so-contexto", action="store_true", help="só o contexto.json, sem baixar o edital")
+    args = p.parse_args(argv)
+    cfg = carregar_config()
+    if args.cmd == "buscar":
+        comando_buscar(cfg, args.analisar, args.contexto)
+    elif args.cmd == "historico":
+        comando_historico(cfg, args.meses)
+    elif args.cmd == "analisar":
+        comando_analisar(cfg, args.id, args.sem_ia, args.so_contexto)
+
+
+if __name__ == "__main__":
+    main()

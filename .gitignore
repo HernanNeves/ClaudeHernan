@@ -1,0 +1,6 @@
+__pycache__/
+*.pdf
+*.zip
+relatorios/editais/*/LEIA-ME.txt
+relatorios/editais/*/prompt.txt
+relatorios/editais/*/plano_para_ganhar.md
