@@ -1,0 +1,14 @@
+name: diag
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in \
+            "https://pncp.gov.br/api/pncp/v1/orgaos/04011805000191/compras/2026/62" \
+            "https://pncp.gov.br/api/consulta/v1/orgaos/04011805000191/compras/2026/62" \
+            "https://pncp.gov.br/api/pncp/v1/orgaos/04011805000191/compras/2026/62/itens?pagina=1&tamanhoPagina=5" \
+            "https://pncp.gov.br/api/pncp/v1/orgaos/04011805000191/compras/2026/62/arquivos" \
+            "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20260101&dataFinal=20261209&cnpjOrgao=04011805000191&pagina=1&tamanhoPagina=10" ; do
+            echo "=== $u"; curl -s -D - -o /tmp/b -m 60 -A "radar-licitacoes/0.1" "$u" | head -12; head -c 1500 /tmp/b; echo; sleep 6; done
