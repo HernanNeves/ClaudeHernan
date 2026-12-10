@@ -3,7 +3,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCM: clientes e campo</title>
 <meta name="robots" content="noindex">
-<link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;PCM Campo&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;start_url&quot;:&quot;./&quot;,&quot;theme_color&quot;:&quot;%2300a862&quot;}">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
 <meta name="theme-color" content="#00a862">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
@@ -18,23 +20,24 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.placar b{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600}
-header{background:var(--green);color:#04150c;padding:24px max(5vw,16px) 0}
-.marca{margin:0;font-weight:600;font-size:14px;opacity:.8}
+header{background:var(--green);color:#04150c;padding:20px max(5vw,16px) 4px}
+.marca{margin:0;font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.marca span{opacity:.8}.marca a{color:#04150c;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
 h1{margin:2px 0 4px;font-size:clamp(28px,4.5vw,40px);line-height:1.05;text-wrap:balance}
 header p{margin:0 0 14px;max-width:70ch}
-.tabs{position:sticky;top:0;z-index:5;background:var(--green);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);margin:0 calc(-1*max(5vw,16px))}
+.tabs{position:sticky;top:0;z-index:5;background:var(--green);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
 .tabs a{flex:none;padding:12px 16px;color:#04150c;text-decoration:none;font-weight:600;border-radius:12px 12px 0 0}
 .tabs a[aria-current]{background:var(--bg);color:var(--ink)}
 main{max-width:1000px;margin:0 auto;padding:20px max(4vw,14px) 70px}
 h2{font-size:26px;line-height:1.15;margin:6px 0 4px}h3{font-size:19px;line-height:1.25;margin:0 0 4px}
 .mute{color:var(--mute)}.small{font-size:14px}.intro{margin:0 0 14px;max-width:72ch;color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;scroll-margin-top:60px}
 .passo{display:flex;gap:10px;align-items:baseline}.passo .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#04150c;display:grid;place-items:center;font-weight:700;font-size:14px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
 label{display:grid;gap:4px;font-size:13px;font-weight:500;color:var(--mute)}
 input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
 textarea{min-height:110px;resize:vertical}
-.check{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);min-height:44px}.check input{width:20px;height:20px;min-height:0}
+.check{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);min-height:44px}.check input{flex:none;width:22px;height:22px;min-height:0}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}label.btn:focus-within{outline:3px solid var(--green);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--card);text-decoration:none;font:inherit;font-weight:600;cursor:pointer}
 .btn:hover{border-color:var(--ink)}.btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn.verde{background:var(--green);border-color:var(--green);color:#04150c}
 .btn.perigo{color:var(--red)}.btn.grande{min-height:56px;font-size:17px;padding:0 22px}.btn[disabled]{opacity:.5;cursor:default}
@@ -60,25 +63,26 @@ details.msg summary{cursor:pointer;font-weight:600;min-height:32px}
 .fotos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.fotos figure{margin:0;position:relative}
 .fotos img{width:96px;height:96px;object-fit:cover;border-radius:10px;display:block}
 .fotos button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font-size:16px}
-.aviso{border-left:4px solid var(--green);padding:10px 14px;background:var(--card);border-radius:0 12px 12px 0;margin:12px 0}
+.aviso.lembrar{border-left-color:var(--amber)}.aviso{border-left:4px solid var(--green);padding:10px 14px;background:var(--card);border-radius:0 12px 12px 0;margin:12px 0}
 .vazio{text-align:center;padding:28px 18px}.vazio p{max-width:52ch;margin:6px auto}
 .mic.ouvindo{background:var(--red);border-color:var(--red);color:#fff}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:20;max-width:90vw;text-align:center}
-@media(max-width:600px){.filtros .row{grid-template-columns:1fr 1fr;gap:8px}.filtros .row>label:first-child{grid-column:1/-1}.filtros .check{font-size:14px;align-items:flex-start}.intro{font-size:15px}.acoes .btn{flex:1 1 auto}.topo select{width:100%}.placar div{padding:10px;font-size:13px}.card{padding:14px}}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:0 8px}.tabs a{padding:12px 2px;text-align:center;font-size:14px;border-radius:10px 10px 0 0}.filtros .row{grid-template-columns:1fr 1fr;gap:8px}.filtros .row>label:first-child{grid-column:1/-1}.filtros .check{font-size:14px;align-items:flex-start}.intro{font-size:15px}.acoes .btn{flex:1 1 auto}.topo select{width:100%}.placar div{padding:10px;font-size:13px}.card{padding:14px}}
 @media(prefers-reduced-motion:no-preference){#toast{animation:sobe .2s ease-out}@keyframes sobe{from{opacity:0;transform:translate(-50%,8px)}}}
 </style></head><body>
 <header>
-<p class="marca" id="marca">PCM Serviços de Manutenção</p>
+<p class="marca"><span id="marca">PCM Serviços de Manutenção</span><a href="/licitacoes">Licitações abertas →</a></p>
 <h1>Clientes e campo</h1>
 <p>Achar clientes, lembrar preventivas e entregar o relatório técnico, tudo no celular.</p>
+</header>
 <nav class="tabs" aria-label="Seções">
 <a href="#prospeccao" data-aba="prospeccao">Prospecção</a>
 <a href="#preventivas" data-aba="preventivas">Preventivas</a>
-<a href="#relatorio" data-aba="relatorio">Relatório técnico</a>
+<a href="#relatorio" data-aba="relatorio">Relatório</a>
 <a href="#empresa" data-aba="empresa">Configurar</a>
 </nav>
-</header>
 <main>
+<div class="aviso lembrar" id="lembrarCopia" hidden></div>
 
 <section id="prospeccao">
 <div class="aviso" id="boasVindas" hidden><b>Primeiro passo:</b> abra <a href="#empresa">Configurar</a> e preencha seu nome e telefone. Eles entram na assinatura das mensagens e no PDF.</div>
@@ -163,8 +167,7 @@ details.msg summary{cursor:pointer;font-weight:600;min-height:32px}
 <p class="small mute" id="rDicaMic">Toque em "Ditar" e fale como se estivesse explicando para o dono. Depois é só revisar o texto.</p>
 <div class="acoes" style="margin-top:4px">
 <button class="btn verde grande mic" id="rMic" hidden>Ditar</button>
-<label class="btn grande" for="rFotos">Tirar ou escolher fotos</label>
-<input id="rFotos" type="file" accept="image/*" multiple hidden>
+<label class="btn grande">Tirar ou escolher fotos<input id="rFotos" class="so-leitor" type="file" accept="image/*" multiple></label>
 </div>
 <label style="margin-top:12px">Anotações
 <textarea id="rNotas" placeholder="Ex.: raio-x não liberava exposição, troquei o fusível da placa de comando, calibrei kV, testei 10 exposições, tudo ok. Recomendo trocar a ampola em 6 meses."></textarea></label>
@@ -211,7 +214,7 @@ details.msg summary{cursor:pointer;font-weight:600;min-height:32px}
 <div class="card">
 <h3>Cópia de segurança</h3>
 <p class="small mute">Tudo o que você cadastra fica só neste aparelho. Baixe uma cópia toda semana e guarde no Drive ou no WhatsApp. Para usar em outro celular, restaure a cópia lá.</p>
-<div class="acoes"><button class="btn main" id="bBaixar">Baixar cópia</button><label class="btn" for="bArq">Restaurar cópia</label><input id="bArq" type="file" accept=".json,application/json" hidden></div>
+<div class="acoes"><button class="btn main" id="bBaixar">Baixar cópia</button><label class="btn">Restaurar cópia<input id="bArq" class="so-leitor" type="file" accept=".json,application/json"></label></div>
 <p class="small mute" id="bInfo"></p>
 </div>
 <div class="card">
@@ -231,7 +234,7 @@ details.msg summary{cursor:pointer;font-weight:600;min-height:32px}
 </main>
 <div id="toast" role="status" hidden></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/vendor/jspdf.umd.min.js" defer></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -245,6 +248,8 @@ const digitos = t => String(t || "").replace(/\D/g, "");
 const celular = t => { const d = digitos(t).replace(/^55/, ""); return d.length === 11 && d[2] === "9" ? "55" + d : ""; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const SIGLAS = new Set(["UBS","USF","UPA","SPA","CAPS","LTDA","ME","EPP","SA","AM","II","III","IV","HPS","EPS","CEO","CME","SUS","UTI","HUGV","FMT","HEMOAM","FCECON","EIRELI","SAMEL","CNES"]);
+const MUN = { Alvaraes: "Alvarães", Amatura: "Amaturá", Anama: "Anamã", Apui: "Apuí", Codajas: "Codajás", Eirunepe: "Eirunepé", Guajara: "Guajará", Humaita: "Humaitá", Japura: "Japurá", Jurua: "Juruá", Jutai: "Jutaí", Labrea: "Lábrea", Manicore: "Manicoré", Maraa: "Maraã", Maues: "Maués", Nhamunda: "Nhamundá", "Novo Airao": "Novo Airão", "Novo Aripuana": "Novo Aripuanã", "Santo Antonio Do Ica": "Santo Antônio do Içá", "Sao Gabriel Da Cachoeira": "São Gabriel da Cachoeira", "Sao Paulo De Olivenca": "São Paulo de Olivença", "Sao Sebastiao Do Uatuma": "São Sebastião do Uatumã", Tapaua: "Tapauá", Tefe: "Tefé", Uarini: "Uarini", Urucara: "Urucará", "Careiro Da Varzea": "Careiro da Várzea" };
+const municipio = m => MUN[m] || String(m || "").replace(/ (Do|Da|De|Dos|Das) /g, w => w.toLowerCase());
 const MIN = new Set(["de","da","do","das","dos","e","em","para","a","o"]);
 const bonito = s => /[a-z]/.test(s || "") ? s : String(s || "").toLowerCase().split(/\s+/).map((w, i) => {
   const u = w.toUpperCase(); if (SIGLAS.has(u) || (/^[A-Z]{2,4}$/.test(u) && !/[AEIOU]/.test(u))) return u;
@@ -256,6 +261,7 @@ let reco = null;
 const CHAVE = "pcm-app-v1", CHAVE_IA = "pcm-app-ia";
 const ia = () => { try { return localStorage.getItem(CHAVE_IA) || ""; } catch { return ""; } };
 function guardar() {
+  setTimeout(() => typeof infoBackup === "function" && infoBackup());
   try { localStorage.setItem(CHAVE, JSON.stringify({ empresa, equipamentos, abordagens, os: osLista, salvo: new Date().toISOString() })); }
   catch { aviso("Não foi possível guardar neste navegador"); }
 }
@@ -305,10 +311,12 @@ function osModelo(notas) {
   for (const f of frases) {
     const n = norm(f);
     const k = /recomend|sugiro|precisa(ra)? (trocar|de)|proxima|em breve/.test(n) ? "recomendacoes"
+      : /nao (lig|funcion|liber|aquec|esquent|sai|imprim|carreg|acend|faz|da )|defeito|parad|quebr|erro|falha|reclam|vazament|com problema/.test(n) ? "problema"
       : /troquei|substitu|trocad|peca nova/.test(n) ? "pecas"
-      : /test|medi|calibr|aferi|\bkv\b|\bma\b|\bmas\b|temperatura|pressao|ciclo|exposic/.test(n) ? "testes"
-      : /nao (lig|funcion|liber|aquec|esquent|sai|imprim|carreg|acend)|defeito|parad|quebr|erro|falha|reclam|vazament/.test(n) ? "problema" : "servicos";
-    g[k].push(f.charAt(0).toUpperCase() + f.slice(1) + ".");
+      : /^calibr|test|medi|aferi|\bkv\b|\bma\b|\bmas\b|temperatura|pressao|ciclo|exposic/.test(n) ? "testes" : "servicos";
+    const frase = f.charAt(0).toUpperCase() + f.slice(1) + ".";
+    g[k].push(frase);
+    if (k === "pecas" || /^calibr/.test(n)) g.servicos.push(frase);
   }
   const nt = norm(notas);
   return { problema: g.problema.join(" "), diagnostico: "", servicos: g.servicos.join(" "), pecas: g.pecas.join("\n"), testes: g.testes.join(" "), recomendacoes: g.recomendacoes.join(" "),
@@ -334,7 +342,7 @@ function preencherEmpresa() {
   for (const [k, v] of Object.entries(empresa)) if ($("fEmp").elements[k]) $("fEmp").elements[k].value = v;
   $("marca").textContent = emp().nome || "PCM Serviços de Manutenção";
   $("boasVindas").hidden = !!emp().vendedor;
-  if (!$("rTec").value && empresa.rt) $("rTec").value = empresa.rt;
+  if (!$("rTec").value && (empresa.rt || empresa.vendedor)) $("rTec").value = empresa.rt || empresa.vendedor;
 }
 $("fEmp").addEventListener("submit", async ev => {
   ev.preventDefault(); empresa = lerEmpresaForm(); preencherEmpresa();
@@ -360,7 +368,7 @@ function cardProspect(c) {
     <p class="lbl">Se ligar</p><div class="saida">${esc((t.roteiro_ligacao || []).map((l, i) => `${i + 1}. ${l}`).join("\n"))}</div>
     <p class="lbl">Próximo passo</p><div class="saida">${esc(t.proximo_passo)}</div></details>` : "";
   return `<article class="card" id="p${esc(c.cnes)}">
-  <div class="topo"><div><p class="meta">${esc(c.municipio)} · ${esc(c.segmento)}</p><h3>${esc(bonito(c.nome))}</h3><p class="meta">${esc(bonito(c.tipo))}</p></div>
+  <div class="topo"><div><p class="meta">${esc(municipio(c.municipio))} · ${esc(c.segmento)}</p><h3>${esc(bonito(c.nome))}</h3><p class="meta">${esc(bonito(c.tipo))}</p></div>
   <select data-sit="${esc(c.cnes)}" aria-label="Situação">${SIT.map(s => `<option ${s === (ab.situacao || "Novo") ? "selected" : ""}>${s}</option>`).join("")}</select></div>
   <ul class="chips">${c.equipamentos.slice(0, 6).map(chip).join("")}${resto > 0 ? `<li>+${resto} outros</li>` : ""}</ul>
   <div class="contato">${tel}${c.email ? `<span>${esc(c.email)}</span>` : ""}${c.endereco ? `<span>${esc([c.endereco, c.bairro].filter(Boolean).join(", "))}</span>` : ""}</div>
@@ -376,7 +384,7 @@ function desenharProspects() {
   const q = norm($("pQ").value), seg = $("pSeg").value, sit = $("pSit").value, mun = $("pMun").value, so = $("pTelSo").checked, par = $("pPar").checked;
   filtrados = clientes.filter(c => (!seg || c.segmento === seg) && (!mun || c.municipio === mun) && (!so || c.telefone) && (!par || c.parados > 0) &&
     (!sit || (abordagens[c.cnes]?.situacao || "Novo") === sit) &&
-    (!q || norm([c.nome, c.razao_social, c.bairro, c.municipio, c.tipo, c.equipamentos.map(i => i.nome).join(" ")].join(" ")).includes(q)));
+    (!q || norm([c.nome, c.razao_social, c.bairro, c.municipio, municipio(c.municipio), c.tipo, c.equipamentos.map(i => i.nome).join(" ")].join(" ")).includes(q)));
   let lista = filtrados.slice(0, mostrar);
   const foco = focoCnes && clientes.find(c => c.cnes === focoCnes);
   if (foco) lista = [foco, ...lista.filter(c => c !== foco)];
@@ -384,8 +392,9 @@ function desenharProspects() {
   $("pMais").hidden = filtrados.length <= mostrar;
   $("pN").textContent = filtrados.length.toLocaleString("pt-BR");
   $("pTel").textContent = filtrados.filter(c => c.telefone).length.toLocaleString("pt-BR");
-  $("pCont").textContent = Object.values(abordagens).filter(a => a.situacao && a.situacao !== "Novo").length;
+  contarContatados();
 }
+function contarContatados() { $("pCont").textContent = Object.values(abordagens).filter(a => a.situacao && a.situacao !== "Novo").length; }
 for (const id of ["pQ", "pSeg", "pSit", "pMun", "pTelSo", "pPar"]) $(id).addEventListener("input", () => { mostrar = 30; focoCnes = ""; desenharProspects(); });
 $("pMais").addEventListener("click", () => { mostrar += 30; desenharProspects(); });
 
@@ -395,7 +404,7 @@ async function salvarAbordagem(cnes, dados) {
 }
 $("pLista").addEventListener("change", async ev => {
   const s = ev.target.closest("[data-sit]"); if (!s) return;
-  try { await salvarAbordagem(s.dataset.sit, { situacao: s.value }); aviso("Situação salva: " + s.value); } catch { aviso("Não foi possível salvar"); }
+  try { await salvarAbordagem(s.dataset.sit, { situacao: s.value }); contarContatados(); aviso("Situação salva: " + s.value); } catch { aviso("Não foi possível salvar"); }
 });
 $("pLista").addEventListener("click", async ev => {
   const cp = ev.target.closest("[data-copiar]");
@@ -434,7 +443,7 @@ fetch("../clientes/clientes.json").then(r => { if (!r.ok) throw 0; return r.json
   $("pInfo").textContent = `${clientes.length.toLocaleString("pt-BR")} clínicas, hospitais e unidades de saúde do Amazonas com equipamentos que a PCM atende, pelo cadastro público CNES (${clientesComp}). Os primeiros têm mais equipamentos de imagem, aparelhos fora de uso e o perfil que mais compra.`;
   const op = (el, vals) => el.insertAdjacentHTML("beforeend", vals.map(v => `<option>${esc(v)}</option>`).join(""));
   op($("pSeg"), [...new Set(clientes.map(c => c.segmento))].sort());
-  op($("pMun"), [...new Set(clientes.map(c => c.municipio))].sort((a, b) => a.localeCompare(b, "pt")));
+  $("pMun").insertAdjacentHTML("beforeend", [...new Set(clientes.map(c => c.municipio))].sort((a, b) => a.localeCompare(b, "pt")).map(v => `<option value="${esc(v)}">${esc(municipio(v))}</option>`).join(""));
   desenharProspects();
 }).catch(() => { $("pInfo").textContent = "A lista do CNES não carregou. Recarregue a página."; });
 
@@ -654,6 +663,9 @@ function desenharHist() { $("rHist").innerHTML = osLista.slice(0, 15).map(o => `
 /* ---------- capacidades ---------- */
 try { const d = JSON.parse(localStorage.getItem(CHAVE) || "{}"); empresa = d.empresa || {}; equipamentos = d.equipamentos || []; abordagens = d.abordagens || {}; osLista = d.os || []; } catch {}
 desenharEquip(); desenharHist(); rota(); preencherEmpresa(); $("iaChave").value = ia();
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+addEventListener("load", () => { if (!/^c\d{7}$/.test(location.hash.slice(1))) window.scrollTo(0, 0); });
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 $("iaSalvar").addEventListener("click", () => { try { const v = $("iaChave").value.trim(); v ? localStorage.setItem(CHAVE_IA, v) : localStorage.removeItem(CHAVE_IA); aviso(v ? "Chave salva neste aparelho" : "IA desligada"); } catch { aviso("Não foi possível salvar"); } });
 $("bBaixar").addEventListener("click", () => { baixar(`pcm-copia-${hoje()}.json`, new Blob([JSON.stringify({ empresa, equipamentos, abordagens, os: osLista, versao: 1 }, null, 1)], { type: "application/json" })); try { localStorage.setItem(CHAVE + "-backup", hoje()); } catch {} infoBackup(); });
 $("bArq").addEventListener("change", async ev => {
@@ -663,7 +675,14 @@ $("bArq").addEventListener("change", async ev => {
     guardar(); preencherEmpresa(); desenharEquip(); desenharHist(); desenharProspects(); aviso(`Cópia restaurada: ${equipamentos.length} equipamento(s)`);
   } catch { aviso("Esse arquivo não é uma cópia do app"); }
 });
-function infoBackup() { let u = ""; try { u = localStorage.getItem(CHAVE + "-backup") || ""; } catch {} $("bInfo").textContent = u ? `Última cópia baixada em ${br(u)}.` : "Nenhuma cópia baixada ainda."; }
+function infoBackup() {
+  let u = ""; try { u = localStorage.getItem(CHAVE + "-backup") || ""; } catch {}
+  $("bInfo").textContent = u ? `Última cópia baixada em ${br(u)}.` : "Nenhuma cópia baixada ainda.";
+  const temDados = equipamentos.length || osLista.length || Object.keys(abordagens).length;
+  const atraso = u ? -dias(u) : Infinity;
+  $("lembrarCopia").hidden = !temDados || atraso < 7;
+  $("lembrarCopia").innerHTML = `<b>Faça uma cópia de segurança.</b> ${u ? `A última foi há ${atraso} dias.` : "Você ainda não baixou nenhuma."} Seus cadastros ficam só neste aparelho. <a href="#empresa">Baixar cópia em Configurar</a>`;
+}
 infoBackup();
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (SR) {

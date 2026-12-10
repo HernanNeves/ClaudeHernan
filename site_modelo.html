@@ -29,8 +29,9 @@ header.top p{margin:8px 0 0;max-width:60ch}
 .stat{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
 .stat b{display:block;font:600 clamp(22px,3.4vw,30px)/1.1 "Space Grotesk",sans-serif}
 .stat span{color:var(--mute);font-size:14px}
-nav.sec{display:flex;gap:6px;margin:18px 0 0}
-nav.sec a{padding:8px 14px;border-radius:99px;text-decoration:none;font-weight:600;color:var(--mute)}
+nav.sec{display:flex;flex-wrap:wrap;gap:4px 6px;margin:18px 0 0}
+nav.sec a{flex:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;text-decoration:none;font-weight:600;color:var(--mute)}
+nav.sec a:hover{color:var(--ink)}
 nav.sec a[aria-current=page]{background:var(--ink);color:var(--bg)}
 main{padding:22px 0 60px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
@@ -190,7 +191,7 @@ $("sP").textContent = prox ? dataBr(prox.encerramento) : "—";
 if (DADOS.atualizado) $("sub").textContent = `Manutenção de equipamentos médico-hospitalares no Amazonas. Atualizado em ${DADOS.atualizado}.`;
 if (DADOS.secoes?.length) {
   $("secoes").hidden = false;
-  $("secoes").innerHTML = `<a href="./" aria-current="page">Licitações</a>` + DADOS.secoes.map(s => `<a href="${esc(s.url)}">${esc(s.nome)}</a>`).join("");
+  $("secoes").innerHTML = `<a href="/" aria-current="page">Licitações</a>` + DADOS.secoes.map(s => `<a href="${esc(s.url)}">${esc(s.nome)}</a>`).join("");
 }
 $("rodape").textContent = `Dados do Portal Nacional de Contratações Públicas (PNCP). Base de comparação: ${DADOS.base_historico || 0} contratações do nicho, ${DADOS.base_resultados || 0} com vencedor e preço. Confira sempre o edital antes de agir.`;
 
