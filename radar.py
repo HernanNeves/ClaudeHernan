@@ -495,6 +495,33 @@ def _data_iso(v) -> str | None:
     return f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else None
 
 
+LOCAIS_AM = re.compile(r"amazon|manaus|tabatinga|humaita|tefe|parintins|itacoatiara|coari|manacapuru|sao gabriel|"
+                       r"barcelos|eirunepe|labrea|benjamin constant|maues|boca do acre|santo antonio do ica|"
+                       r"distrito naval|comando militar da amazonia|12. regiao militar|cma\b|7. comar|ala 8")
+INICIO_MANUTENCAO = re.compile(r"manutencao|assistencia tecnica|calibracao|conserto|reparo|engenharia clinica")
+
+
+def consertar_texto(t) -> str:
+    """Corrige texto UTF-8 lido duas vezes (ex.: 'FUNDAÃ‡ÃƒO')."""
+    t = str(t or "")
+    if "Ã" in t or "Â" in t:
+        for cod in ("cp1252", "latin-1"):
+            try:
+                return t.encode(cod).decode("utf-8")
+            except (UnicodeEncodeError, UnicodeDecodeError):
+                continue
+    return t
+
+
+def prevista_relevante(descricao: str, esfera: str | None, unidade: str | None) -> bool:
+    """Só compras cujo objeto principal é manutenção, e de unidades no Amazonas quando o órgão é federal."""
+    if not INICIO_MANUTENCAO.search(normalizar(descricao)[:70]):
+        return False  # ex.: locação de equipamento com manutenção inclusa
+    if esfera == "F" and not LOCAIS_AM.search(normalizar(unidade)):
+        return False  # órgão federal: o plano traz unidades do país inteiro
+    return True
+
+
 def ler_csv_pca(bruto: bytes) -> list[dict]:
     for cod in ("utf-8-sig", "latin-1"):
         try:
@@ -512,13 +539,13 @@ def comando_previstas(cfg: dict) -> None:
     con = abrir_db()
     hoje = dt.date.today()
     ufs = cfg.get("previstas", {}).get("ufs", cfg["ufs"])
-    orgaos = con.execute(f"SELECT cnpj, nome, uf, municipio FROM orgaos WHERE uf IN ({','.join('?' * len(ufs))})",
+    orgaos = con.execute(f"SELECT cnpj, nome, uf, municipio, esfera FROM orgaos WHERE uf IN ({','.join('?' * len(ufs))})",
                          ufs).fetchall()
     anos = [hoje.year, hoje.year + 1]
     print(f"Planos anuais: {len(orgaos)} órgãos x anos {anos}")
     cab_mostrado = False
     achados = 0
-    for i, (cnpj, nome, uf, municipio) in enumerate(orgaos, 1):
+    for i, (cnpj, nome, uf, municipio, esfera) in enumerate(orgaos, 1):
         for ano in anos:
             try:
                 bruto = http_get(f"{API_PNCP}/orgaos/{cnpj}/pca/{ano}/csv", binario=True, tentativas=2, timeout=40)
@@ -530,6 +557,7 @@ def comando_previstas(cfg: dict) -> None:
             linhas = ler_csv_pca(bruto)
             if not linhas:
                 continue
+            con.execute("DELETE FROM previstas WHERE cnpj=? AND ano=?", (cnpj, ano))
             cab = list(linhas[0].keys())
             if not cab_mostrado:
                 print("  colunas do CSV:", cab)
@@ -538,7 +566,8 @@ def comando_previstas(cfg: dict) -> None:
             c_cat = _coluna(cab, "categoria")
             c_val = _coluna(cab, "valortotal", "valororcamento", "valor")
             c_data = _coluna(cab, "datadesejada", "data")
-            c_uni = _coluna(cab, "unidaderequisitante", "nomeunidade", "unidade")
+            c_uni = _coluna(cab, "unidaderesponsavel", "unidaderequisitante", "nomeunidade", "unidade")
+            c_nome = _coluna(cab, "nomedafuturacontratacao")
             c_classe = _coluna(cab, "classificacaosuperiornome", "pdmdescricao", "grupocontratacaonome")
             c_num = _coluna(cab, "numeroitem", "item")
             for k, ln in enumerate(linhas):
@@ -546,13 +575,19 @@ def comando_previstas(cfg: dict) -> None:
                 pontos, _ = avaliar_objeto(texto, cfg)
                 if pontos < cfg["filtro"]["pontuacao_minima"]:
                     continue
+                desc = consertar_texto(ln.get(c_desc) if c_desc else texto).strip()
+                unidade = consertar_texto(ln.get(c_uni)) if c_uni else ""
+                if not prevista_relevante(desc, esfera, unidade):
+                    continue
+                if c_nome and ln.get(c_nome):
+                    unidade = f"{unidade} · {consertar_texto(ln.get(c_nome)).strip()}"[:200]
                 data = _data_iso(ln.get(c_data)) if c_data else None
                 if data and data < hoje.replace(day=1).isoformat():
                     continue
                 chave = str(ln.get(c_num) or k) if c_num else str(k)
                 con.execute("INSERT OR REPLACE INTO previstas VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                            (cnpj, ano, chave, nome, uf, municipio, (ln.get(c_desc) or "").strip() if c_desc else texto,
-                             ln.get(c_cat) if c_cat else None, ln.get(c_uni) if c_uni else None,
+                            (cnpj, ano, chave, nome, uf, municipio, desc,
+                             ln.get(c_cat) if c_cat else None, unidade,
                              _numero(ln.get(c_val)) if c_val else None, data, pontos,
                              dt.datetime.now().isoformat(timespec="seconds")))
                 achados += 1

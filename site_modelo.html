@@ -106,7 +106,8 @@ body.det .stats,body.det #sub{display:none}body.det header.top h1{font-size:clam
 .fut-head h2{font-size:24px}.fut-head p{color:var(--mute);margin:6px 0 14px;max-width:70ch}
 .mes{text-align:center;border-radius:12px;padding:10px 6px;background:light-dark(#eef1ff,#141a33);color:light-dark(#3346a8,#a9b6ff)}
 .mes b{display:block;font:600 20px/1 "Space Grotesk",sans-serif;text-transform:capitalize}.mes span{font-size:12px;font-weight:600}
-.item.fut{cursor:default}.item.fut:hover{transform:none;border-color:var(--line)}
+.item.fut{cursor:default}.item.fut .obj b{color:var(--ink);font-weight:600}
+#verTodas{justify-self:start}.item.fut:hover{transform:none;border-color:var(--line)}
 .tag.abre{background:light-dark(#eef1ff,#141a33);color:light-dark(#3346a8,#a9b6ff)}
 .msg:empty{display:none}
 @media (max-width:640px){.acoes{display:grid;grid-template-columns:1fr 1fr}.acoes .btn{padding:0 10px;font-size:14px;text-align:center}.acoes .btn.main{grid-column:1/-1}}
@@ -207,17 +208,32 @@ function renderLista(){
 <div><h2>${esc(x.municipio)} · ${esc(x.orgao)}</h2><p class="obj">${esc(x.objeto)}</p>${x.plano && !x.plano_previo ? `<span class="tag">Plano com IA</span> ` : ""}${faltam(x.abertura) > 0 ? `<span class="tag abre">Propostas abrem em ${esc(dataBr(x.abertura))}</span> ` : ""}<span class="ver">Ver plano e detalhes →</span></div>
 <div class="val">${esc(brl(x.valor_estimado))}<small>${esc(x.modalidade || "")}</small></div></a>`; }).join("");
 }
+function descPCA(t){
+  t = String(t || "");
+  const tipo = caixa(t.split(/,|caracter/i)[0]).replace(/\s+$/, "");
+  let det = (/caracter[ií]stica\(s\)\s*:\s*([\s\S]*)/i.exec(t) || [])[1] || "";
+  det = det.replace(/,?\s*caracter[ií]sticas? adiciona[il]\(?[ie]?s?\)?\s*:.*$/i, "").replace(/[\s,.;]+$/, "").trim();
+  det = det ? det.charAt(0).toUpperCase() + det.slice(1) : "";
+  return {tipo, det};
+}
+let verTodas = false;
 function renderFuturas(){
   const q = norm($("busca").value), F = (DADOS.previstas || []).filter(p => !q || norm([p.orgao, p.municipio, p.descricao, p.unidade].join(" ")).includes(q));
   if (!(DADOS.previstas || []).length) { $("futuras").innerHTML = `<div class="vazio">Nenhuma compra de manutenção prevista encontrada ainda. O radar lê os planos anuais dos órgãos toda segunda-feira.</div>`; return; }
   if (!F.length) { $("futuras").innerHTML = `<div class="vazio">Nada previsto para essa busca.</div>`; return; }
-  $("futuras").innerHTML = F.map(p => { const d = dt(p.data);
-    const mes = d && !isNaN(d) ? d.toLocaleDateString("pt-BR", {month:"short"}).replace(".", "") : "—", ano = d && !isNaN(d) ? d.getFullYear() : p.ano;
+  const mostrar = verTodas || q ? F : F.slice(0, 6);
+  $("futuras").innerHTML = mostrar.map(p => { const d = dt(p.data), ds = descPCA(p.descricao), org = nomeProprio(p.orgao);
+    const local = p.municipio && !norm(org).includes(norm(p.municipio)) ? p.municipio + " · " : "";
+    const uni = p.unidade && !norm(org).includes(norm(p.unidade).slice(0, 20)) ? nomeProprio(p.unidade) : "";
+    const anoTodo = !p.data || /-12-31$/.test(p.data);
+    const mes = anoTodo ? "Ano" : d && !isNaN(d) ? d.toLocaleDateString("pt-BR", {month:"short"}).replace(".", "") : "—", ano = d && !isNaN(d) ? d.getFullYear() : p.ano;
     return `<div class="item fut"><div class="mes"><b>${esc(mes)}</b><span>${esc(ano)}</span></div>
-<div><h2>${esc(p.municipio || "")}${p.municipio ? " · " : ""}${esc(nomeProprio(p.orgao))}</h2><p class="obj">${esc(caixa(p.descricao))}</p>${p.unidade ? `<span class="tag abre">${esc(nomeProprio(p.unidade))}</span>` : ""}</div>
-<div class="val">${esc(brl(p.valor))}<small>previsto para ${esc(p.data ? dataBr(p.data) : String(p.ano))}</small></div></div>`; }).join("");
+<div><h2>${esc(local)}${esc(org)}</h2><p class="obj"><b>${esc(ds.tipo)}</b>${ds.det ? ": " + esc(ds.det) : ""}</p>${uni ? `<span class="tag abre">${esc(uni)}</span>` : ""}</div>
+<div class="val">${esc(brl(p.valor))}<small>${esc(!p.data || /-12-31$/.test(p.data) ? `previsto ao longo de ${p.ano}` : `previsto para ${dataBr(p.data)}`)}</small></div></div>`; }).join("")
+    + (F.length > mostrar.length ? `<button class="btn" type="button" id="verTodas">Ver todas as ${F.length} compras previstas</button>` : "");
 }
 $("busca").addEventListener("input", () => { renderLista(); renderFuturas(); });
+$("futuras").addEventListener("click", e => { if (e.target.id === "verTodas") { verTodas = true; renderFuturas(); } });
 $("ordem").addEventListener("change", renderLista);
 
 /* detalhe */

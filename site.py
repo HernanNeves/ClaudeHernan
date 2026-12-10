@@ -11,6 +11,7 @@ import sqlite3
 from pathlib import Path
 
 import md_html
+import radar
 import plano_previo
 
 BASE = Path(__file__).resolve().parent
@@ -61,12 +62,22 @@ def main() -> None:
     previstas = []
     if con.execute("SELECT 1 FROM sqlite_master WHERE name='previstas'").fetchone():
         inicio_mes = dt.date.today().replace(day=1).isoformat()
-        previstas = [{"orgao": p["orgao"], "municipio": p["municipio"], "uf": p["uf"], "ano": p["ano"],
-                      "descricao": p["descricao"], "categoria": p["categoria"], "unidade": p["unidade"],
-                      "valor": p["valor_total"], "data": p["data_desejada"]}
-                     for p in con.execute(
-                         "SELECT * FROM previstas WHERE data_desejada IS NULL OR data_desejada >= ? "
-                         "ORDER BY data_desejada IS NULL, data_desejada, valor_total DESC LIMIT 60", (inicio_mes,))]
+        grupos: dict = {}
+        for p in con.execute(
+                "SELECT p.*, o.esfera FROM previstas p LEFT JOIN orgaos o ON o.cnpj = p.cnpj "
+                "WHERE p.data_desejada IS NULL OR p.data_desejada >= ?", (inicio_mes,)):
+            desc = radar.consertar_texto(p["descricao"])
+            unidade = radar.consertar_texto(p["unidade"])
+            if not radar.prevista_relevante(desc, p["esfera"], unidade):
+                continue
+            chave = (p["cnpj"], p["ano"], radar.normalizar(desc)[:160], (p["data_desejada"] or "")[:7])
+            g = grupos.setdefault(chave, {"orgao": radar.consertar_texto(p["orgao"]), "municipio": p["municipio"],
+                                          "uf": p["uf"], "ano": p["ano"], "descricao": desc, "categoria": p["categoria"],
+                                          "unidade": unidade.split(" · ")[0], "valor": 0.0, "data": p["data_desejada"],
+                                          "itens": 0})
+            g["valor"] += p["valor_total"] or 0
+            g["itens"] += 1
+        previstas = sorted(grupos.values(), key=lambda x: (x["data"] or "9999", -x["valor"]))[:80]
     con.close()
 
     ctx_dir = DOCS / "contextos"
