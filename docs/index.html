@@ -11,9 +11,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilo.css">
+<script src="/tema.js"></script>
 <style>
 :root{--bg:#eef2f1;--card:#fff;--ink:#15211f;--mute:#55625f;--line:#d3dedb;--mist:#e3eeec;--green:#0f3d3a;--green-ink:#175954;
 --red:#b4321a;--redbg:#fbe9e5;--amber:#6b5200;--amberbg:#fff6d1;--shadow:0 1px 0 rgb(15 61 58/.06),0 6px 20px -12px rgb(15 61 58/.25)}
+:root[data-tema=escuro]{--bg:#0b1615;--card:#132422;--ink:#e4eeec;--mute:#a3b6b2;--line:#2a4541;--mist:#1b3431;--green:#0a2321;--green-ink:#8fd8cb;
+--red:#ff9078;--redbg:#3b1812;--amber:#ffd95a;--amberbg:#33290a;--shadow:0 1px 0 rgb(0 0 0/.3),0 8px 24px -14px rgb(0 0 0/.7)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -36,10 +39,9 @@ main{padding:22px 0 60px;max-width:none}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
 .tools input,.tools select{font:16px Archivo,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:46px}
 .tools input{flex:1 1 260px}.tools select{flex:0 1 220px}
-:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .lista{display:grid;gap:12px}
 .item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
-.item:hover{border-color:var(--green);transform:translateY(-1px)}
+.item:hover{border-color:var(--green-ink);transform:translateY(-1px)}
 @media (prefers-reduced-motion:reduce){.item{transition:none}.item:hover{transform:none}}
 .prazo{text-align:center;border-radius:12px;padding:10px 6px;background:var(--mist);color:var(--green-ink)}
 .prazo b{display:block;font:700 28px/1 Archivo,sans-serif;font-variation-settings:"wdth" 78}.prazo span{font-size:12px;font-weight:600}
@@ -84,7 +86,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .aviso{background:var(--amberbg);color:var(--amber);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px}
 .plano{max-width:78ch}
 .plano h1{font-size:26px;margin:6px 0 12px}.plano h2{font-size:21px;margin:26px 0 8px}.plano h3{font-size:17px;margin:20px 0 6px}
-.plano blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--green);background:var(--mist);border-radius:0 10px 10px 0}
+.plano blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--green-ink);background:var(--mist);border-radius:0 10px 10px 0}
 .plano table{font-size:14px}.plano code{overflow-wrap:anywhere}
 .parte{border-top:1px solid var(--line)}.parte:last-child{border-bottom:1px solid var(--line)}
 .parte>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font:600 18px Archivo,sans-serif}
@@ -93,7 +95,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .parte .corpo{padding:0 0 18px}.parte .corpo>:first-child{margin-top:0}
 .plano ul,.plano ol{padding-left:22px}.plano li{margin:4px 0}
 .msg{color:var(--green-ink);font-size:14px;margin:10px 0 0;min-height:1em}
-@media print{body{background:#fff;color:#000}header.top{padding:12px 0;background:#fff;color:#000;border-bottom:2px solid #00a862}
+@media print{:root[data-tema]{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#ccc;--mist:#eef3f2;--green-ink:#0f3d3a;--red:#b4321a;--amber:#6b5200}body{background:#fff;color:#000}header.top{padding:12px 0;background:#fff;color:#000;border-bottom:2px solid #0f3d3a}
 .stats,.barra,.navbar,.sub,.voltar,.acoes,.tools,.futuras,footer,#vLista{display:none!important}body.radar{padding:0!important}
 .det-head,.bloco{box-shadow:none;border:0;padding:0;margin-top:14px}.parte>summary::after{content:""}
 a{text-decoration:none}table{font-size:11px}}
@@ -101,7 +103,7 @@ footer{color:var(--mute);font-size:14px;padding:0 0 40px}
 body.det .stats,body.det #sub{display:none}body.det header.top h1{font-size:clamp(22px,3vw,28px)}body.det header.top{padding-top:18px}body.det header.top{padding-bottom:28px}body.det main{padding-top:8px}
 .futuras{margin-top:36px}
 .fut-head h2{font-size:24px}.fut-head p{color:var(--mute);margin:6px 0 14px;max-width:70ch}
-.mes{text-align:center;border-radius:12px;padding:10px 6px;background:var(--mist);color:var(--green)}
+.mes{text-align:center;border-radius:12px;padding:10px 6px;background:var(--mist);color:var(--green-ink)}
 .mes b{display:block;font:600 20px/1 Archivo,sans-serif;text-transform:capitalize}.mes span{font-size:12px;font-weight:600}
 .item.fut{cursor:default}.item.fut .obj b{color:var(--ink);font-weight:600}
 #verTodas{justify-self:start}.item.fut:hover{transform:none;border-color:var(--line)}
@@ -113,7 +115,7 @@ body.det .stats,body.det #sub{display:none}body.det header.top h1{font-size:clam
 </style>
 </head>
 <body class="radar">
-<header class="barra"><div class="barra-in"><p class="marca"><img src="/app/icone-192.png" alt="" width="28" height="28"><span>PCM Serviços</span></p><a class="icone-btn" href="/app/#ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></a></div></header>
+<header class="barra"><div class="barra-in"><p class="marca"><img src="/app/icone-192.png" alt="" width="28" height="28"><span>PCM Serviços</span></p><button class="icone-btn tema-btn" id="temaBtn" type="button" aria-label="Usar modo escuro" aria-pressed="false"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7 5.3 5.3"/></svg></button><a class="icone-btn" href="/app/#ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></a></div></header>
 <nav class="navbar" aria-label="Seções">
   <a href="/app/#hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg><span>Hoje</span></a>
   <a href="/licitacoes" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9 12h7M9 16h5"/></svg><span>Licitações</span></a>

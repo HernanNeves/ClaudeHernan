@@ -1,7 +1,7 @@
 // Deixa o app abrir sem internet (no interior o sinal cai).
 // Rede primeiro, para pegar sempre a versão nova; sem rede, usa a última cópia guardada.
-const CACHE = "pcm-campo-v2";
-const BASE = ["./", "/estilo.css", "/dados.json", "manifest.webmanifest", "icone-192.png", "/vendor/jspdf.umd.min.js", "/clientes/clientes.json"];
+const CACHE = "pcm-campo-v3";
+const BASE = ["./", "/estilo.css", "/tema.js", "/dados.json", "manifest.webmanifest", "icone-192.png", "/vendor/jspdf.umd.min.js", "/clientes/clientes.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
