@@ -1,0 +1,42 @@
+name: Clientes do CNES (mensal)
+
+on:
+  schedule:
+    - cron: "0 12 20 * *"   # dia 20 de cada mês, 8h em Manaus (o DATASUS publica a base por volta do dia 15)
+  workflow_dispatch:
+    inputs:
+      competencia:
+        description: "Competência AAAAMM (vazio = a mais recente)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cnes
+  cancel-in-progress: false
+
+jobs:
+  clientes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyreaddbc dbfread
+      - name: Baixar CNES e montar a lista de clientes
+        env:
+          COMP: ${{ github.event.inputs.competencia }}
+        run: |
+          if [ -n "$COMP" ]; then python modulos/prospeccao/cnes.py --competencia "$COMP"; else python modulos/prospeccao/cnes.py; fi
+      - name: Salvar no repositório
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add modulos/prospeccao/dados docs/clientes
+          git diff --cached --quiet && exit 0
+          git commit -m "Clientes do CNES $(date -u +%Y-%m-%d)"
+          git pull --rebase -X theirs origin "$GITHUB_REF_NAME" || true
+          git push origin "HEAD:$GITHUB_REF_NAME"
