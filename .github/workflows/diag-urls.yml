@@ -1,0 +1,14 @@
+name: diag-urls (temporário)
+on:
+  push:
+    branches: [claude/diag-urls]
+jobs:
+  urls:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for base in https://pcmservicos.netlify.app https://hernanneves.github.io/ClaudeHernan; do
+            for p in / /licitacoes /clientes/ /clientes/clientes.json /app/ /prospeccao/ /preventivas/ /relatorio/ /configurar/; do
+              printf "%s%s -> " "$base" "$p"; curl -sL -o /tmp/b -w "%{http_code}" -m 20 "$base$p"; echo " | $(grep -o '<title>[^<]*' /tmp/b | head -1)"
+            done
+          done
