@@ -10,3 +10,9 @@
   [headers.values]
     X-Robots-Tag = "noindex"
     X-Content-Type-Options = "nosniff"
+
+# Manifest do app (instalar na tela inicial).
+[[headers]]
+  for = "/*.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
