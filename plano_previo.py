@@ -105,11 +105,11 @@ def montar(lic: dict, ctx: dict | None, hoje: dt.date | None = None, edital: dic
     arqs = (edital or {}).get("arquivos") or []
     lidos = [a for a in arqs if a.get("paginas_com_texto")]
     if lidos:
-        add(f"> **Plano prévio automático**, montado sem IA com os dados do PNCP, o histórico e a leitura de "
-            f"{len(lidos)} arquivo(s) do edital. Os trechos citados indicam arquivo e página: confira no original.\n")
+        add(f"> **Plano prévio automático**, feito com os dados do PNCP, o histórico do órgão e a leitura de "
+            f"{len(lidos)} arquivo(s) do edital. Confira os pontos importantes no edital original.\n")
     else:
-        add("> **Plano prévio automático**, montado sem IA a partir dos dados do PNCP e do histórico. "
-            "O edital em PDF ainda não foi lido: confira cada ponto no edital e no termo de referência.\n")
+        add("> **Plano prévio automático**, feito com os dados do PNCP e o histórico do órgão. "
+            "O texto do edital ainda não foi lido: confira cada ponto no edital e no termo de referência.\n")
     add("## 1. Veredito")
     add(f"**{veredito}** (nota {max(nota, 1)}/10 pelos critérios abaixo).\n")
     for f in favor:
@@ -245,7 +245,6 @@ def montar(lic: dict, ctx: dict | None, hoje: dt.date | None = None, edital: dic
     add("- Econômico-financeira: balanço do último exercício (ou de abertura, para empresa de 2025) e certidão de falência.")
     add("- Técnica: atestados de capacidade técnica com os equipamentos atendidos, registro no conselho e do responsável técnico.")
     add("- Declarações: ME/EPP, menor aprendiz, cumprimento dos requisitos, inexistência de fato impeditivo.")
-    add("\nNo app Licitações da PCM, a aba Documentos mostra o que está vencido e a aba Montar pacote confere o edital.")
 
     # 7. Próximo passo
     add("\n## 8. Próximos passos")

@@ -10,6 +10,7 @@ import shutil
 import sqlite3
 from pathlib import Path
 
+import md_html
 import plano_previo
 
 BASE = Path(__file__).resolve().parent
@@ -100,7 +101,7 @@ def main() -> None:
             "itens": (contexto or {}).get("itens", []),
             "orgao_hist": (contexto or {}).get("historico_do_orgao"),
             "semelhantes": (contexto or {}).get("historico_de_orgaos_semelhantes"),
-            "plano": plano, "plano_previo": previa,
+            "plano": md_html.secoes(plano) if plano else None, "plano_previo": previa,
             "arquivos": [{"titulo": d.get("arquivo") or d.get("titulo"), "url": d["url"]}
                          for d in (trechos or {}).get("documentos", []) if str(d.get("url") or "").startswith("https://")][:6],
         })
