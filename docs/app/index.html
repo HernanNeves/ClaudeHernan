@@ -2,7 +2,9 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCM: clientes e campo</title>
-<meta name="claude:search" content="App de trabalho de uma empresa de manutenção de equipamentos hospitalares. Tem três abas: prospecção de clínicas e hospitais a partir do cadastro público CNES com mensagens de abordagem escritas por IA, controle de manutenção preventiva por equipamento com lembretes por WhatsApp, e relatório técnico (ordem de serviço) em PDF montado a partir de ditado e fotos. Cartões brancos sobre fundo claro, faixa verde no topo.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;PCM Campo&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;start_url&quot;:&quot;./&quot;,&quot;theme_color&quot;:&quot;%2300a862&quot;}">
+<meta name="theme-color" content="#00a862">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +140,7 @@ details.msg summary{cursor:pointer;font-weight:600;min-height:32px}
 
 <section id="relatorio" hidden>
 <h2>Relatório técnico</h2>
-<p class="intro">Em três passos: diga o equipamento, conte o que foi feito e tire as fotos. O Claude escreve a ordem de serviço e você baixa o PDF para o cliente ou para o atesto do fiscal.</p>
+<p class="intro">Em três passos: diga o equipamento, conte o que foi feito e tire as fotos. O app organiza a ordem de serviço e você baixa o PDF para o cliente ou para o atesto do fiscal.</p>
 <div class="card">
 <h3 class="passo"><span class="n">1</span>Qual equipamento</h3>
 <div class="row">
@@ -158,7 +160,7 @@ details.msg summary{cursor:pointer;font-weight:600;min-height:32px}
 </div>
 <div class="card">
 <h3 class="passo"><span class="n">2</span>O que foi feito</h3>
-<p class="small mute" id="rDicaMic">Toque em "Ditar" e fale como se estivesse explicando para o dono. Pode falar errado: o Claude arruma.</p>
+<p class="small mute" id="rDicaMic">Toque em "Ditar" e fale como se estivesse explicando para o dono. Depois é só revisar o texto.</p>
 <div class="acoes" style="margin-top:4px">
 <button class="btn verde grande mic" id="rMic" hidden>Ditar</button>
 <label class="btn grande" for="rFotos">Tirar ou escolher fotos</label>
@@ -203,15 +205,27 @@ details.msg summary{cursor:pointer;font-weight:600;min-height:32px}
 <label>Responsável técnico<input name="rt"></label>
 <label>Endereço<input name="endereco" value="Manaus/AM"></label>
 </div>
-<label>O que a empresa faz (a IA usa isto nas abordagens)<textarea name="servicos">Manutenção preventiva e corretiva de equipamentos médico-hospitalares: raio-x, arco cirúrgico, mamógrafo, autoclave. Atende Manaus e o interior do Amazonas.</textarea></label>
+<label>O que a empresa faz (entra nas abordagens)<textarea name="servicos">Manutenção preventiva e corretiva de equipamentos médico-hospitalares: raio-x, arco cirúrgico, mamógrafo, autoclave. Atende Manaus e o interior do Amazonas.</textarea></label>
 <div class="acoes"><button class="btn main" type="submit">Salvar</button></div>
 </form>
+<div class="card">
+<h3>Cópia de segurança</h3>
+<p class="small mute">Tudo o que você cadastra fica só neste aparelho. Baixe uma cópia toda semana e guarde no Drive ou no WhatsApp. Para usar em outro celular, restaure a cópia lá.</p>
+<div class="acoes"><button class="btn main" id="bBaixar">Baixar cópia</button><label class="btn" for="bArq">Restaurar cópia</label><input id="bArq" type="file" accept=".json,application/json" hidden></div>
+<p class="small mute" id="bInfo"></p>
+</div>
+<div class="card">
+<h3>Inteligência artificial (opcional)</h3>
+<p class="small mute">Sem isto o app já funciona: as abordagens saem de modelos prontos e a OS é organizada pelas suas anotações. Com uma chave da API do Claude (paga por uso, alguns centavos por texto), as abordagens ficam personalizadas e a OS também lê as fotos. A chave fica só neste aparelho.</p>
+<div class="row"><label>Chave da API (começa com sk-ant-)<input id="iaChave" type="password" autocomplete="off" placeholder="deixe vazio para não usar"></label></div>
+<div class="acoes"><button class="btn" id="iaSalvar">Salvar chave</button></div>
+</div>
 <div class="card">
 <h3>Como usar no dia a dia</h3>
 <p><b>Prospecção.</b> Filtre por município ou equipamento, toque em "Escrever abordagem" e mande pelo WhatsApp ou ligue. Depois marque a situação do cliente (contatado, visita marcada, cliente).</p>
 <p><b>Preventivas.</b> Cadastre cada equipamento atendido. Toda segunda, abra a aba e mande os lembretes dos vencidos e dos que vencem em 30 dias.</p>
 <p><b>Relatório técnico.</b> No fim de cada serviço, o técnico dita, tira as fotos e baixa o PDF. Se foi preventiva, a próxima data já se ajusta sozinha.</p>
-<p class="small mute">Cadastros, OS e situação dos clientes ficam guardados neste app e só quem foi convidado como editor vê. As fotos não ficam guardadas: vão só no PDF.</p>
+<p class="small mute">Os cadastros ficam guardados neste aparelho, no navegador. As fotos não ficam guardadas: vão só no PDF.</p>
 </div>
 </section>
 </main>
@@ -238,7 +252,68 @@ const bonito = s => /[a-z]/.test(s || "") ? s : String(s || "").toLowerCase().sp
 function aviso(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(aviso.t); aviso.t = setTimeout(() => el.hidden = true, 2600); }
 async function copiar(t) { try { await navigator.clipboard.writeText(t); aviso("Copiado"); } catch { aviso("Não foi possível copiar"); } }
 
-let db = null, sample = null, dict = null, downloads = null;
+let reco = null;
+const CHAVE = "pcm-app-v1", CHAVE_IA = "pcm-app-ia";
+const ia = () => { try { return localStorage.getItem(CHAVE_IA) || ""; } catch { return ""; } };
+function guardar() {
+  try { localStorage.setItem(CHAVE, JSON.stringify({ empresa, equipamentos, abordagens, os: osLista, salvo: new Date().toISOString() })); }
+  catch { aviso("Não foi possível guardar neste navegador"); }
+}
+function baixar(nome, blob) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function claudeAPI(prompt, imagens = []) {
+  const content = [...imagens.map(f => ({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: f.url.split(",")[1] } })), { type: "text", text: prompt }];
+  const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": ia(), "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
+    body: JSON.stringify({ model: "claude-sonnet-5-5", max_tokens: 2000, messages: [{ role: "user", content }] }) });
+  if (!r.ok) throw { code: r.status === 401 ? "chave" : r.status === 429 ? "rate_limited" : "api", message: "HTTP " + r.status };
+  const t = (await r.json()).content.filter(c => c.type === "text").map(c => c.text).join("");
+  return JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+}
+const ACENTOS = { mamografo: "mamógrafo", tomografo: "tomógrafo", ressonancia: "ressonância", magnetica: "magnética", eletrocardiografo: "eletrocardiógrafo", eletroencefalografo: "eletroencefalógrafo", ecografo: "ecógrafo", hemodinamica: "hemodinâmica", ossea: "óssea", analogico: "analógico", odontologico: "odontológico", cirurgico: "cirúrgico", infusao: "infusão", pressao: "pressão", movel: "móvel", panoramico: "panorâmico", camara: "câmara", aferese: "aférese", oxigenio: "oxigênio", berco: "berço", rotacao: "rotação", eletroestimulacao: "eletroestimulação", circulacao: "circulação", hemodialise: "hemodiálise", oftalmologica: "oftalmológica", microscopio: "microscópio", endoscopio: "endoscópio", laparoscopio: "laparoscópio", desfibrilador: "desfibrilador", temporario: "temporário", "nao-invasivo": "não invasivo", invasivo: "invasivo", digestivo: "digestivo", urinarias: "urinárias", respiratorias: "respiratórias", bilirrubinometro: "bilirrubinômetro", debitometro: "debitômetro", ventilador: "ventilador" };
+const acento = s => String(s || "").replace(/raio[ -]?x/gi, m => m[0] === "R" ? "Raio-X" : "raio-x").replace(/[A-Za-z-]+/g, w => { const a = ACENTOS[w.toLowerCase()]; return a ? (w[0] === w[0].toUpperCase() ? a[0].toUpperCase() + a.slice(1) : a) : w; });
+const minusc = s => acento(String(s || "").toLowerCase());
+function abordagemModelo(c) {
+  const e = emp(), nome = bonito(c.nome), pub = c.esfera === "público";
+  const img = c.equipamentos.filter(i => i.codigo.startsWith("01"));
+  const eq = (img.length ? img : c.equipamentos).slice(0, 2).map(i => minusc(i.nome)).join(" e ");
+  const parado = c.equipamentos.find(i => i.existentes > i.em_uso && (i.codigo.startsWith("01") || !img.length)) || c.equipamentos.find(i => i.existentes > i.em_uso);
+  const quem = e.vendedor ? `${e.vendedor}, da ${e.nome}` : `a equipe da ${e.nome}`;
+  const pergunta = parado ? ` O cadastro do CNES mostra ${minusc(parado.nome)} fora de uso aí. Ele ainda precisa de reparo?` : "";
+  const interior = c.interior ? " Atendemos o interior e podemos agrupar a visita com outros atendimentos na região." : "";
+  const whatsapp = pub
+    ? `Bom dia! Aqui é ${quem}, empresa de Manaus que faz manutenção preventiva e corretiva de ${eq}, entre outros equipamentos hospitalares.${pergunta}${interior} Podemos fazer um diagnóstico técnico sem custo e mandar o orçamento para instruir a dispensa. Com quem falo no setor de patrimônio, engenharia clínica ou compras?`
+    : `Bom dia! Aqui é ${quem}. Fazemos manutenção preventiva e corretiva de ${eq}, entre outros equipamentos, com relatório técnico para a vigilância sanitária.${pergunta}${interior} Posso fazer uma avaliação sem custo e apresentar um contrato de preventiva com valor fixo por mês?`;
+  const assinatura = [e.vendedor, e.nome, e.telefone, e.cnpj && "CNPJ " + e.cnpj].filter(Boolean).join("\n");
+  const email_corpo = `Prezados,\n\nSou ${e.vendedor || "responsável comercial"} da ${e.nome}, empresa de Manaus especializada em manutenção de equipamentos médico-hospitalares. ${e.servicos}\n\nVimos no cadastro público do CNES que ${nome} conta com ${eq}.${parado ? ` O cadastro indica ${minusc(parado.nome)} fora de uso; se ainda precisar de reparo, podemos avaliar.` : ""}\n\n${pub ? "Oferecemos diagnóstico técnico sem custo e orçamento detalhado para instruir a contratação por dispensa ou licitação." : "Oferecemos avaliação sem custo e contrato de manutenção preventiva com valor fixo mensal, com relatório técnico de cada visita."}${c.interior ? " Atendemos o interior do Amazonas." : ""}\n\nPodemos agendar uma visita?\n\nAtenciosamente,\n${assinatura}`;
+  return {
+    whatsapp, email_assunto: `Manutenção de ${eq} · ${nome}`, email_corpo,
+    roteiro_ligacao: [
+      `Apresente-se: ${quem}, manutenção de equipamentos hospitalares em Manaus.`,
+      `Pergunte quem cuida da manutenção dos equipamentos${pub ? " (patrimônio, engenharia clínica ou compras)" : ""} e peça para falar com essa pessoa.`,
+      parado ? `Pergunte se o ${minusc(parado.nome)} que aparece fora de uso no CNES ainda está parado.` : `Pergunte quando foi a última preventiva do ${eq.split(" e ")[0]}.`,
+      pub ? "Ofereça o diagnóstico sem custo e o orçamento para a dispensa." : "Ofereça a avaliação sem custo e o contrato de preventiva com valor fixo.",
+      "Peça um WhatsApp ou e-mail para mandar a apresentação e marque a visita."
+    ],
+    proximo_passo: pub ? "Conseguir o contato do setor de patrimônio ou compras e marcar o diagnóstico." : "Marcar a visita de avaliação e levar a proposta de contrato de preventiva."
+  };
+}
+function osModelo(notas) {
+  const g = { problema: [], pecas: [], testes: [], recomendacoes: [], servicos: [] };
+  const frases = notas.replace(/\s+/g, " ").split(/(?<=[.!?;])\s+|,\s+(?=(?:troquei|substitu|testei|medi|calibrei|recomendo|limpei|ajustei|verifiquei|lubrifiquei|apertei)\b)/i).map(x => x.trim().replace(/[.;,]+$/, "")).filter(Boolean);
+  for (const f of frases) {
+    const n = norm(f);
+    const k = /recomend|sugiro|precisa(ra)? (trocar|de)|proxima|em breve/.test(n) ? "recomendacoes"
+      : /troquei|substitu|trocad|peca nova/.test(n) ? "pecas"
+      : /test|medi|calibr|aferi|\bkv\b|\bma\b|\bmas\b|temperatura|pressao|ciclo|exposic/.test(n) ? "testes"
+      : /nao (lig|funcion|liber|aquec|esquent|sai|imprim|carreg|acend)|defeito|parad|quebr|erro|falha|reclam|vazament/.test(n) ? "problema" : "servicos";
+    g[k].push(f.charAt(0).toUpperCase() + f.slice(1) + ".");
+  }
+  const nt = norm(notas);
+  return { problema: g.problema.join(" "), diagnostico: "", servicos: g.servicos.join(" "), pecas: g.pecas.join("\n"), testes: g.testes.join(" "), recomendacoes: g.recomendacoes.join(" "),
+    situacao: /aguardando peca/.test(nt) ? "Aguardando peça" : /fora de operacao|nao ficou|continua parad/.test(nt) ? "Fora de operação" : /restric/.test(nt) ? "Funcionando com restrições" : "Equipamento em funcionamento" };
+}
 let empresa = {}, equipamentos = [], abordagens = {}, osLista = [];
 
 /* ---------- abas ---------- */
@@ -263,8 +338,7 @@ function preencherEmpresa() {
 }
 $("fEmp").addEventListener("submit", async ev => {
   ev.preventDefault(); empresa = lerEmpresaForm(); preencherEmpresa();
-  if (!db) { aviso("Guardado só nesta visita"); return; }
-  try { await db.doc("config/empresa").set(empresa); aviso("Salvo"); } catch (e) { aviso("Não foi possível salvar"); }
+  guardar(); aviso("Salvo");
 });
 
 /* ---------- prospecção ---------- */
@@ -274,7 +348,7 @@ $("pSit").insertAdjacentHTML("beforeend", SIT.map(s => `<option>${s}</option>`).
 
 function cardProspect(c) {
   const ab = abordagens[c.cnes] || {}, t = ab.texto;
-  const chip = i => { const p = i.existentes - i.em_uso; return `<li class="${p > 0 ? "alerta" : ""}">${esc(i.nome)} · ${i.existentes}${p > 0 ? ` (${p} fora de uso)` : ""}</li>`; };
+  const chip = i => { const p = i.existentes - i.em_uso; return `<li class="${p > 0 ? "alerta" : ""}">${esc(acento(i.nome))} · ${i.existentes}${p > 0 ? ` (${p} fora de uso)` : ""}</li>`; };
   const resto = c.equipamentos.length - 6;
   const tel = c.telefone ? `<span>Tel. ${esc(c.telefone)}</span>` : "";
   const cel = celular(c.telefone);
@@ -291,7 +365,7 @@ function cardProspect(c) {
   <ul class="chips">${c.equipamentos.slice(0, 6).map(chip).join("")}${resto > 0 ? `<li>+${resto} outros</li>` : ""}</ul>
   <div class="contato">${tel}${c.email ? `<span>${esc(c.email)}</span>` : ""}${c.endereco ? `<span>${esc([c.endereco, c.bairro].filter(Boolean).join(", "))}</span>` : ""}</div>
   <div class="acoes">
-    ${sample ? `<button class="btn main" data-abordar="${esc(c.cnes)}">${t ? "Reescrever abordagem" : "Escrever abordagem"}</button>` : ""}
+    <button class="btn main" data-abordar="${esc(c.cnes)}">${t ? "Reescrever abordagem" : "Escrever abordagem"}</button>
     ${c.telefone ? `<a class="btn" href="tel:${digitos(c.telefone)}">Ligar</a>` : ""}
     <a class="btn" href="${esc(c.link_cnes)}">Ficha no CNES</a>
   </div>
@@ -317,7 +391,7 @@ $("pMais").addEventListener("click", () => { mostrar += 30; desenharProspects();
 
 async function salvarAbordagem(cnes, dados) {
   abordagens[cnes] = { ...(abordagens[cnes] || {}), ...dados, cnes, atualizado: new Date().toISOString() };
-  if (db) await db.doc("abordagens/" + cnes).set(abordagens[cnes]);
+  guardar();
 }
 $("pLista").addEventListener("change", async ev => {
   const s = ev.target.closest("[data-sit]"); if (!s) return;
@@ -326,10 +400,10 @@ $("pLista").addEventListener("change", async ev => {
 $("pLista").addEventListener("click", async ev => {
   const cp = ev.target.closest("[data-copiar]");
   if (cp) { const t = abordagens[cp.dataset.c].texto; copiar(cp.dataset.copiar === "email" ? `${t.email_assunto}\n\n${t.email_corpo}` : t.whatsapp); return; }
-  const b = ev.target.closest("[data-abordar]"); if (!b || !sample) return;
+  const b = ev.target.closest("[data-abordar]"); if (!b) return;
   const c = clientes.find(x => x.cnes === b.dataset.abordar);
   const st = document.querySelector(`[data-status="${c.cnes}"]`);
-  b.disabled = true; st.textContent = "Escrevendo a abordagem, leva uns 20 segundos…";
+  b.disabled = true; st.textContent = ia() ? "Escrevendo a abordagem com IA, leva uns 20 segundos…" : "";
   const e = emp();
   const pedido = `Você é o vendedor de uma empresa pequena de manutenção de equipamentos médico-hospitalares em Manaus. Escreva uma abordagem comercial em português do Brasil para o estabelecimento abaixo.
 
@@ -347,15 +421,15 @@ REGRAS:
 
 Responda só com JSON: {"whatsapp": "...", "email_assunto": "...", "email_corpo": "...", "roteiro_ligacao": ["...", "..."], "proximo_passo": "..."}`;
   try {
-    const r = await sample.json(pedido);
+    const r = ia() ? await claudeAPI(pedido) : abordagemModelo(c);
     await salvarAbordagem(c.cnes, { texto: r, situacao: abordagens[c.cnes]?.situacao || "Novo" });
     focoCnes = c.cnes; desenharProspects(); $("p" + c.cnes)?.scrollIntoView({ block: "start" });
   } catch (er) {
-    st.textContent = er.code === "rate_limited" ? "Muitos pedidos seguidos. Espere um minuto e tente de novo." : er.code === "not_granted" ? "Sem permissão para usar o Claude nesta página." : "Não foi possível escrever agora. Tente de novo.";
+    st.textContent = er.code === "chave" ? "A chave da API não foi aceita. Confira em Configurar." : er.code === "rate_limited" ? "Muitos pedidos seguidos. Espere um minuto." : "A IA não respondeu. Tente de novo ou apague a chave para usar os modelos prontos.";
     b.disabled = false;
   }
 });
-fetch("clientes.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+fetch("../clientes/clientes.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
   clientes = d.clientes; clientesComp = `${d.competencia.slice(4)}/${d.competencia.slice(0, 4)}`;
   $("pInfo").textContent = `${clientes.length.toLocaleString("pt-BR")} clínicas, hospitais e unidades de saúde do Amazonas com equipamentos que a PCM atende, pelo cadastro público CNES (${clientesComp}). Os primeiros têm mais equipamentos de imagem, aparelhos fora de uso e o perfil que mais compra.`;
   const op = (el, vals) => el.insertAdjacentHTML("beforeend", vals.map(v => `<option>${esc(v)}</option>`).join(""));
@@ -407,7 +481,7 @@ async function gravarEquip(e) {
   const i = equipamentos.findIndex(x => x.id === e.id);
   if (i >= 0) equipamentos[i] = e; else equipamentos.push(e);
   desenharEquip();
-  if (db) await db.doc("equipamentos/" + e.id).set(e);
+  guardar();
 }
 $("eNovo").addEventListener("click", () => abrirForm(null));
 $("eCancelar").addEventListener("click", () => { $("eForm").hidden = true; });
@@ -424,7 +498,7 @@ $("eLista").addEventListener("click", async ev => {
   if (t.dataset.msg) copiar(msgLembrete(e));
   if (t.dataset.os) { $("rEquip").value = e.id; usarEquip(); location.hash = "relatorio"; }
   if (t.dataset.excluir) {
-    if (t.dataset.confirmar) { equipamentos = equipamentos.filter(x => x.id !== id); desenharEquip(); try { if (db) await db.doc("equipamentos/" + id).delete(); aviso("Excluído"); } catch { aviso("Não foi possível excluir"); } }
+    if (t.dataset.confirmar) { equipamentos = equipamentos.filter(x => x.id !== id); desenharEquip(); guardar(); aviso("Excluído"); }
     else { t.dataset.confirmar = "1"; t.textContent = "Toque de novo para excluir"; }
   }
 });
@@ -445,8 +519,7 @@ $("eImportarOk").addEventListener("click", async () => {
 $("eExportar").addEventListener("click", async () => {
   const cab = ["cliente", "contato", "whatsapp", "equipamento", "modelo", "serie", "local", "ultima", "meses", "vencimento", "obs"];
   const csv = [cab.join(";"), ...equipamentos.map(e => cab.map(k => `"${String(k === "vencimento" ? br(vencimento(e)) : k === "ultima" ? br(e.ultima) : e[k] ?? "").replace(/"/g, '""')}"`).join(";"))].join("\r\n");
-  if (!downloads) { aviso("Download indisponível aqui"); return; }
-  try { await downloads.save({ filename: `preventivas-${hoje()}.csv`, data: "﻿" + csv }); } catch (e) { if (e.code !== "declined") aviso("Não foi possível baixar"); }
+  baixar(`preventivas-${hoje()}.csv`, new Blob(["\ufeff" + csv], { type: "text/csv" }));
 });
 
 /* ---------- relatório ---------- */
@@ -477,17 +550,16 @@ $("rFotos").addEventListener("change", async ev => {
 $("rFotosVer").addEventListener("click", ev => { const b = ev.target.closest("[data-tirar]"); if (b) { fotos.splice(Number(b.dataset.tirar), 1); desenharFotos(); } });
 let ouvindo = false;
 $("rMic").addEventListener("click", () => {
-  if (!dict) return;
-  if (ouvindo) { dict.stop().catch(() => {}); return; }
-  dict.start().catch(e => aviso(e?.code === "not_granted" ? "Sem permissão para o microfone. Escreva as anotações." : "O ditado não iniciou."));
+  if (!reco) return;
+  if (ouvindo) { reco.stop(); return; }
+  try { reco.start(); } catch { aviso("O ditado não iniciou."); }
 });
 $("rGerar").addEventListener("click", async () => {
-  if (!sample) { $("rStatus").textContent = "A IA não está disponível aqui. Preencha a OS abaixo à mão."; mostrarOS({}); return; }
   if (!$("rNotas").value.trim() && !fotos.length) { aviso("Dite ou escreva o que foi feito"); $("rNotas").focus(); return; }
-  if (ouvindo) await dict.stop().catch(() => {});
-  $("rGerar").disabled = true; $("rStatus").textContent = "Escrevendo a OS, leva uns 30 segundos…";
-  const lim = await sample.limits().catch(() => ({}));
-  const comFotos = lim.images && fotos.length;
+  if (ouvindo) reco.stop();
+  if (!ia()) { mostrarOS(osModelo($("rNotas").value)); $("rStatus").textContent = "Confira e complete os campos, principalmente o diagnóstico."; return; }
+  $("rGerar").disabled = true; $("rStatus").textContent = "Escrevendo a OS com IA, leva uns 30 segundos…";
+  const comFotos = fotos.length;
   const pedido = `Você redige ordens de serviço de manutenção de equipamentos médico-hospitalares, em português do Brasil, com linguagem técnica e objetiva, adequada para o fiscal de contrato atestar.
 Serviço: ${$("rTipo").value}. Equipamento: ${$("rEq").value || "não informado"} (${$("rSerie").value || "sem série"}). Cliente: ${$("rCli").value || "não informado"}.
 Anotações do técnico (ditadas, podem ter erros de fala):
@@ -496,12 +568,12 @@ ${comFotos ? `Há ${fotos.length} foto(s) anexada(s) do serviço; use o que for 
 Regras: não invente medições, peças ou testes que não estejam nas anotações ou nas fotos; se faltar algo importante, escreva "a confirmar". Se for preventiva, liste os itens verificados.
 Responda só com JSON: {"problema": "...", "diagnostico": "...", "servicos": "...", "pecas": "uma por linha ou vazio", "testes": "...", "situacao": "Equipamento em funcionamento|Funcionando com restrições|Aguardando peça|Fora de operação", "recomendacoes": "...", "legendas_fotos": ["..."]}`;
   try {
-    const r = await sample.json(pedido, comFotos ? { images: fotos.map(f => f.blob) } : undefined);
+    const r = await claudeAPI(pedido, fotos);
     (r.legendas_fotos || []).forEach((l, i) => { if (fotos[i]) fotos[i].legenda = String(l); });
     mostrarOS(r); $("rStatus").textContent = "";
   } catch (e) {
-    $("rStatus").textContent = e.code === "rate_limited" ? "Muitos pedidos seguidos. Espere um minuto." : "Não foi possível escrever com IA agora. Preencha abaixo à mão.";
-    mostrarOS({});
+    $("rStatus").textContent = "A IA não respondeu; organizei pelas suas anotações. Confira os campos.";
+    mostrarOS(osModelo($("rNotas").value));
   } finally { $("rGerar").disabled = false; }
 });
 function proximoNumero() { const a = ($("rData").value || hoje()).slice(0, 4); const n = osLista.filter(o => (o.numero || "").startsWith("OS-" + a)).length + 1; return `OS-${a}-${String(n).padStart(3, "0")}`; }
@@ -564,15 +636,14 @@ function gerarPDF() {
 $("rOS").addEventListener("submit", async ev => {
   ev.preventDefault();
   if (!window.jspdf) { $("rSalvo").textContent = "O gerador de PDF não carregou. Use Copiar texto ou recarregue a página."; return; }
-  if (!downloads) { $("rSalvo").textContent = "Download indisponível nesta visualização. Use Copiar texto."; return; }
   const num = $("rNum").textContent;
   const reg = { id: uid(), numero: num, data: $("rData").value, tipo: $("rTipo").value, cliente: $("rCli").value, equipamento: $("rEq").value, serie: $("rSerie").value, tecnico: $("rTec").value, equipamento_id: $("rEquip").value, texto: textoOS(), fotos: fotos.length, criado: new Date().toISOString() };
-  try { await downloads.save({ filename: `${num} ${$("rCli").value || "cliente"}.pdf`.replace(/[\\/:*?"<>|]/g, "-"), data: gerarPDF() }); }
-  catch (e) { if (e.code !== "declined") $("rSalvo").textContent = "Não foi possível baixar o PDF."; return; }
+  try { baixar(`${num} ${$("rCli").value || "cliente"}.pdf`.replace(/[\\/:*?"<>|]/g, "-"), gerarPDF()); }
+  catch { $("rSalvo").textContent = "Não foi possível gerar o PDF."; return; }
   if (osLista.some(o => o.numero === num)) { aviso("PDF baixado de novo"); return; }
   osLista.unshift(reg); desenharHist();
   try {
-    if (db) await db.doc("os/" + reg.id).set(reg);
+    guardar();
     const e = equipamentos.find(x => x.id === reg.equipamento_id), prev = e && /preventiva/i.test(reg.tipo);
     if (prev) await gravarEquip({ ...e, ultima: reg.data });
     $("rSalvo").textContent = `${num} salva.${prev ? " A preventiva do equipamento foi atualizada." : ""}`;
@@ -581,22 +652,28 @@ $("rOS").addEventListener("submit", async ev => {
 function desenharHist() { $("rHist").innerHTML = osLista.slice(0, 15).map(o => `<p>${esc(o.numero)} · ${esc(br(o.data))} · ${esc(o.cliente)} · ${esc(o.equipamento)} · ${esc(o.tipo)}</p>`).join("") || `<p class="mute">Nenhuma OS ainda.</p>`; }
 
 /* ---------- capacidades ---------- */
-desenharEquip(); desenharHist(); rota(); preencherEmpresa();
-(async () => {
-  [sample, dict, downloads, db] = await Promise.all(["sample", "dictation", "downloads", "db"].map(n => window.claude?.use ? claude.use(n).catch(() => null) : null));
-  if (dict) {
-    $("rMic").hidden = false;
-    dict.onFinal(({ text }) => { const t = $("rNotas"); t.value = (t.value ? t.value.trimEnd() + " " : "") + text; });
-    dict.onState(({ state }) => { ouvindo = state === "listening"; $("rMic").textContent = ouvindo ? "Parar ditado" : "Ditar"; $("rMic").classList.toggle("ouvindo", ouvindo); });
-  } else $("rDicaMic").textContent = "Escreva o que foi feito, do jeito que sair. O Claude arruma o texto.";
-  desenharProspects();
-  if (!db) { $("boasVindas").hidden = false; return; }
-  const timer = setTimeout(() => aviso("Demorando para carregar os cadastros…"), 10000);
-  db.doc("config/empresa").get().then(s => { if (s.exists) { empresa = { ...s.data() }; } preencherEmpresa(); }).catch(() => {});
-  db.collection("equipamentos").onSnapshot(s => { clearTimeout(timer); equipamentos = s.docs.map(d => ({ ...d.data() })); desenharEquip(); }, () => { clearTimeout(timer); aviso("Não foi possível ler os cadastros"); });
-  db.collection("abordagens").onSnapshot(s => { abordagens = Object.fromEntries(s.docs.map(d => [d.data().cnes, { ...d.data() }])); desenharProspects(); }, () => {});
-  db.collection("os").orderBy("criado", "desc").limit(50).onSnapshot(s => { osLista = s.docs.map(d => ({ ...d.data() })); desenharHist(); }, () => {});
-})();
+try { const d = JSON.parse(localStorage.getItem(CHAVE) || "{}"); empresa = d.empresa || {}; equipamentos = d.equipamentos || []; abordagens = d.abordagens || {}; osLista = d.os || []; } catch {}
+desenharEquip(); desenharHist(); rota(); preencherEmpresa(); $("iaChave").value = ia();
+$("iaSalvar").addEventListener("click", () => { try { const v = $("iaChave").value.trim(); v ? localStorage.setItem(CHAVE_IA, v) : localStorage.removeItem(CHAVE_IA); aviso(v ? "Chave salva neste aparelho" : "IA desligada"); } catch { aviso("Não foi possível salvar"); } });
+$("bBaixar").addEventListener("click", () => { baixar(`pcm-copia-${hoje()}.json`, new Blob([JSON.stringify({ empresa, equipamentos, abordagens, os: osLista, versao: 1 }, null, 1)], { type: "application/json" })); try { localStorage.setItem(CHAVE + "-backup", hoje()); } catch {} infoBackup(); });
+$("bArq").addEventListener("change", async ev => {
+  const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.equipamentos)) throw 0;
+    empresa = d.empresa || {}; equipamentos = d.equipamentos; abordagens = d.abordagens || {}; osLista = d.os || [];
+    guardar(); preencherEmpresa(); desenharEquip(); desenharHist(); desenharProspects(); aviso(`Cópia restaurada: ${equipamentos.length} equipamento(s)`);
+  } catch { aviso("Esse arquivo não é uma cópia do app"); }
+});
+function infoBackup() { let u = ""; try { u = localStorage.getItem(CHAVE + "-backup") || ""; } catch {} $("bInfo").textContent = u ? `Última cópia baixada em ${br(u)}.` : "Nenhuma cópia baixada ainda."; }
+infoBackup();
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  reco = new SR(); reco.lang = "pt-BR"; reco.continuous = true; reco.interimResults = false;
+  reco.onresult = ev => { const t = $("rNotas"); for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) t.value = (t.value ? t.value.trimEnd() + " " : "") + ev.results[i][0].transcript.trim(); };
+  const estadoMic = on => { ouvindo = on; $("rMic").textContent = on ? "Parar ditado" : "Ditar"; $("rMic").classList.toggle("ouvindo", on); };
+  reco.onstart = () => estadoMic(true); reco.onend = () => estadoMic(false);
+  reco.onerror = ev => { if (ev.error === "not-allowed") aviso("Permita o microfone para ditar"); };
+  $("rMic").hidden = false;
+} else $("rDicaMic").textContent = "Escreva o que foi feito, do jeito que sair. Neste navegador o ditado não funciona; no Chrome do celular funciona, ou use o microfone do teclado.";
 }
 </script>
 </body></html>
