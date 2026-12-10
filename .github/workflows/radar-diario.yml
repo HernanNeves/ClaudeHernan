@@ -25,7 +25,15 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python radar.py buscar --contexto
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          pip install -q pypdf
+          if [ -n "$ANTHROPIC_API_KEY" ]; then pip install -q anthropic; fi
+          python radar.py buscar --contexto --planos 5
+      - name: Licitações futuras (planos anuais dos órgãos), às segundas ou quando rodar manualmente
+        if: always()
+        run: |
+          if [ "$(date +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then python radar.py previstas; fi
       - name: Gerar site
         if: always()
         run: python site.py
@@ -36,4 +44,5 @@ jobs:
           git config user.email "radar-bot@users.noreply.github.com"
           git add radar.db relatorios docs
           git diff --cached --quiet || git commit -m "Radar $(date -u +%Y-%m-%d)"
+          git pull --rebase -X theirs origin main || true
           git push

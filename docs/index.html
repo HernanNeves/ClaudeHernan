@@ -1,37 +1,321 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Radar de licitações</title>
+<title>Licitações abertas · PCM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2300a862%22/%3E%3Cpath d=%22M9 17l5 5 9-11%22 stroke=%22white%22 stroke-width=%223.5%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#00a862">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--mute:light-dark(#5b5f66,#9db3a7);--line:light-dark(#e3e6e4,#1f3a2c);--green:#00a862}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-header{background:var(--green);color:#04150c;padding:32px max(5vw,16px)}h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05}
-header p{margin:10px 0 0}main{max-width:900px;margin:0 auto;padding:24px max(5vw,16px)}
-.card{border-bottom:1px solid var(--line);padding:22px 0}.card h2{margin:4px 0 8px;font-size:21px;line-height:1.2}
-.meta{margin:0;color:var(--mute);font-size:14px}dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:12px 0}dt{color:var(--mute);font-size:13px}dd{margin:0;font-weight:600;white-space:nowrap}
-code{overflow-wrap:anywhere;font-weight:500}.acoes{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
-.btn.main{background:var(--ink);color:var(--bg)}.vazio,.rodape{color:var(--mute)}
-</style></head><body>
-<header><h1>Radar de licitações</h1>
-<p>1 oportunidade(s) de manutenção de equipamentos médico-hospitalares com prazo aberto. Atualizado em 09/12/2026 às 19:01 (Manaus).</p></header>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f7,#06110b);--card:light-dark(#fff,#0c1c14);--ink:light-dark(#0b0b10,#e9f5ee);--mute:light-dark(#5b6168,#9db3a7);
+--line:light-dark(#e2e7e4,#1d3529);--mist:light-dark(#eafaf2,#0f261a);--green:#00a862;--green-ink:light-dark(#00703f,#3ddc97);
+--red:light-dark(#b42318,#ff8a80);--redbg:light-dark(#fdecea,#3a1414);--amber:light-dark(#8a5200,#ffc266);--amberbg:light-dark(#fff4e0,#33240a);
+--shadow:0 1px 2px rgb(0 0 0/.04),0 4px 16px rgb(0 0 0/.05)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:var(--green);color:#03140b;padding:28px 0 64px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin:0 0 8px}
+header.top h1{font-size:clamp(30px,5vw,46px)}
+header.top p{margin:8px 0 0;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:-40px}
+.stat{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat b{display:block;font:600 clamp(22px,3.4vw,30px)/1.1 "Space Grotesk",sans-serif}
+.stat span{color:var(--mute);font-size:14px}
+nav.sec{display:flex;gap:6px;margin:18px 0 0}
+nav.sec a{padding:8px 14px;border-radius:99px;text-decoration:none;font-weight:600;color:var(--mute)}
+nav.sec a[aria-current=page]{background:var(--ink);color:var(--bg)}
+main{padding:22px 0 60px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
+.tools input,.tools select{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:46px}
+.tools input{flex:1 1 260px}.tools select{flex:0 1 220px}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.lista{display:grid;gap:12px}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.item:hover{border-color:var(--green);transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.item{transition:none}.item:hover{transform:none}}
+.prazo{text-align:center;border-radius:12px;padding:10px 6px;background:var(--mist);color:var(--green-ink)}
+.prazo b{display:block;font:600 26px/1 "Space Grotesk",sans-serif}.prazo span{font-size:12px;font-weight:600}
+.prazo.r{background:var(--redbg);color:var(--red)}.prazo.a{background:var(--amberbg);color:var(--amber)}
+.item h2{font-size:19px;margin:0 0 4px}
+.item .ver{display:inline-block;margin-top:6px;font-weight:600;font-size:14px;color:var(--green-ink)}
+.item .obj{color:var(--mute);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .val{text-align:right;font-weight:700;white-space:nowrap}
+.item .val small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--mist);color:var(--green-ink);margin-top:6px}
+.vazio{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mute)}
+@media (max-width:640px){.item{grid-template-columns:72px minmax(0,1fr)}.item .val{grid-column:2;text-align:left}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+/* detalhe */
+.voltar{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;color:var(--mute);min-height:44px}
+.det-head{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow)}
+.det-head .meta{color:var(--mute);font-size:14px;margin:0 0 6px}
+.det-head h2{font-size:clamp(24px,3.6vw,34px)}
+.det-head .objeto{margin:10px 0 0;max-width:75ch}
+.fatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:20px 0}
+.fato{background:var(--bg);border-radius:12px;padding:12px 14px}.fato span{display:block;color:var(--mute);font-size:13px}.fato b{font-size:17px}
+.fato.r b{color:var(--red)}.fato.a b{color:var(--amber)}
+.acoes{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--bg)}
+.sub{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:4px;overflow-x:auto;margin:18px 0 0;padding:8px 0;border-bottom:1px solid var(--line)}
+.sub a{flex:none;padding:8px 14px;border-radius:99px;text-decoration:none;font-weight:600;color:var(--mute)}
+.sub a:hover{color:var(--ink);background:var(--mist)}
+.bloco{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin-top:16px;scroll-margin-top:64px}
+.bloco>h3{font-size:22px;margin-bottom:4px}
+.bloco h4{font:600 16px "Space Grotesk",Inter,sans-serif;margin:24px 0 10px}
+.bloco .hint{color:var(--mute);margin:0 0 14px;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 18px}
+.kpi{background:var(--bg);border-radius:12px;padding:12px 14px}.kpi b{display:block;font:600 24px/1.1 "Space Grotesk",sans-serif}.kpi span{color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rank{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.rank li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;background:var(--bg);border-radius:10px}
+.rank b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.aviso{background:var(--amberbg);color:var(--amber);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.plano{max-width:78ch}
+.plano h1{font-size:26px;margin:6px 0 12px}.plano h2{font-size:21px;margin:26px 0 8px}.plano h3{font-size:17px;margin:20px 0 6px}
+.plano blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--green);background:var(--mist);border-radius:0 10px 10px 0}
+.plano table{font-size:14px}.plano code{overflow-wrap:anywhere}
+.parte{border-top:1px solid var(--line)}.parte:last-child{border-bottom:1px solid var(--line)}
+.parte>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font:600 18px "Space Grotesk",Inter,sans-serif}
+.parte>summary::-webkit-details-marker{display:none}
+.parte>summary::after{content:"+";font:500 24px Inter,sans-serif;color:var(--mute)}.parte[open]>summary::after{content:"–"}
+.parte .corpo{padding:0 0 18px}.parte .corpo>:first-child{margin-top:0}
+.plano ul,.plano ol{padding-left:22px}.plano li{margin:4px 0}
+.msg{color:var(--green-ink);font-size:14px;margin:10px 0 0;min-height:1em}
+.ajuda{margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+.ajuda summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.ajuda ol{margin:0 0 14px;padding-left:20px;color:var(--mute)}.ajuda li{margin:6px 0}
+@media print{body{background:#fff;color:#000}header.top{padding:12px 0;background:#fff;color:#000;border-bottom:2px solid #00a862}
+.stats,nav.sec,.sub,.voltar,.acoes,.tools,.ajuda,.futuras,footer,#vLista{display:none!important}
+.det-head,.bloco{box-shadow:none;border:0;padding:0;margin-top:14px}.parte>summary::after{content:""}
+a{text-decoration:none}table{font-size:11px}}
+footer{color:var(--mute);font-size:14px;padding:0 0 40px}
+body.det .stats,body.det #sub{display:none}body.det header.top h1{font-size:clamp(22px,3vw,28px)}body.det header.top{padding-top:18px}body.det header.top{padding-bottom:28px}body.det main{padding-top:8px}
+.futuras{margin-top:36px}
+.fut-head h2{font-size:24px}.fut-head p{color:var(--mute);margin:6px 0 14px;max-width:70ch}
+.mes{text-align:center;border-radius:12px;padding:10px 6px;background:light-dark(#eef1ff,#141a33);color:light-dark(#3346a8,#a9b6ff)}
+.mes b{display:block;font:600 20px/1 "Space Grotesk",sans-serif;text-transform:capitalize}.mes span{font-size:12px;font-weight:600}
+.item.fut{cursor:default}.item.fut:hover{transform:none;border-color:var(--line)}
+.tag.abre{background:light-dark(#eef1ff,#141a33);color:light-dark(#3346a8,#a9b6ff)}
+.msg:empty{display:none}
+@media (max-width:640px){.acoes{display:grid;grid-template-columns:1fr 1fr}.acoes .btn{padding:0 10px;font-size:14px;text-align:center}.acoes .btn.main{grid-column:1/-1}}
+[hidden]{display:none!important}
+@media (max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<p class="eyebrow">PCM Serviços de Manutenção</p>
+<h1>Licitações abertas</h1>
+<p id="sub">Manutenção de equipamentos médico-hospitalares no Amazonas.</p>
+</div></header>
+<div class="wrap">
+<div class="stats" aria-label="Resumo">
+<div class="stat"><b id="sN">0</b><span>com prazo aberto</span></div>
+<div class="stat"><b id="sV">R$ 0</b><span>em valor estimado</span></div>
+<div class="stat"><b id="sP">—</b><span>próximo prazo</span></div>
+</div>
+<nav class="sec" id="secoes" hidden aria-label="Seções"></nav>
 <main>
-<article class="card">
-  <p class="meta">Tabatinga/AM · Pregão - Eletrônico</p>
-  <h2>MUNICIPIO DE TABATINGA</h2>
-  <p>[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA DE EQUIPAMENTOS ODONTOLÓGICOS, COM FORNECIMENTO DE PEÇAS E ACESSÓRIOS SOB DEMANDA, INCLUINDO SERVIÇOS DE INSTALAÇÃO, DESMONTAGEM E REMONTAGEM DE EQUIPAMENTOS, PARA ATENDER ÀS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE DE TABATINGA/AM.</p>
-  <dl>
-    <div><dt>Valor estimado</dt><dd>R$ 306.272,40</dd></div>
-    <div><dt>Propostas até</dt><dd>14/12/2026 11:30</dd></div>
-    <div><dt>Código PNCP</dt><dd><code>04011805000191-1-000062/2026</code></dd></div>
-  </dl>
-  <div class="acoes">
-    <a class="btn main" href="https://pncp.gov.br/app/editais/04011805000191/2026/62">Abrir edital no PNCP</a>
-    
-    <a class="btn" href="https://claude.ai/artifact/YVWfyTmZzuHaM6MpFZSydM">Gerar plano no Claude</a>
-  </div>
-</article>
-<p class="rodape">Como gerar o plano: baixe os PDFs do edital no PNCP e o contexto.json, abra "Gerar plano no Claude" e anexe os dois.
-Base de histórico: 2 contratações do nicho, 0 com vencedores e preços.</p>
-</main></body></html>
+<section id="vLista">
+<div class="tools">
+<input id="busca" type="search" placeholder="Buscar por cidade, órgão ou equipamento" aria-label="Buscar">
+<select id="ordem" aria-label="Ordenar"><option value="prazo">Prazo mais próximo</option><option value="valor">Maior valor</option></select>
+</div>
+<div class="lista" id="lista"></div>
+<details class="ajuda"><summary>Como usar esta página</summary>
+<ol><li>A lista mostra as licitações de manutenção de equipamentos de saúde no Amazonas com prazo aberto. O número à esquerda é quantos dias faltam para enviar a proposta (vermelho: 3 dias ou menos).</li>
+<li>Toque numa licitação para ver o plano para ganhar, os trechos importantes do edital, os itens com preço e quem já ganhou contratos parecidos.</li>
+<li>Em "Vêm aí" ficam as compras que os órgãos já planejaram para os próximos meses, antes de o edital sair.</li>
+<li>A página se atualiza sozinha todo dia de manhã.</li></ol></details>
+<section class="futuras" aria-labelledby="tFut">
+<div class="fut-head"><h2 id="tFut">Vêm aí</h2><p>Compras de manutenção que os órgãos colocaram no plano anual de contratações, antes de publicar o edital. É a hora de se apresentar ao órgão e preparar documentos e preços.</p></div>
+<div class="lista" id="futuras"></div>
+</section>
+</section>
+<section id="vDet" hidden></section>
+</main>
+<footer id="rodape"></footer>
+</div>
+<script>
+const DADOS = {"atualizado": "09/12/2026 às 20:06", "base_historico": 13, "base_resultados": 1, "app": "https://claude.ai/artifact/YVWfyTmZzuHaM6MpFZSydM", "secoes": [], "licitacoes": [{"id": "04011805000191-1-000062/2026", "slug": "04011805000191_1_000062_2026", "orgao": "MUNICIPIO DE TABATINGA", "municipio": "Tabatinga", "uf": "AM", "modalidade": "Pregão - Eletrônico", "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA DE EQUIPAMENTOS ODONTOLÓGICOS, COM FORNECIMENTO DE PEÇAS E ACESSÓRIOS SOB DEMANDA, INCLUINDO SERVIÇOS DE INSTALAÇÃO, DESMONTAGEM E REMONTAGEM DE EQUIPAMENTOS, PARA ATENDER ÀS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE DE TABATINGA/AM.", "valor_estimado": 306272.4, "encerramento": "2026-12-14T11:30:00", "abertura": "2026-11-27T17:51:21", "pncp": "https://pncp.gov.br/app/editais/04011805000191/2026/62", "sistema": "https://licitanet.com.br/sessao/209568", "contexto": "contextos/04011805000191_1_000062_2026.json", "itens": [{"numero": 8267265, "descricao": "Manutenção Preventiva de Equipamentos Odontológicos.", "quantidade": 390.0, "unidade": "Hora Técnica", "valor_unit_estimado": 241.16, "valor_total": 94052.4, "beneficio_me_epp": "Sem benefício", "criterio": "Menor preço"}, {"numero": 8267266, "descricao": "Manutenção Corretiva de Equipamentos Odontológicos.", "quantidade": 600.0, "unidade": "Hora Técnica", "valor_unit_estimado": 241.16, "valor_total": 144696.0, "beneficio_me_epp": "Sem benefício", "criterio": "Menor preço"}, {"numero": 8267267, "descricao": "Instalação e desmontagem de Equipamentos Odontológicos", "quantidade": 100.0, "unidade": "Hora Técnica", "valor_unit_estimado": 241.16, "valor_total": 24116.0, "beneficio_me_epp": "Participação exclusiva para ME/EPP", "criterio": "Menor preço"}, {"numero": 8267268, "descricao": "Limite financeiro máximo estimado para fornecimento de peças e acessórios sob demanda, destinados às manutenções preventivas e corretivas.", "quantidade": 43408.0, "unidade": "UNID", "valor_unit_estimado": 1.0, "valor_total": 43408.0, "beneficio_me_epp": "Participação exclusiva para ME/EPP", "criterio": "Menor preço"}], "orgao_hist": {"contratos_do_nicho": [{"objeto": "[LICITANET] - [LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM MANUTENÇÃO DE EQUIPAMENTOS ODONTOLÓGICOS – INSTALAÇÃO, DESMONTAGEM E MÃO DE OBRA – HORA TÉCNICA COM FORNECIMENTO DE PEÇAS PARA ATENDER AS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE.", "fornecedor": "ORNEY HILARIO", "valor_global": 34040.0, "assinatura": "2025-06-01", "vigencia_fim": "2025-10-01", "do_nicho": true, "controle": "04011805000191-2-000016/2025"}], "aviso": null, "total_contratos_periodo": 89, "fornecedores_frequentes_do_orgao": [["ADSON SOUZA DOS SANTOS", 4], ["VANDERLEI DAMASCENO ZAGURI", 3], ["LS COMERCIO DE COMPUTADORES LTDA", 2], ["MARIEL PIRES LOPES", 2], ["ÁDILA LEYLANDE PIRES GRAÇA TAVARES", 2], ["VERITAS VINCIT HOLDING LTDA", 2], ["EDIGAR GOUVEIA DA SILVA", 2], ["FADA MADRINHA EDITORA LTDA", 2], ["VF SHOWS PRODUCOES LTDA", 2], ["SCM CONSTRUCOES LTDA", 2]], "compras_do_nicho_com_resultados": [{"id": "04011805000191-1-000034/2025", "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM MANUTENÇÃO DE EQUIPAMENTOS ODONTOLÓGICOS – INSTALAÇÃO, DESMONTAGEM E MÃO DE OBRA – HORA TÉCNICA COM FORNECIMENTO DE PEÇAS PARA ATENDER AS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE.", "modalidade": "Dispensa", "valor_estimado": 34040.0, "valor_homologado": 34040.0, "publicacao": "2025-06-20T13:45:56", "resultados": [{"item": "Montagem/Instalação de cadeira odontológica", "unit_estimado": 1260.0, "unit_homologado": 1260.0, "total_homologado": 2520.0, "vencedor": "ORNEY HILARIO", "porte": "ME"}, {"item": "Desmontagem de cadeira odontológico", "unit_estimado": 530.0, "unit_homologado": 530.0, "total_homologado": 530.0, "vencedor": "ORNEY HILARIO", "porte": "ME"}, {"item": "Instalação de ultrassom odontológica", "unit_estimado": 435.0, "unit_homologado": 435.0, "total_homologado": 1740.0, "vencedor": "ORNEY HILARIO", "porte": "ME"}, {"item": "Manutenção Corretiva  hora técnica com fornecimento de peça em equipamento odontológico  ", "unit_estimado": 225.0, "unit_homologado": 225.0, "total_homologado": 29250.0, "vencedor": "ORNEY HILARIO", "porte": "ME"}]}, {"id": "04011805000191-1-000062/2026", "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA DE EQUIPAMENTOS ODONTOLÓGICOS, COM FORNECIMENTO DE PEÇAS E ACESSÓRIOS SOB DEMANDA, INCLUINDO SERVIÇOS DE INSTALAÇÃO, DESMONTAGEM E REMONTAGEM DE EQUIPAMENTOS, PARA ATENDER ÀS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE DE TABATINGA/AM.", "modalidade": "Pregão - Eletrônico", "valor_estimado": 306272.4, "valor_homologado": null, "publicacao": "2026-11-27T17:51:25", "resultados": []}]}, "semelhantes": {"contratacoes_semelhantes": [{"id": "04011805000191-1-000034/2025", "orgao": "MUNICIPIO DE TABATINGA", "municipio": "Tabatinga", "uf": "AM", "modalidade": "Dispensa", "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM MANUTENÇÃO DE EQUIPAMENTOS ODONTOLÓGICOS – INSTALAÇÃO, DESMONTAGEM E MÃO DE OBRA – HORA TÉCNICA COM FORNECIMENTO DE PEÇAS PARA ATENDER AS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE.", "valor_estimado": 34040.0, "valor_homologado": 34040.0, "publicacao": "2025-06-20T13:45:56", "resultados": [{"item": "Montagem/Instalação de cadeira odontológica", "qtd": 2.0, "unit_estimado": 1260.0, "unit_homologado": 1260.0, "total_homologado": 2520.0, "vencedor": "ORNEY HILARIO", "porte": "ME"}, {"item": "Desmontagem de cadeira odontológico", "qtd": 1.0, "unit_estimado": 530.0, "unit_homologado": 530.0, "total_homologado": 530.0, "vencedor": "ORNEY HILARIO", "porte": "ME"}, {"item": "Instalação de ultrassom odontológica", "qtd": 4.0, "unit_estimado": 435.0, "unit_homologado": 435.0, "total_homologado": 1740.0, "vencedor": "ORNEY HILARIO", "porte": "ME"}, {"item": "Manutenção Corretiva  hora técnica com fornecimento de peça em equipamento odontológico  ", "qtd": 130.0, "unit_estimado": 225.0, "unit_homologado": 225.0, "total_homologado": 29250.0, "vencedor": "ORNEY HILARIO", "porte": "ME"}]}, {"id": "63678320000115-1-000138/2026", "orgao": "FUNDACAO HOSPITALAR DE HEMATOLOGIA E HEMOTERAPIA DO AMAZONAS", "municipio": "Manaus", "uf": "AM", "modalidade": "Dispensa", "objeto": "SERVIÇO DE ENGENHARIA CLÍNICA-HEMOAM", "valor_estimado": 0.0, "valor_homologado": null, "publicacao": "2026-11-30T09:21:18", "resultados": []}], "desconto_medio_sobre_estimado": 0.0, "desconto_mediano_sobre_estimado": 0.0, "amostras_desconto": 1, "vencedores_mais_frequentes": [["ORNEY HILARIO", 4]], "aviso": "Base local vazia ou pequena: rode `python radar.py historico` para enriquecer."}, "plano": {"intro": "\u003cblockquote>\u003cstrong>Plano prévio automático\u003c/strong>, feito com os dados do PNCP e o histórico do órgão. O texto do edital ainda não foi lido: confira cada ponto no edital e no termo de referência.\u003c/blockquote>", "secoes": [{"titulo": "Veredito", "html": "\u003cp>\u003cstrong>Vale disputar, se a habilitação estiver em dia\u003c/strong> (nota 7/10 pelos critérios abaixo).\u003c/p>\n\u003cul>\u003cli>A favor: O objeto é serviço de manutenção, o nicho da PCM.\u003c/li>\u003cli>A favor: 2 item(ns) exclusivo(s) para ME/EPP: menos concorrência se a PCM for ME/EPP.\u003c/li>\u003cli>A favor: Valor estimado relevante (R$ 306.272,40).\u003c/li>\u003cli>A favor: O órgão já contratou esse serviço antes: há histórico de preço e de vencedor.\u003c/li>\u003cli>Atenção: Atendimento em Tabatinga: deslocamento e prazo de atendimento pesam no custo.\u003c/li>\u003cli>Atenção: Há fornecimento de peças: confira se há teto ou se o risco fica com a empresa.\u003c/li>\u003c/ul>"}, {"titulo": "Calendário", "html": "\u003cdiv class=\"scroll\">\u003ctable class=\"stack\">\u003cthead>\u003ctr>\u003cth>Quando\u003c/th>\u003cth>O que fazer\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd data-l=\"Quando\">Hoje\u003c/td>\u003ctd data-l=\"O que fazer\">Baixar o edital e o termo de referência no PNCP e ler os itens de habilitação e de preço.\u003c/td>\u003c/tr>\u003ctr>\u003ctd data-l=\"Quando\">09/12/2026\u003c/td>\u003ctd data-l=\"O que fazer\">O prazo de impugnação já passou: só resta pedir esclarecimento informal ou precificar os riscos.\u003c/td>\u003c/tr>\u003ctr>\u003ctd data-l=\"Quando\">10/12/2026\u003c/td>\u003ctd data-l=\"O que fazer\">Todas as certidões emitidas e válidas na data da sessão; proposta e planilha de custos prontas.\u003c/td>\u003c/tr>\u003ctr>\u003ctd data-l=\"Quando\">14/12/2026 às 11:30\u003c/td>\u003ctd data-l=\"O que fazer\">Fim do prazo das propostas e início da disputa.\u003c/td>\u003c/tr>\u003ctr>\u003ctd data-l=\"Quando\">Após a sessão\u003c/td>\u003ctd data-l=\"O que fazer\">Ficar on-line: o pregoeiro convoca proposta ajustada e documentos com prazo de horas.\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>"}, {"titulo": "Itens e estratégia de preço", "html": "\u003cdiv class=\"scroll\">\u003ctable class=\"stack\">\u003cthead>\u003ctr>\u003cth>Item\u003c/th>\u003cth>Quantidade\u003c/th>\u003cth>Unitário estimado\u003c/th>\u003cth>Total estimado\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd data-l=\"Item\">Manutenção Preventiva de Equipamentos Odontológicos.\u003c/td>\u003ctd data-l=\"Quantidade\">390 Hora Técnica\u003c/td>\u003ctd data-l=\"Unitário estimado\">R$ 241,16\u003c/td>\u003ctd data-l=\"Total estimado\">R$ 94.052,40\u003c/td>\u003c/tr>\u003ctr>\u003ctd data-l=\"Item\">Manutenção Corretiva de Equipamentos Odontológicos.\u003c/td>\u003ctd data-l=\"Quantidade\">600 Hora Técnica\u003c/td>\u003ctd data-l=\"Unitário estimado\">R$ 241,16\u003c/td>\u003ctd data-l=\"Total estimado\">R$ 144.696,00\u003c/td>\u003c/tr>\u003ctr>\u003ctd data-l=\"Item\">Instalação e desmontagem de Equipamentos Odontológicos\u003c/td>\u003ctd data-l=\"Quantidade\">100 Hora Técnica\u003c/td>\u003ctd data-l=\"Unitário estimado\">R$ 241,16\u003c/td>\u003ctd data-l=\"Total estimado\">R$ 24.116,00\u003c/td>\u003c/tr>\u003ctr>\u003ctd data-l=\"Item\">Limite financeiro máximo estimado para fornecimento de peças e acessórios sob demanda, destinados às manutenções preventivas e corretivas.\u003c/td>\u003ctd data-l=\"Quantidade\">43.408 UNID\u003c/td>\u003ctd data-l=\"Unitário estimado\">R$ 1,00\u003c/td>\u003ctd data-l=\"Total estimado\">R$ 43.408,00\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp>Ainda há pouco histórico de desconto (1 licitação(ões) comparada(s)). Não chute um desconto: monte o preço pelo custo.\u003c/p>\n\u003cp>\u003cstrong>Como calcular o piso:\u003c/strong> horas técnicas × custo da hora, deslocamentos e diárias até Tabatinga, ferramentas e calibração, peças (se incluídas), impostos do regime da PCM, reserva de risco e lucro. Abaixo do piso, não vale ganhar.\u003c/p>\n\u003cp>\u003cstrong>Alerta de inexequibilidade:\u003c/strong> propostas abaixo de 50% do estimado (cerca de R$ 153.136,20 no total) tendem a ser questionadas e exigem comprovação de custos.\u003c/p>\n\u003cp>\u003cstrong>Preços que este órgão já pagou:\u003c/strong>\u003c/p>\n\u003cdiv class=\"scroll\">\u003ctable class=\"stack\">\u003cthead>\u003ctr>\u003cth>Item\u003c/th>\u003cth>Estimado\u003c/th>\u003cth>Pago\u003c/th>\u003cth>Vencedor\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd data-l=\"Item\">Montagem/Instalação de cadeira odontológica\u003c/td>\u003ctd data-l=\"Estimado\">R$ 1.260,00\u003c/td>\u003ctd data-l=\"Pago\">R$ 1.260,00\u003c/td>\u003ctd data-l=\"Vencedor\">ORNEY HILARIO (ME)\u003c/td>\u003c/tr>\u003ctr>\u003ctd data-l=\"Item\">Desmontagem de cadeira odontológico\u003c/td>\u003ctd data-l=\"Estimado\">R$ 530,00\u003c/td>\u003ctd data-l=\"Pago\">R$ 530,00\u003c/td>\u003ctd data-l=\"Vencedor\">ORNEY HILARIO (ME)\u003c/td>\u003c/tr>\u003ctr>\u003ctd data-l=\"Item\">Instalação de ultrassom odontológica\u003c/td>\u003ctd data-l=\"Estimado\">R$ 435,00\u003c/td>\u003ctd data-l=\"Pago\">R$ 435,00\u003c/td>\u003ctd data-l=\"Vencedor\">ORNEY HILARIO (ME)\u003c/td>\u003c/tr>\u003ctr>\u003ctd data-l=\"Item\">Manutenção Corretiva  hora técnica com fornecimento de peça em equipamento odontológico\u003c/td>\u003ctd data-l=\"Estimado\">R$ 225,00\u003c/td>\u003ctd data-l=\"Pago\">R$ 225,00\u003c/td>\u003ctd data-l=\"Vencedor\">ORNEY HILARIO (ME)\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>"}, {"titulo": "Concorrência provável", "html": "\u003cul>\u003cli>\u003cstrong>ORNEY HILARIO\u003c/strong>: 4 item(ns) vencido(s) neste órgão ou em órgãos parecidos.\u003c/li>\u003c/ul>\n\u003cp>Veja no PNCP os contratos dessas empresas: preço, prazo e atestados mostram até onde elas vão.\u003c/p>\n\u003cp>Participação ME/EPP: 2 item(ns) exclusivo(s) e 0 com cota reservada. Se a PCM for ME/EPP, declare no sistema e tenha a certidão simplificada da Junta.\u003c/p>\n\u003cp>Se a PCM for ME/EPP, tem empate ficto: no pregão, proposta até 5% acima da melhor pode cobrir.\u003c/p>"}, {"titulo": "O que o edital diz", "html": "\u003cp>O edital ainda não foi lido. O radar baixa e lê os PDFs na próxima execução.\u003c/p>"}, {"titulo": "Riscos para conferir no termo de referência", "html": "\u003cul>\u003cli>\u003cstrong>Peças:\u003c/strong> há fornecimento de peças. Confira se existe teto, tabela de fabricante com desconto ou se o órgão fornece. Peças sem limite podem quebrar o contrato.\u003c/li>\u003cli>\u003cstrong>Logística:\u003c/strong> o serviço é em Tabatinga. Confira o prazo de atendimento (SLA), quem paga passagem, barco e diárias, e se o prazo é possível. Se não for, peça esclarecimento ou impugne.\u003c/li>\u003cli>\u003cstrong>Hora técnica sob demanda:\u003c/strong> o órgão paga só o que usar. Não conte com a quantidade total; precifique a hora para cobrir deslocamento mesmo em chamados pequenos.\u003c/li>\u003cli>\u003cstrong>Instalação e desmontagem:\u003c/strong> confira se exige equipe extra, transporte de equipamento ou obra civil.\u003c/li>\u003cli>\u003cstrong>Pagamento e multas:\u003c/strong> confira prazo de pagamento, reajuste, garantia contratual e multas por atraso.\u003c/li>\u003c/ul>"}, {"titulo": "Documentos que costumam ser pedidos", "html": "\u003cul>\u003cli>Jurídica: contrato social, documentos dos sócios, cartão CNPJ com CNAE de manutenção de equipamentos.\u003c/li>\u003cli>Fiscal e trabalhista: CND federal, FGTS, CNDT, certidões estadual e municipal, todas válidas na data da sessão.\u003c/li>\u003cli>Econômico-financeira: balanço do último exercício (ou de abertura, para empresa de 2025) e certidão de falência.\u003c/li>\u003cli>Técnica: atestados de capacidade técnica com os equipamentos atendidos, registro no conselho e do responsável técnico.\u003c/li>\u003cli>Declarações: ME/EPP, menor aprendiz, cumprimento dos requisitos, inexistência de fato impeditivo.\u003c/li>\u003c/ul>"}, {"titulo": "Próximos passos", "html": "\u003col>\u003cli>Baixar o edital e o termo de referência no PNCP.\u003c/li>\u003cli>Conferir os trechos da seção 5 e os riscos da seção 6 e decidir se pede esclarecimento.\u003c/li>\u003cli>Montar a planilha de custo e definir o piso antes da sessão.\u003c/li>\u003cli>Separar as certidões e os atestados.\u003c/li>\u003cli>Depois da sessão, ganhando ou não, peça ao órgão (Municipio de Tabatinga) a ata e os documentos do vencedor: é o melhor material para a próxima disputa.\u003c/li>\u003c/ol>"}]}, "plano_previo": true, "arquivos": []}], "previstas": []} || {licitacoes: [], secoes: []};
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = v => v == null || v === "" || Number(v) === 0 ? "—" : Number(v).toLocaleString("pt-BR", {style:"currency", currency:"BRL", maximumFractionDigits: Number(v) >= 10000 ? 0 : 2});
+const pct = v => v == null ? "—" : (v * 100).toLocaleString("pt-BR", {maximumFractionDigits:1}) + "%";
+const dt = s => s ? new Date(String(s).slice(0,19)) : null;
+const dataBr = s => { const d = dt(s); return d && !isNaN(d) ? d.toLocaleDateString("pt-BR") : "—"; };
+const horaBr = s => { const d = dt(s); return d && !isNaN(d) ? d.toLocaleDateString("pt-BR") + " às " + d.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}) : "não informada"; };
+const MINUS = new Set(["de","da","do","das","dos","e","a","o","em","para","com","no","na","nos","nas","por","ao","à"]);
+function caixa(t){ // texto todo em MAIÚSCULAS fica difícil de ler
+  t = String(t ?? "").replace(/^(\s*\[[^\]]{2,30}\]\s*-?\s*)+/, "").trim();
+  const letras = t.replace(/[^A-Za-zÀ-ÿ]/g, ""); if (!letras || letras.replace(/[^A-ZÀ-Þ]/g, "").length / letras.length < .7) return t;
+  const m = t.toLocaleLowerCase("pt-BR"); return m.charAt(0).toLocaleUpperCase("pt-BR") + m.slice(1);
+}
+function nomeProprio(t){
+  t = String(t ?? "").trim(); if (t !== t.toLocaleUpperCase("pt-BR")) return t;
+  return t.toLocaleLowerCase("pt-BR").split(/\s+/).map((w, i) => i && MINUS.has(w) ? w : /^(ltda|me|epp|eireli|sa|s\/a|am|sus|hemoam|susam|sesai|dsei)$/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+const https = u => typeof u === "string" && u.startsWith("https://") ? u : null;
+function faltam(s){
+  const d = dt(s); if (!d || isNaN(d)) return null;
+  const hoje = new Date(); hoje.setHours(0,0,0,0); const alvo = new Date(d); alvo.setHours(0,0,0,0);
+  return Math.round((alvo - hoje) / 86400000);
+}
+function prazoInfo(s){
+  const n = faltam(s);
+  if (n == null) return {c:"", num:"?", txt:"sem data", longo:"Prazo não informado"};
+  if (n <= 0) return {c:"r", num:"Hoje", txt:dataBr(s), longo:"Termina hoje"};
+  return {c: n <= 3 ? "r" : n <= 7 ? "a" : "", num: n, txt: n === 1 ? "dia" : "dias", longo: `Faltam ${n} dia${n === 1 ? "" : "s"}`};
+}
+const L = DADOS.licitacoes.filter(l => !l.encerramento || dt(l.encerramento) > new Date()).map(l => ({...l, orgao: nomeProprio(l.orgao), objeto: caixa(l.objeto)}));
+
+/* topo */
+$("sN").textContent = L.length;
+$("sV").textContent = brl(L.reduce((s, l) => s + (Number(l.valor_estimado) || 0), 0));
+const prox = L.filter(l => faltam(l.encerramento) != null).sort((a, b) => dt(a.encerramento) - dt(b.encerramento))[0];
+$("sP").textContent = prox ? dataBr(prox.encerramento) : "—";
+if (DADOS.atualizado) $("sub").textContent = `Manutenção de equipamentos médico-hospitalares no Amazonas. Atualizado em ${DADOS.atualizado}.`;
+if (DADOS.secoes?.length) {
+  $("secoes").hidden = false;
+  $("secoes").innerHTML = `<a href="./" aria-current="page">Licitações</a>` + DADOS.secoes.map(s => `<a href="${esc(s.url)}">${esc(s.nome)}</a>`).join("");
+}
+$("rodape").textContent = `Dados do Portal Nacional de Contratações Públicas (PNCP). Base de comparação: ${DADOS.base_historico || 0} contratações do nicho, ${DADOS.base_resultados || 0} com vencedor e preço. Confira sempre o edital antes de agir.`;
+
+/* lista */
+function norm(s){ return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+function renderLista(){
+  const q = norm($("busca").value), ord = $("ordem").value;
+  let l = L.filter(x => !q || norm([x.orgao, x.municipio, x.objeto, x.modalidade].join(" ")).includes(q));
+  l = l.sort(ord === "valor" ? (a, b) => (b.valor_estimado || 0) - (a.valor_estimado || 0) : (a, b) => (dt(a.encerramento) || 9e15) - (dt(b.encerramento) || 9e15));
+  if (!L.length) { $("lista").innerHTML = `<div class="vazio">Nenhuma licitação de manutenção com prazo aberto agora. O radar procura de novo todo dia às 7h.</div>`; return; }
+  if (!l.length) { $("lista").innerHTML = `<div class="vazio">Nada encontrado para essa busca.</div>`; return; }
+  $("lista").innerHTML = l.map(x => { const p = prazoInfo(x.encerramento);
+    return `<a class="item" href="#l/${encodeURIComponent(x.slug)}">
+<div class="prazo ${p.c}"><b>${esc(p.num)}</b><span>${esc(p.txt)}</span></div>
+<div><h2>${esc(x.municipio)} · ${esc(x.orgao)}</h2><p class="obj">${esc(x.objeto)}</p>${x.plano && !x.plano_previo ? `<span class="tag">Plano com IA</span> ` : ""}${faltam(x.abertura) > 0 ? `<span class="tag abre">Propostas abrem em ${esc(dataBr(x.abertura))}</span> ` : ""}<span class="ver">Ver plano e detalhes →</span></div>
+<div class="val">${esc(brl(x.valor_estimado))}<small>${esc(x.modalidade || "")}</small></div></a>`; }).join("");
+}
+function renderFuturas(){
+  const q = norm($("busca").value), F = (DADOS.previstas || []).filter(p => !q || norm([p.orgao, p.municipio, p.descricao, p.unidade].join(" ")).includes(q));
+  if (!(DADOS.previstas || []).length) { $("futuras").innerHTML = `<div class="vazio">Nenhuma compra de manutenção prevista encontrada ainda. O radar lê os planos anuais dos órgãos toda segunda-feira.</div>`; return; }
+  if (!F.length) { $("futuras").innerHTML = `<div class="vazio">Nada previsto para essa busca.</div>`; return; }
+  $("futuras").innerHTML = F.map(p => { const d = dt(p.data);
+    const mes = d && !isNaN(d) ? d.toLocaleDateString("pt-BR", {month:"short"}).replace(".", "") : "—", ano = d && !isNaN(d) ? d.getFullYear() : p.ano;
+    return `<div class="item fut"><div class="mes"><b>${esc(mes)}</b><span>${esc(ano)}</span></div>
+<div><h2>${esc(p.municipio || "")}${p.municipio ? " · " : ""}${esc(nomeProprio(p.orgao))}</h2><p class="obj">${esc(caixa(p.descricao))}</p>${p.unidade ? `<span class="tag abre">${esc(nomeProprio(p.unidade))}</span>` : ""}</div>
+<div class="val">${esc(brl(p.valor))}<small>previsto para ${esc(p.data ? dataBr(p.data) : String(p.ano))}</small></div></div>`; }).join("");
+}
+$("busca").addEventListener("input", () => { renderLista(); renderFuturas(); });
+$("ordem").addEventListener("change", renderLista);
+
+/* detalhe */
+function tabela(cab, linhas){
+  return `<div class="scroll"><table class="stack"><thead><tr>${cab.map(([t, n]) => `<th${n ? ' class="n"' : ""}>${esc(t)}</th>`).join("")}</tr></thead><tbody>${
+    linhas.map(r => `<tr>${r.map((v, i) => `<td data-l="${esc(cab[i][0])}"${cab[i][1] ? ' class="n"' : ""}>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const avisoAmigo = a => a ? (/historico/.test(a) ? "A base de comparação ainda é pequena e cresce a cada execução do radar." : a) : "";
+
+function renderDet(x){
+  const p = prazoInfo(x.encerramento), oh = x.orgao_hist || {}, se = x.semelhantes || {};
+  const secs = [["plano", "Plano para ganhar"], ["itens", "Itens"], ["orgao", "Histórico do órgão"], ["concorrencia", "Concorrência e preços"]];
+  let h = `<a class="voltar" href="#">← Todas as licitações</a>
+<div class="det-head">
+<p class="meta">${esc(x.municipio)}/${esc(x.uf)} · ${esc(x.modalidade)}</p>
+<h2>${esc(x.orgao)}</h2>
+<p class="objeto">${esc(x.objeto)}</p>
+<div class="fatos">
+<div class="fato ${p.c}"><span>Propostas até</span><b>${esc(horaBr(x.encerramento))}</b><span>${esc(p.longo)}</span></div>
+<div class="fato"><span>Valor estimado</span><b>${esc(brl(x.valor_estimado))}</b></div>
+<div class="fato"><span>Participação</span><b>${(() => { const ex = x.itens.filter(i => /exclusiva/i.test(i.beneficio_me_epp || "")).length, co = x.itens.filter(i => /cota/i.test(i.beneficio_me_epp || "")).length;
+  return ex ? `${ex} de ${x.itens.length} itens só para ME/EPP` : co ? `${co} item(ns) com cota ME/EPP` : x.itens.length ? "Ampla concorrência" : "Ver no edital"; })()}</b></div>
+</div>
+<div class="acoes">
+<a class="btn main" href="${esc(x.pncp)}" target="_blank" rel="noopener">Abrir edital no PNCP</a>
+${https(x.sistema) ? `<a class="btn" href="${esc(x.sistema)}" target="_blank" rel="noopener">Sala de disputa</a>` : ""}
+${(x.arquivos || []).filter(f => https(f.url)).map(f => `<a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(String(f.titulo || "Arquivo").replace(/\.pdf$/i, "").slice(0, 40))} (PDF)</a>`).join("")}
+<button class="btn" type="button" data-acao="compartilhar">Compartilhar</button>
+<button class="btn" type="button" data-acao="imprimir">Imprimir / PDF</button>
+</div><p class="msg" id="detMsg" role="status"></p></div>
+<nav class="sub" aria-label="Nesta licitação">${secs.map(([id, t]) => `<a href="#l/${encodeURIComponent(x.slug)}/${id}">${esc(t)}</a>`).join("")}</nav>`;
+
+  h += `<section class="bloco" id="s-plano"><h3>Plano para ganhar</h3>`;
+  if (x.plano) {
+    if (!x.plano.intro) h += `<p class="hint">${x.plano_previo ? "Plano prévio gratuito, montado automaticamente." : "Plano escrito pela IA a partir do edital e do histórico."}</p>`;
+    h += `<article class="plano">${x.plano.intro || ""}${(x.plano.secoes || []).map((sc, k) => `<details class="parte"${k < 2 ? " open" : ""}><summary>${sc.titulo}</summary><div class="corpo">${sc.html}</div></details>`).join("")}</article>`;
+  } else h += `<p class="hint">O plano aparece aqui na próxima atualização da página.</p>`;
+  h += `</section>`;
+
+  h += `<section class="bloco" id="s-itens"><h3>Itens</h3>`;
+  h += x.itens.length ? `<p class="hint">O que o órgão quer contratar, com o preço que ele estimou.</p>` + tabela([["Item"], ["Quantidade", 1], ["Preço unitário", 1], ["Total", 1], ["ME/EPP"]],
+    x.itens.map(i => [esc(i.descricao), esc(`${Number(i.quantidade || 0).toLocaleString("pt-BR")} ${i.unidade || ""}`), esc(brl(i.valor_unit_estimado)), esc(brl(i.valor_total)), esc(i.beneficio_me_epp || "")]))
+    : `<p class="hint">Os itens ainda não foram lidos. Veja no edital.</p>`;
+  h += `</section>`;
+
+  h += `<section class="bloco" id="s-orgao"><h3>Histórico do órgão</h3>`;
+  if (!x.orgao_hist) h += `<p class="hint">Ainda sem histórico. O radar monta na próxima execução.</p>`;
+  else {
+    const compras = (oh.compras_do_nicho_com_resultados || []).filter(c => c.id !== x.id), forn = oh.fornecedores_frequentes_do_orgao || [], cn = oh.contratos_do_nicho || [];
+    h += `<p class="hint">O que ${esc(x.orgao)} contratou nos últimos anos.</p>${oh.aviso ? `<p class="aviso">${esc(avisoAmigo(oh.aviso))}</p>` : ""}
+<div class="kpis"><div class="kpi"><b>${oh.total_contratos_periodo ?? "—"}</b><span>contratos no período</span></div><div class="kpi"><b>${cn.length}</b><span>contratos de manutenção</span></div><div class="kpi"><b>${compras.length}</b><span>compras parecidas com resultado</span></div></div>`;
+    if (compras.length) h += `<h4>Compras parecidas e quem ganhou</h4>` + tabela([["Compra"], ["Estimado", 1], ["Contratado", 1], ["Desconto", 1], ["Vencedor"]],
+      compras.map(c => { const venc = [...new Set((c.resultados || []).map(r => nomeProprio(r.vencedor) + (r.porte ? ` (${r.porte})` : "")))].join(", ");
+        const d = c.valor_estimado && c.valor_homologado ? 1 - c.valor_homologado / c.valor_estimado : null;
+        return [`${esc(caixa(c.objeto).slice(0, 160))}<br><small style="color:var(--mute)">${esc(c.modalidade)} · ${esc(dataBr(c.publicacao))}</small>`, esc(brl(c.valor_estimado)), esc(brl(c.valor_homologado)), esc(pct(d)), esc(venc || "—")]; }));
+    if (cn.length) h += `<h4>Contratos de manutenção</h4>` + tabela([["Objeto"], ["Fornecedor"], ["Valor", 1], ["Vigência"]],
+      cn.map(c => [esc(caixa(c.objeto).slice(0, 160)), esc(nomeProprio(c.fornecedor)), esc(brl(c.valor_global)), esc(`${dataBr(c.assinatura)} a ${dataBr(c.vigencia_fim)}`)]));
+    if (forn.length) h += `<h4>Fornecedores que mais contratam com este órgão</h4><ul class="rank">${forn.slice(0, 8).map(([n, q]) => `<li><span>${esc(nomeProprio(n))}</span><b>${q} contrato${q == 1 ? "" : "s"}</b></li>`).join("")}</ul>`;
+  }
+  h += `</section>`;
+
+  h += `<section class="bloco" id="s-concorrencia"><h3>Concorrência e preços</h3>`;
+  if (!x.semelhantes) h += `<p class="hint">Ainda sem comparação. O radar monta na próxima execução.</p>`;
+  else {
+    const cs = (se.contratacoes_semelhantes || []).filter(c => c.id !== x.id), v = se.vencedores_mais_frequentes || [];
+    h += `<p class="hint">Licitações parecidas deste e de outros órgãos da região: quanto abaixo do estimado as empresas venceram e quem costuma ganhar.</p>${se.aviso ? `<p class="aviso">${esc(avisoAmigo(se.aviso))}</p>` : ""}
+<div class="kpis"><div class="kpi"><b>${esc(pct(se.desconto_medio_sobre_estimado))}</b><span>desconto médio sobre o estimado</span></div><div class="kpi"><b>${esc(pct(se.desconto_mediano_sobre_estimado))}</b><span>desconto mediano</span></div><div class="kpi"><b>${se.amostras_desconto ?? 0}</b><span>licitações comparadas</span></div></div>`;
+    if (v.length) h += `<h4>Quem mais vence</h4><ul class="rank">${v.slice(0, 8).map(([n, q]) => `<li><span>${esc(nomeProprio(n))}</span><b>${q} ite${q == 1 ? "m" : "ns"}</b></li>`).join("")}</ul>`;
+    if (cs.length) h += `<h4>Licitações parecidas</h4>` + tabela([["Órgão"], ["Objeto"], ["Estimado", 1], ["Contratado", 1]],
+      cs.slice(0, 15).map(c => [`${esc(nomeProprio(c.orgao))}<br><small style="color:var(--mute)">${esc(c.municipio)}/${esc(c.uf)}</small>`, esc(caixa(c.objeto).slice(0, 140)), esc(brl(c.valor_estimado)), esc(brl(c.valor_homologado))]));
+  }
+  h += `</section>`;
+  $("vDet").innerHTML = h;
+}
+
+function rota(){
+  const m = /^#l\/([^/]+)(?:\/(\w+))?$/.exec(location.hash);
+  const x = m && L.find(l => l.slug === decodeURIComponent(m[1]));
+  $("vLista").hidden = !!x; $("vDet").hidden = !x; document.body.classList.toggle("det", !!x);
+  if (x) {
+    if ($("vDet").dataset.slug !== x.slug) { renderDet(x); $("vDet").dataset.slug = x.slug; window.scrollTo(0, 0); }
+    if (m[2]) $("s-" + m[2])?.scrollIntoView();
+    document.title = `${x.municipio} · ${x.orgao} · Licitações PCM`;
+  } else { document.title = "Licitações abertas · PCM"; $("vDet").dataset.slug = ""; }
+}
+$("vDet").addEventListener("click", async ev => {
+  const b = ev.target.closest("button[data-acao]"); if (!b) return;
+  if (b.dataset.acao === "imprimir") { window.print(); return; }
+  const url = location.href, titulo = document.title;
+  try {
+    if (navigator.share) await navigator.share({title: titulo, url});
+    else { await navigator.clipboard.writeText(url); $("detMsg").textContent = "Link copiado. Cole no WhatsApp ou no e-mail."; }
+  } catch (e) { if (e?.name !== "AbortError") $("detMsg").textContent = "Copie o endereço da barra do navegador para compartilhar."; }
+});
+addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => { d.dataset.antes = d.open; d.open = true; }));
+addEventListener("afterprint", () => document.querySelectorAll("details").forEach(d => { d.open = d.dataset.antes === "true"; }));
+addEventListener("hashchange", rota);
+renderLista(); renderFuturas(); rota();
+</script>
+</body>
+</html>
