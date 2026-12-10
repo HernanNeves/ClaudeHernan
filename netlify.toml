@@ -1,0 +1,12 @@
+# O site já é gerado pelo `python site.py` (GitHub Actions) e salvo em docs/.
+# A Netlify só precisa publicar essa pasta; não há Hugo neste repositório.
+[build]
+  command = "echo 'Site estático já gerado em docs/ pelo radar'"
+  publish = "docs"
+
+# Só a pasta docs/ é publicada; radar.db, config.json e scripts ficam fora do site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    X-Content-Type-Options = "nosniff"
