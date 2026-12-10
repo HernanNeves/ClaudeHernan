@@ -1,263 +1,278 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PCM: clientes e campo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PCM Campo</title>
 <meta name="robots" content="noindex">
-<link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;PCM Campo&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;start_url&quot;:&quot;./&quot;,&quot;theme_color&quot;:&quot;%2300a862&quot;}">
-<meta name="theme-color" content="#00a862">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#0f3d3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: ferramenta de trabalho do dono e do técnico: frases curtas, um passo de cada vez.
-   IDEA: a prancheta da oficina: uma pasta por assunto (abas), uma ficha por cliente ou equipamento.
-   PICTURE: a própria ferramenta: placar no topo de cada aba e as fichas logo abaixo.
-   COLOUR and TYPE: mesmo visual do site do radar: fundo #f6f8f7, cartões brancos, faixa verde #00a862; Space Grotesk nos títulos, Inter no texto.
-   LAYOUT: uma coluna até 1000px; abas fixas no topo; no celular tudo empilha e os botões ocupam a largura. */
-:root{color-scheme:light dark;--bg:light-dark(#f6f8f7,#07130d);--card:light-dark(#fff,#0d1f16);--ink:light-dark(#0b0b10,#e9f5ee);--mute:light-dark(#5b6360,#9db3a7);--line:light-dark(#e2e7e4,#1f3a2c);--soft:light-dark(#eef4f0,#12291d);--green:#00a862;--deep:light-dark(#00804a,#3fd08f);--red:light-dark(#b3261e,#ff8a80);--amber:light-dark(#8a5a00,#ffcc66)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.placar b{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600}
-header{background:var(--green);color:#04150c;padding:24px max(5vw,16px) 0}
-.marca{margin:0;font-weight:600;font-size:14px;opacity:.8}
-h1{margin:2px 0 4px;font-size:clamp(28px,4.5vw,40px);line-height:1.05;text-wrap:balance}
-header p{margin:0 0 14px;max-width:70ch}
-.tabs{position:sticky;top:0;z-index:5;background:var(--green);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);margin:0 calc(-1*max(5vw,16px))}
-.tabs a{flex:none;padding:12px 16px;color:#04150c;text-decoration:none;font-weight:600;border-radius:12px 12px 0 0}
-.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
-main{max-width:1000px;margin:0 auto;padding:20px max(4vw,14px) 70px}
-h2{font-size:26px;line-height:1.15;margin:6px 0 4px}h3{font-size:19px;line-height:1.25;margin:0 0 4px}
-.mute{color:var(--mute)}.small{font-size:14px}.intro{margin:0 0 14px;max-width:72ch;color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
-.passo{display:flex;gap:10px;align-items:baseline}.passo .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#04150c;display:grid;place-items:center;font-weight:700;font-size:14px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
-label{display:grid;gap:4px;font-size:13px;font-weight:500;color:var(--mute)}
-input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
-textarea{min-height:110px;resize:vertical}
-.check{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);min-height:44px}.check input{width:20px;height:20px;min-height:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--card);text-decoration:none;font:inherit;font-weight:600;cursor:pointer}
-.btn:hover{border-color:var(--ink)}.btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn.verde{background:var(--green);border-color:var(--green);color:#04150c}
-.btn.perigo{color:var(--red)}.btn.grande{min-height:56px;font-size:17px;padding:0 22px}.btn[disabled]{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-.acoes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.topo{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start}
-.topo select{width:auto;min-width:170px;font-size:15px}
-.meta{margin:0 0 2px;color:var(--mute);font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;padding:0;list-style:none}
-.chips li{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:14px}
-.chips li.alerta{background:none;border:1px solid var(--red);color:var(--red);font-weight:600}
-.contato{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:6px 0 0}.contato span{overflow-wrap:anywhere}
-.estado{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--soft);vertical-align:middle;font-family:Inter,sans-serif}
-.estado.vencida{background:var(--red);color:var(--bg)}.estado.breve{color:var(--amber);background:none;border:1px solid currentColor}
-.placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
-.placar div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px;color:var(--mute)}
-.placar b{display:block;font-size:clamp(26px,5vw,36px);line-height:1.05;color:var(--ink)}.placar .vermelho b{color:var(--red)}
-.filtros{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px;margin:12px 0}
-details.msg{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
-details.msg summary{cursor:pointer;font-weight:600;min-height:32px}
-.saida{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px;margin:8px 0}
-.lbl{margin:12px 0 0;font-weight:600;font-size:14px}
-.fotos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.fotos figure{margin:0;position:relative}
-.fotos img{width:96px;height:96px;object-fit:cover;border-radius:10px;display:block}
-.fotos button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font-size:16px}
-.aviso{border-left:4px solid var(--green);padding:10px 14px;background:var(--card);border-radius:0 12px 12px 0;margin:12px 0}
-.vazio{text-align:center;padding:28px 18px}.vazio p{max-width:52ch;margin:6px auto}
-.mic.ouvindo{background:var(--red);border-color:var(--red);color:#fff}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:20;max-width:90vw;text-align:center}
-@media(max-width:600px){.filtros .row{grid-template-columns:1fr 1fr;gap:8px}.filtros .row>label:first-child{grid-column:1/-1}.filtros .check{font-size:14px;align-items:flex-start}.intro{font-size:15px}.acoes .btn{flex:1 1 auto}.topo select{width:100%}.placar div{padding:10px;font-size:13px}.card{padding:14px}}
-@media(prefers-reduced-motion:no-preference){#toast{animation:sobe .2s ease-out}@keyframes sobe{from{opacity:0;transform:translate(-50%,8px)}}}
-</style></head><body>
-<header>
-<p class="marca" id="marca">PCM Serviços de Manutenção</p>
-<h1>Clientes e campo</h1>
-<p>Achar clientes, lembrar preventivas e entregar o relatório técnico, tudo no celular.</p>
-<nav class="tabs" aria-label="Seções">
-<a href="#prospeccao" data-aba="prospeccao">Prospecção</a>
-<a href="#preventivas" data-aba="preventivas">Preventivas</a>
-<a href="#relatorio" data-aba="relatorio">Relatório técnico</a>
-<a href="#empresa" data-aba="empresa">Configurar</a>
-</nav>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/tema.js"></script>
+</head><body class="app">
+
+<header class="barra">
+  <div class="barra-in">
+    <p class="marca"><img src="icone-192.png" alt="" width="28" height="28"><span id="marca">PCM Serviços</span></p>
+    <button class="icone-btn tema-btn" id="temaBtn" type="button" aria-label="Usar modo escuro" aria-pressed="false"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7 5.3 5.3"/></svg></button><a class="icone-btn" href="#ajustes" aria-label="Ajustes" data-aba="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></a>
+  </div>
 </header>
-<main>
 
-<section id="prospeccao">
-<div class="aviso" id="boasVindas" hidden><b>Primeiro passo:</b> abra <a href="#empresa">Configurar</a> e preencha seu nome e telefone. Eles entram na assinatura das mensagens e no PDF.</div>
-<h2>Clientes para prospectar</h2>
-<p class="intro" id="pInfo">Carregando a lista do CNES…</p>
-<div class="placar"><div><b id="pN">0</b>na lista</div><div><b id="pTel">0</b>com telefone</div><div><b id="pCont">0</b>já contatados</div></div>
-<div class="filtros">
-<div class="row">
-<label>Buscar nome, bairro ou equipamento<input id="pQ" type="search" placeholder="ex.: mamógrafo, Parintins"></label>
-<label>Município<select id="pMun"><option value="">Todos</option></select></label>
-<label>Tipo de cliente<select id="pSeg"><option value="">Todos</option></select></label>
-<label>Situação<select id="pSit"><option value="">Todas</option></select></label>
-</div>
-<div class="row"><label class="check"><input id="pTelSo" type="checkbox"> Só com telefone</label><label class="check"><input id="pPar" type="checkbox"> Só com equipamento fora de uso</label></div>
-</div>
-<div id="pLista"></div>
-<div class="acoes"><button class="btn" id="pMais" hidden>Mostrar mais 30</button></div>
-<p class="small mute">Fonte: CNES/DATASUS, dados públicos declarados pelos próprios estabelecimentos. "Fora de uso" é a diferença entre os equipamentos existentes e os em uso no cadastro, que pode estar desatualizado: confirme na conversa.</p>
+<nav class="navbar" aria-label="Seções">
+  <a href="#hoje" data-aba="hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg><span>Hoje</span></a>
+  <a href="/licitacoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9 12h7M9 16h5"/></svg><span>Licitações</span></a>
+  <a href="#clientes" data-aba="clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/><path d="M15.5 5.2a3.4 3.4 0 0 1 0 6.6M18 14.6c2 .7 3.2 2.5 3.5 5.4"/></svg><span>Clientes</span></a>
+  <a href="#preventivas" data-aba="preventivas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15l2.2 2.2 4.8-4.8"/></svg><span>Preventivas</span></a>
+  <a href="#relatorio" data-aba="relatorio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg><span>Relatório</span></a>
+</nav>
+
+<main id="conteudo">
+
+<!-- ================= HOJE ================= -->
+<section id="aba-hoje" aria-labelledby="tHoje">
+  <h1 id="tHoje" class="saudacao"><span id="hSauda">Bom dia</span><small id="hData"></small></h1>
+
+  <form class="cartao comecar" id="hComecar" hidden>
+    <h2>Antes de começar</h2>
+    <p>Seu nome e o WhatsApp da empresa vão na assinatura das mensagens e no relatório em PDF.</p>
+    <div class="campos">
+      <label>Seu nome<input name="vendedor" autocomplete="name" required></label>
+      <label>WhatsApp da empresa<input name="telefone" inputmode="tel" autocomplete="tel" placeholder="(92) 99999-9999" required></label>
+    </div>
+    <button class="btn principal" type="submit">Salvar e começar</button>
+  </form>
+
+  <a class="acao-dia" href="#relatorio">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M12 9v7M8.5 12.5h7"/></svg>
+    <span><b>Fazer relatório de serviço</b><small>Dite o que fez, tire as fotos e baixe o PDF</small></span>
+  </a>
+
+  <h2 class="titulo-sec">Para fazer</h2>
+  <ul class="agenda" id="hAgenda"></ul>
+
+  <h2 class="titulo-sec">Últimos relatórios</h2>
+  <div id="hOS"></div>
 </section>
 
-<section id="preventivas" hidden>
-<h2>Preventivas</h2>
-<p class="intro">Cadastre os equipamentos dos clientes com a data da última preventiva. O app avisa o que está vencendo e já escreve o lembrete para o WhatsApp do cliente.</p>
-<div class="placar"><div class="vermelho"><b id="nVenc">0</b>vencidas</div><div><b id="nBreve">0</b>vencem em 30 dias</div><div><b id="nOk">0</b>em dia</div></div>
-<div class="acoes">
-<button class="btn main" id="eNovo">Cadastrar equipamento</button>
-<button class="btn" id="eImportarAbrir">Colar da planilha</button>
-<button class="btn" id="eExportar">Baixar planilha</button>
-</div>
-<form class="card" id="eForm" hidden>
-<h3 id="eTitulo">Novo equipamento</h3>
-<div class="row">
-<label>Cliente *<input name="cliente" required></label>
-<label>Quem recebe o aviso<input name="contato" placeholder="ex.: Dra. Ana"></label>
-<label>WhatsApp do cliente<input name="whatsapp" inputmode="tel" placeholder="(92) 99999-9999"></label>
-</div>
-<div class="row">
-<label>Equipamento *<input name="equipamento" required placeholder="ex.: Raio-X fixo 500 mA"></label>
-<label>Marca e modelo<input name="modelo"></label>
-<label>Nº de série<input name="serie"></label>
-<label>Setor<input name="local"></label>
-</div>
-<div class="row">
-<label>Última preventiva *<input name="ultima" type="date" required></label>
-<label>Repetir a cada (meses) *<input name="meses" type="number" min="1" max="36" value="6" required></label>
-<label>Observações<input name="obs"></label>
-</div>
-<div class="acoes"><button class="btn main" type="submit">Salvar</button><button class="btn" type="button" id="eCancelar">Cancelar</button></div>
-</form>
-<div class="card" id="eImportar" hidden>
-<h3>Colar da planilha</h3>
-<p class="small mute">Copie as linhas do Excel ou do Google Planilhas e cole abaixo. Colunas nesta ordem: cliente, contato, WhatsApp, equipamento, marca/modelo, série, setor, última preventiva (dd/mm/aaaa), meses entre preventivas.</p>
-<textarea id="eColar" placeholder="Clínica Exemplo	Ana	92999990000	Autoclave 21 L	Cristófoli	A123	CME	15/06/2026	6"></textarea>
-<div class="acoes"><button class="btn main" id="eImportarOk">Importar</button><button class="btn" id="eImportarCancelar">Cancelar</button></div>
-</div>
-<div class="filtros" id="eFiltro" hidden><label>Buscar cliente ou equipamento<input id="eQ" type="search"></label></div>
-<div id="eLista"></div>
+<!-- ================= CLIENTES ================= -->
+<section id="aba-clientes" hidden aria-labelledby="tCli">
+  <div class="topo-sec">
+    <h1 id="tCli">Clientes</h1>
+    <p class="apoio" id="pInfo">Carregando a lista de clínicas e hospitais…</p>
+  </div>
+  <div class="busca">
+    <label class="so-leitor" for="pQ">Buscar cliente</label>
+    <input id="pQ" type="search" placeholder="Buscar nome, cidade ou aparelho" autocomplete="off">
+  </div>
+  <div class="chips-filtro" role="group" aria-label="Filtros rápidos">
+    <button type="button" class="chip" data-f="parado" aria-pressed="false">Aparelho fora de uso</button>
+    <button type="button" class="chip" data-f="tel" aria-pressed="false">Com telefone</button>
+    <button type="button" class="chip" data-f="manaus" aria-pressed="false">Manaus</button>
+    <button type="button" class="chip" data-f="interior" aria-pressed="false">Interior</button>
+    <button type="button" class="chip" data-f="contatados" aria-pressed="false">Em negociação</button>
+  </div>
+  <details class="mais-filtros">
+    <summary>Mais filtros</summary>
+    <div class="campos">
+      <label>Cidade<select id="pMun"><option value="">Todas</option></select></label>
+      <label>Tipo de cliente<select id="pSeg"><option value="">Todos</option></select></label>
+      <label>Situação<select id="pSit"><option value="">Todas</option></select></label>
+    </div>
+  </details>
+  <p class="contagem" id="pConta" aria-live="polite"></p>
+  <div id="pLista" class="lista"></div>
+  <button class="btn contorno largo" id="pMais" hidden>Mostrar mais 30</button>
+  <p class="nota">Dados públicos do CNES (DATASUS), declarados pelos próprios estabelecimentos. “Fora de uso” é a diferença entre aparelhos existentes e em uso no cadastro, que pode estar desatualizado: confirme na conversa.</p>
 </section>
 
-<section id="relatorio" hidden>
-<h2>Relatório técnico</h2>
-<p class="intro">Em três passos: diga o equipamento, conte o que foi feito e tire as fotos. O app organiza a ordem de serviço e você baixa o PDF para o cliente ou para o atesto do fiscal.</p>
-<div class="card">
-<h3 class="passo"><span class="n">1</span>Qual equipamento</h3>
-<div class="row">
-<label>Equipamento cadastrado<select id="rEquip"><option value="">Outro (preencher abaixo)</option></select></label>
-<label>Tipo de serviço<select id="rTipo"><option>Manutenção preventiva</option><option>Manutenção corretiva</option><option>Calibração</option><option>Instalação</option><option>Visita técnica</option></select></label>
-<label>Data<input id="rData" type="date"></label>
-</div>
-<div class="row">
-<label>Cliente<input id="rCli"></label>
-<label>Equipamento<input id="rEq"></label>
-<label>Marca, modelo e série<input id="rSerie"></label>
-</div>
-<div class="row">
-<label>Técnico<input id="rTec"></label>
-<label>Contrato, empenho ou processo<input id="rContrato" placeholder="só para órgão público"></label>
-</div>
-</div>
-<div class="card">
-<h3 class="passo"><span class="n">2</span>O que foi feito</h3>
-<p class="small mute" id="rDicaMic">Toque em "Ditar" e fale como se estivesse explicando para o dono. Depois é só revisar o texto.</p>
-<div class="acoes" style="margin-top:4px">
-<button class="btn verde grande mic" id="rMic" hidden>Ditar</button>
-<label class="btn grande" for="rFotos">Tirar ou escolher fotos</label>
-<input id="rFotos" type="file" accept="image/*" multiple hidden>
-</div>
-<label style="margin-top:12px">Anotações
-<textarea id="rNotas" placeholder="Ex.: raio-x não liberava exposição, troquei o fusível da placa de comando, calibrei kV, testei 10 exposições, tudo ok. Recomendo trocar a ampola em 6 meses."></textarea></label>
-<div class="fotos" id="rFotosVer"></div>
-<div class="acoes"><button class="btn main grande" id="rGerar">Escrever a OS</button></div>
-<p id="rStatus" class="small mute"></p>
-</div>
-<form class="card" id="rOS" hidden>
-<h3 class="passo"><span class="n">3</span>Revise e baixe <span class="estado" id="rNum"></span></h3>
-<label>Problema relatado<textarea name="problema"></textarea></label>
-<label>Diagnóstico<textarea name="diagnostico"></textarea></label>
-<label>Serviços executados<textarea name="servicos"></textarea></label>
-<label>Peças substituídas<textarea name="pecas" placeholder="uma por linha"></textarea></label>
-<label>Testes e medições<textarea name="testes"></textarea></label>
-<div class="row">
-<label>Situação final<select name="situacao"><option>Equipamento em funcionamento</option><option>Funcionando com restrições</option><option>Aguardando peça</option><option>Fora de operação</option></select></label>
-<label>Próxima preventiva<input name="proxima" type="date"></label>
-</div>
-<label>Recomendações ao cliente<textarea name="recomendacoes"></textarea></label>
-<div class="acoes"><button class="btn main grande" type="submit">Baixar PDF</button><button class="btn" type="button" id="rCopiar">Copiar texto</button><button class="btn" type="button" id="rLimpar">Começar outra OS</button></div>
-<p id="rSalvo" class="small"></p>
-</form>
-<h3 style="margin-top:22px">Últimas ordens de serviço</h3>
-<div id="rHist" class="small"></div>
+<!-- ================= PREVENTIVAS ================= -->
+<section id="aba-preventivas" hidden aria-labelledby="tPrev">
+  <div class="topo-sec com-acao">
+    <div>
+      <h1 id="tPrev">Preventivas</h1>
+      <p class="apoio" id="ePlacar">Os equipamentos que você atende, com a data da próxima preventiva.</p>
+    </div>
+    <button class="btn principal" id="eNovo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Equipamento</button>
+  </div>
+  <div class="busca" id="eFiltro" hidden><label class="so-leitor" for="eQ">Buscar equipamento</label><input id="eQ" type="search" placeholder="Buscar cliente ou equipamento"></div>
+  <div id="eLista"></div>
+  <div class="linha-acoes discreta" id="eExtras">
+    <button class="btn texto" id="eImportarAbrir">Colar da planilha</button>
+    <button class="btn texto" id="eExportar">Baixar planilha</button>
+  </div>
 </section>
 
-<section id="empresa" hidden>
-<h2>Configurar</h2>
-<p class="intro">Preencha uma vez. Esses dados vão no cabeçalho do PDF e na assinatura das mensagens.</p>
-<form id="fEmp" class="card">
-<div class="row">
-<label>Nome da empresa<input name="nome" value="PCM Serviços de Manutenção"></label>
-<label>CNPJ<input name="cnpj"></label>
-<label>Telefone / WhatsApp<input name="telefone" inputmode="tel"></label>
-</div>
-<div class="row">
-<label>Seu nome (assina as mensagens)<input name="vendedor"></label>
-<label>Responsável técnico<input name="rt"></label>
-<label>Endereço<input name="endereco" value="Manaus/AM"></label>
-</div>
-<label>O que a empresa faz (entra nas abordagens)<textarea name="servicos">Manutenção preventiva e corretiva de equipamentos médico-hospitalares: raio-x, arco cirúrgico, mamógrafo, autoclave. Atende Manaus e o interior do Amazonas.</textarea></label>
-<div class="acoes"><button class="btn main" type="submit">Salvar</button></div>
-</form>
-<div class="card">
-<h3>Cópia de segurança</h3>
-<p class="small mute">Tudo o que você cadastra fica só neste aparelho. Baixe uma cópia toda semana e guarde no Drive ou no WhatsApp. Para usar em outro celular, restaure a cópia lá.</p>
-<div class="acoes"><button class="btn main" id="bBaixar">Baixar cópia</button><label class="btn" for="bArq">Restaurar cópia</label><input id="bArq" type="file" accept=".json,application/json" hidden></div>
-<p class="small mute" id="bInfo"></p>
-</div>
-<div class="card">
-<h3>Inteligência artificial (opcional)</h3>
-<p class="small mute">Sem isto o app já funciona: as abordagens saem de modelos prontos e a OS é organizada pelas suas anotações. Com uma chave da API do Claude (paga por uso, alguns centavos por texto), as abordagens ficam personalizadas e a OS também lê as fotos. A chave fica só neste aparelho.</p>
-<div class="row"><label>Chave da API (começa com sk-ant-)<input id="iaChave" type="password" autocomplete="off" placeholder="deixe vazio para não usar"></label></div>
-<div class="acoes"><button class="btn" id="iaSalvar">Salvar chave</button></div>
-</div>
-<div class="card">
-<h3>Como usar no dia a dia</h3>
-<p><b>Prospecção.</b> Filtre por município ou equipamento, toque em "Escrever abordagem" e mande pelo WhatsApp ou ligue. Depois marque a situação do cliente (contatado, visita marcada, cliente).</p>
-<p><b>Preventivas.</b> Cadastre cada equipamento atendido. Toda segunda, abra a aba e mande os lembretes dos vencidos e dos que vencem em 30 dias.</p>
-<p><b>Relatório técnico.</b> No fim de cada serviço, o técnico dita, tira as fotos e baixa o PDF. Se foi preventiva, a próxima data já se ajusta sozinha.</p>
-<p class="small mute">Os cadastros ficam guardados neste aparelho, no navegador. As fotos não ficam guardadas: vão só no PDF.</p>
-</div>
+<dialog id="eDialogo" aria-labelledby="eTitulo">
+  <form id="eForm" method="dialog">
+    <div class="dialogo-topo"><h2 id="eTitulo">Novo equipamento</h2><button class="icone-btn" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="campos">
+      <label>Cliente<input name="cliente" required autocomplete="off" list="listaClientes"></label>
+      <label>Equipamento<input name="equipamento" required placeholder="ex.: Raio-X fixo 500 mA"></label>
+      <label>Última preventiva<input name="ultima" type="date" required></label>
+      <label>Repetir a cada<select name="meses"><option value="1">1 mês</option><option value="3">3 meses</option><option value="4">4 meses</option><option value="6" selected>6 meses</option><option value="12">12 meses</option><option value="24">24 meses</option></select></label>
+      <label>Quem recebe o lembrete<input name="contato" placeholder="ex.: Dra. Ana"></label>
+      <label>WhatsApp do cliente<input name="whatsapp" inputmode="tel" placeholder="(92) 99999-9999"></label>
+    </div>
+    <details class="mais-filtros"><summary>Marca, série e setor</summary>
+      <div class="campos">
+        <label>Marca e modelo<input name="modelo"></label>
+        <label>Número de série<input name="serie"></label>
+        <label>Setor<input name="local" placeholder="ex.: Imagem, CME"></label>
+        <label>Observações<input name="obs"></label>
+      </div>
+    </details>
+    <div class="linha-acoes"><button class="btn principal" type="submit" value="salvar">Salvar equipamento</button><button class="btn contorno" type="button" data-fechar>Cancelar</button></div>
+  </form>
+</dialog>
+<datalist id="listaClientes"></datalist>
+
+<dialog id="eImportar" aria-labelledby="eImpT">
+  <div class="dialogo-topo"><h2 id="eImpT">Colar da planilha</h2><button class="icone-btn" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <p class="apoio">Copie as linhas no Excel ou no Google Planilhas e cole aqui, com as colunas nesta ordem: cliente, contato, WhatsApp, equipamento, marca e modelo, série, setor, última preventiva (dd/mm/aaaa), meses entre preventivas.</p>
+  <label class="so-leitor" for="eColar">Linhas da planilha</label>
+  <textarea id="eColar" placeholder="Clínica Exemplo	Ana	92999990000	Autoclave 21 L	Cristófoli	A123	CME	15/06/2026	6"></textarea>
+  <div class="linha-acoes"><button class="btn principal" id="eImportarOk">Importar equipamentos</button><button class="btn contorno" type="button" data-fechar>Cancelar</button></div>
+</dialog>
+
+<!-- ================= RELATÓRIO ================= -->
+<section id="aba-relatorio" hidden aria-labelledby="tRel">
+  <div class="topo-sec">
+    <h1 id="tRel">Relatório de serviço</h1>
+    <p class="apoio">O PDF sai pronto para o cliente assinar ou para o fiscal atestar.</p>
+  </div>
+  <ol class="passos">
+    <li class="cartao passo">
+      <h2>Qual equipamento</h2>
+      <div class="campos">
+        <label class="inteiro">Equipamento cadastrado<select id="rEquip"><option value="">Outro, vou preencher</option></select></label>
+        <label>Tipo de serviço<select id="rTipo"><option>Manutenção preventiva</option><option>Manutenção corretiva</option><option>Calibração</option><option>Instalação</option><option>Visita técnica</option></select></label>
+        <label>Data<input id="rData" type="date"></label>
+        <label>Cliente<input id="rCli" list="listaClientes"></label>
+        <label>Nome do equipamento<input id="rEq"></label>
+        <label>Marca, modelo e série<input id="rSerie"></label>
+      </div>
+      <details class="mais-filtros"><summary>Técnico e contrato</summary>
+        <div class="campos">
+          <label>Técnico<input id="rTec"></label>
+          <label>Contrato, empenho ou processo<input id="rContrato" placeholder="Só para órgão público"></label>
+        </div>
+      </details>
+    </li>
+    <li class="cartao passo">
+      <h2>O que foi feito</h2>
+      <p class="apoio" id="rDicaMic">Toque em Ditar e conte o serviço como se explicasse para o dono. Depois revise o texto.</p>
+      <div class="linha-acoes">
+        <button class="btn destaque mic" id="rMic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>Ditar</span></button>
+        <label class="btn contorno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotos<input id="rFotos" class="so-leitor" type="file" accept="image/*" multiple></label>
+      </div>
+      <label class="inteiro">Anotações<textarea id="rNotas" placeholder="Ex.: raio-x não liberava exposição. Troquei o fusível da placa de comando, calibrei kV e testei 10 exposições, tudo ok. Recomendo trocar a ampola em 6 meses."></textarea></label>
+      <div class="fotos" id="rFotosVer"></div>
+      <button class="btn principal largo" id="rGerar">Organizar o relatório</button>
+      <p id="rStatus" class="apoio" aria-live="polite"></p>
+    </li>
+    <li class="cartao passo" id="rPasso3">
+      <form id="rOS" hidden>
+        <h2>Revise e baixe <span class="numero-os" id="rNum"></span></h2>
+        <div class="campos uma">
+          <label>Problema relatado<textarea name="problema" rows="2"></textarea></label>
+          <label>Diagnóstico<textarea name="diagnostico" rows="2" placeholder="O que causava o problema"></textarea></label>
+          <label>Serviços executados<textarea name="servicos" rows="3"></textarea></label>
+          <label>Peças substituídas<textarea name="pecas" rows="2" placeholder="Uma por linha"></textarea></label>
+          <label>Testes e medições<textarea name="testes" rows="2"></textarea></label>
+        </div>
+        <div class="campos">
+          <label>Situação final<select name="situacao"><option>Equipamento em funcionamento</option><option>Funcionando com restrições</option><option>Aguardando peça</option><option>Fora de operação</option></select></label>
+          <label>Próxima preventiva<input name="proxima" type="date"></label>
+        </div>
+        <div class="campos uma"><label>Recomendações ao cliente<textarea name="recomendacoes" rows="2"></textarea></label></div>
+        <button class="btn destaque largo" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Baixar PDF</button>
+        <div class="linha-acoes"><button class="btn contorno" type="button" id="rCopiar">Copiar texto</button><button class="btn texto" type="button" id="rLimpar">Começar outro relatório</button></div>
+        <p id="rSalvo" class="apoio" aria-live="polite"></p>
+      </form>
+      <div id="rEspera"><h2>Revise e baixe</h2><p class="apoio">Aparece aqui depois de organizar o relatório.</p></div>
+    </li>
+  </ol>
+  <h2 class="titulo-sec">Relatórios feitos</h2>
+  <div id="rHist"></div>
+</section>
+
+<!-- ================= AJUSTES ================= -->
+<section id="aba-ajustes" hidden aria-labelledby="tAj">
+  <div class="topo-sec"><h1 id="tAj">Ajustes</h1></div>
+  <form id="fEmp" class="cartao">
+    <h2>Sua empresa</h2>
+    <p class="apoio">Vai na assinatura das mensagens e no cabeçalho do PDF.</p>
+    <div class="campos">
+      <label>Nome da empresa<input name="nome" value="PCM Serviços de Manutenção"></label>
+      <label>Seu nome<input name="vendedor" autocomplete="name"></label>
+      <label>WhatsApp da empresa<input name="telefone" inputmode="tel" autocomplete="tel"></label>
+      <label>CNPJ<input name="cnpj" inputmode="numeric"></label>
+      <label>Responsável técnico<input name="rt"></label>
+      <label>Cidade<input name="endereco" value="Manaus/AM"></label>
+      <label class="inteiro">O que a empresa faz<textarea name="servicos" rows="3">Manutenção preventiva e corretiva de equipamentos médico-hospitalares: raio-x, arco cirúrgico, mamógrafo, autoclave. Atende Manaus e o interior do Amazonas.</textarea></label>
+    </div>
+    <button class="btn principal" type="submit">Salvar dados da empresa</button>
+  </form>
+  <div class="cartao" id="copia">
+    <h2>Cópia de segurança</h2>
+    <p class="apoio">Seus cadastros ficam só neste celular. Baixe uma cópia toda semana e guarde no Drive ou mande para você no WhatsApp. Para usar em outro celular, restaure a cópia nele.</p>
+    <p class="estado-copia" id="bInfo"></p>
+    <div class="linha-acoes"><button class="btn principal" id="bBaixar">Baixar cópia</button><label class="btn contorno">Restaurar cópia<input id="bArq" class="so-leitor" type="file" accept=".json,application/json"></label></div>
+  </div>
+  <details class="cartao recolhe">
+    <summary><h2>Inteligência artificial (opcional)</h2></summary>
+    <p class="apoio">O app funciona sem isto. Com uma chave da API do Claude (paga por uso, centavos por texto), as mensagens ficam personalizadas e o relatório também lê as fotos. A chave fica só neste celular.</p>
+    <label>Chave da API<input id="iaChave" type="password" autocomplete="off" placeholder="Começa com sk-ant-; deixe vazio para não usar"></label>
+    <button class="btn contorno" id="iaSalvar">Salvar chave</button>
+  </details>
 </section>
 </main>
+
 <div id="toast" role="status" hidden></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/vendor/jspdf.umd.min.js" defer></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
-const br = iso => iso ? iso.split("-").reverse().join("/") : "";
-const somaMeses = (iso, m) => { const [a, b, c] = iso.split("-").map(Number); const d = new Date(a, b - 1 + Number(m), c); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
-const dias = iso => Math.round((new Date(iso + "T12:00") - new Date(hoje() + "T12:00")) / 864e5);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const hoje = () => iso(new Date());
+const br = s => s ? s.split("-").reverse().join("/") : "";
+const somaMeses = (s, m) => { const [a, b, c] = s.split("-").map(Number); return iso(new Date(a, b - 1 + Number(m), c)); };
+const dias = s => Math.round((new Date(s + "T12:00") - new Date(hoje() + "T12:00")) / 864e5);
 const digitos = t => String(t || "").replace(/\D/g, "");
 const celular = t => { const d = digitos(t).replace(/^55/, ""); return d.length === 11 && d[2] === "9" ? "55" + d : ""; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const plural = (n, um, varios) => `${n.toLocaleString("pt-BR")} ${n === 1 ? um : varios}`;
+const saudacao = () => { const h = new Date().getHours(); return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; };
 const SIGLAS = new Set(["UBS","USF","UPA","SPA","CAPS","LTDA","ME","EPP","SA","AM","II","III","IV","HPS","EPS","CEO","CME","SUS","UTI","HUGV","FMT","HEMOAM","FCECON","EIRELI","SAMEL","CNES"]);
 const MIN = new Set(["de","da","do","das","dos","e","em","para","a","o"]);
 const bonito = s => /[a-z]/.test(s || "") ? s : String(s || "").toLowerCase().split(/\s+/).map((w, i) => {
   const u = w.toUpperCase(); if (SIGLAS.has(u) || (/^[A-Z]{2,4}$/.test(u) && !/[AEIOU]/.test(u))) return u;
   if (i && MIN.has(w)) return w; return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
-function aviso(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(aviso.t); aviso.t = setTimeout(() => el.hidden = true, 2600); }
-async function copiar(t) { try { await navigator.clipboard.writeText(t); aviso("Copiado"); } catch { aviso("Não foi possível copiar"); } }
+const MUN = { Alvaraes: "Alvarães", Amatura: "Amaturá", Anama: "Anamã", Apui: "Apuí", Codajas: "Codajás", Eirunepe: "Eirunepé", Guajara: "Guajará", Humaita: "Humaitá", Japura: "Japurá", Jurua: "Juruá", Jutai: "Jutaí", Labrea: "Lábrea", Manicore: "Manicoré", Maraa: "Maraã", Maues: "Maués", Nhamunda: "Nhamundá", "Novo Airao": "Novo Airão", "Novo Aripuana": "Novo Aripuanã", "Santo Antonio Do Ica": "Santo Antônio do Içá", "Sao Gabriel Da Cachoeira": "São Gabriel da Cachoeira", "Sao Paulo De Olivenca": "São Paulo de Olivença", "Sao Sebastiao Do Uatuma": "São Sebastião do Uatumã", Tapaua: "Tapauá", Tefe: "Tefé", Urucara: "Urucará", "Careiro Da Varzea": "Careiro da Várzea" };
+const municipio = m => MUN[m] || String(m || "").replace(/ (Do|Da|De|Dos|Das) /g, w => w.toLowerCase());
+function aviso(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(aviso.t); aviso.t = setTimeout(() => el.hidden = true, 2800); }
+async function copiar(t, ok = "Copiado") { try { await navigator.clipboard.writeText(t); aviso(ok); } catch { aviso("Não deu para copiar. Selecione o texto e copie."); } }
+const ICONE = {
+  zap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6z"/><path d="M9.3 8.6c.2 2.6 3.4 5.6 6 6l1-1.4-1.9-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.9z"/></svg>',
+  tel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.3a10 10 0 0 0 6.7 6.7l1.3-2 4 1.5V19a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 3.4 5.7 1.6 1.6 0 0 1 5 4z"/></svg>',
+  copia: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>'
+};
 
 let reco = null;
 const CHAVE = "pcm-app-v1", CHAVE_IA = "pcm-app-ia";
 const ia = () => { try { return localStorage.getItem(CHAVE_IA) || ""; } catch { return ""; } };
+let empresa = {}, equipamentos = [], abordagens = {}, osLista = [];
+let clientes = [], filtrados = [], mostrar = 30, clientesComp = "";
 function guardar() {
   try { localStorage.setItem(CHAVE, JSON.stringify({ empresa, equipamentos, abordagens, os: osLista, salvo: new Date().toISOString() })); }
-  catch { aviso("Não foi possível guardar neste navegador"); }
+  catch { aviso("Este navegador não deixou guardar. Baixe uma cópia em Ajustes."); }
+  desenharHoje();
 }
 function baixar(nome, blob) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome;
@@ -271,24 +286,26 @@ async function claudeAPI(prompt, imagens = []) {
   const t = (await r.json()).content.filter(c => c.type === "text").map(c => c.text).join("");
   return JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
 }
-const ACENTOS = { mamografo: "mamógrafo", tomografo: "tomógrafo", ressonancia: "ressonância", magnetica: "magnética", eletrocardiografo: "eletrocardiógrafo", eletroencefalografo: "eletroencefalógrafo", ecografo: "ecógrafo", hemodinamica: "hemodinâmica", ossea: "óssea", analogico: "analógico", odontologico: "odontológico", cirurgico: "cirúrgico", infusao: "infusão", pressao: "pressão", movel: "móvel", panoramico: "panorâmico", camara: "câmara", aferese: "aférese", oxigenio: "oxigênio", berco: "berço", rotacao: "rotação", eletroestimulacao: "eletroestimulação", circulacao: "circulação", hemodialise: "hemodiálise", oftalmologica: "oftalmológica", microscopio: "microscópio", endoscopio: "endoscópio", laparoscopio: "laparoscópio", desfibrilador: "desfibrilador", temporario: "temporário", "nao-invasivo": "não invasivo", invasivo: "invasivo", digestivo: "digestivo", urinarias: "urinárias", respiratorias: "respiratórias", bilirrubinometro: "bilirrubinômetro", debitometro: "debitômetro", ventilador: "ventilador" };
+const ACENTOS = { mamografo: "mamógrafo", tomografo: "tomógrafo", ressonancia: "ressonância", magnetica: "magnética", eletrocardiografo: "eletrocardiógrafo", eletroencefalografo: "eletroencefalógrafo", ecografo: "ecógrafo", hemodinamica: "hemodinâmica", ossea: "óssea", analogico: "analógico", odontologico: "odontológico", cirurgico: "cirúrgico", infusao: "infusão", pressao: "pressão", movel: "móvel", panoramico: "panorâmico", camara: "câmara", aferese: "aférese", oxigenio: "oxigênio", berco: "berço", rotacao: "rotação", eletroestimulacao: "eletroestimulação", circulacao: "circulação", hemodialise: "hemodiálise", oftalmologica: "oftalmológica", microscopio: "microscópio", endoscopio: "endoscópio", laparoscopio: "laparoscópio", temporario: "temporário", "nao-invasivo": "não invasivo", urinarias: "urinárias", respiratorias: "respiratórias", bilirrubinometro: "bilirrubinômetro", debitometro: "debitômetro" };
 const acento = s => String(s || "").replace(/raio[ -]?x/gi, m => m[0] === "R" ? "Raio-X" : "raio-x").replace(/[A-Za-z-]+/g, w => { const a = ACENTOS[w.toLowerCase()]; return a ? (w[0] === w[0].toUpperCase() ? a[0].toUpperCase() + a.slice(1) : a) : w; });
 const minusc = s => acento(String(s || "").toLowerCase());
+
+/* ---------- textos prontos (sem IA) ---------- */
 function abordagemModelo(c) {
-  const e = emp(), nome = bonito(c.nome), pub = c.esfera === "público";
+  const e = emp(), nome = bonito(c.nome), pub = c.esfera === "público", oi = saudacao();
   const img = c.equipamentos.filter(i => i.codigo.startsWith("01"));
   const eq = (img.length ? img : c.equipamentos).slice(0, 2).map(i => minusc(i.nome)).join(" e ");
   const parado = c.equipamentos.find(i => i.existentes > i.em_uso && (i.codigo.startsWith("01") || !img.length)) || c.equipamentos.find(i => i.existentes > i.em_uso);
   const quem = e.vendedor ? `${e.vendedor}, da ${e.nome}` : `a equipe da ${e.nome}`;
   const pergunta = parado ? ` O cadastro do CNES mostra ${minusc(parado.nome)} fora de uso aí. Ele ainda precisa de reparo?` : "";
-  const interior = c.interior ? " Atendemos o interior e podemos agrupar a visita com outros atendimentos na região." : "";
+  const interior = c.interior ? " Atendemos o interior e podemos juntar a visita com outros atendimentos na região." : "";
   const whatsapp = pub
-    ? `Bom dia! Aqui é ${quem}, empresa de Manaus que faz manutenção preventiva e corretiva de ${eq}, entre outros equipamentos hospitalares.${pergunta}${interior} Podemos fazer um diagnóstico técnico sem custo e mandar o orçamento para instruir a dispensa. Com quem falo no setor de patrimônio, engenharia clínica ou compras?`
-    : `Bom dia! Aqui é ${quem}. Fazemos manutenção preventiva e corretiva de ${eq}, entre outros equipamentos, com relatório técnico para a vigilância sanitária.${pergunta}${interior} Posso fazer uma avaliação sem custo e apresentar um contrato de preventiva com valor fixo por mês?`;
+    ? `${oi}! Aqui é ${quem}, empresa de Manaus que faz manutenção preventiva e corretiva de ${eq}, entre outros equipamentos hospitalares.${pergunta}${interior} Podemos fazer um diagnóstico técnico sem custo e mandar o orçamento para instruir a dispensa. Com quem falo no setor de patrimônio, engenharia clínica ou compras?`
+    : `${oi}! Aqui é ${quem}. Fazemos manutenção preventiva e corretiva de ${eq}, entre outros equipamentos, com relatório técnico para a vigilância sanitária.${pergunta}${interior} Posso fazer uma avaliação sem custo e apresentar um contrato de preventiva com valor fixo por mês?`;
   const assinatura = [e.vendedor, e.nome, e.telefone, e.cnpj && "CNPJ " + e.cnpj].filter(Boolean).join("\n");
   const email_corpo = `Prezados,\n\nSou ${e.vendedor || "responsável comercial"} da ${e.nome}, empresa de Manaus especializada em manutenção de equipamentos médico-hospitalares. ${e.servicos}\n\nVimos no cadastro público do CNES que ${nome} conta com ${eq}.${parado ? ` O cadastro indica ${minusc(parado.nome)} fora de uso; se ainda precisar de reparo, podemos avaliar.` : ""}\n\n${pub ? "Oferecemos diagnóstico técnico sem custo e orçamento detalhado para instruir a contratação por dispensa ou licitação." : "Oferecemos avaliação sem custo e contrato de manutenção preventiva com valor fixo mensal, com relatório técnico de cada visita."}${c.interior ? " Atendemos o interior do Amazonas." : ""}\n\nPodemos agendar uma visita?\n\nAtenciosamente,\n${assinatura}`;
   return {
-    whatsapp, email_assunto: `Manutenção de ${eq} · ${nome}`, email_corpo,
+    whatsapp, email_assunto: `Manutenção de ${eq}, ${nome}`, email_corpo,
     roteiro_ligacao: [
       `Apresente-se: ${quem}, manutenção de equipamentos hospitalares em Manaus.`,
       `Pergunte quem cuida da manutenção dos equipamentos${pub ? " (patrimônio, engenharia clínica ou compras)" : ""} e peça para falar com essa pessoa.`,
@@ -301,118 +318,194 @@ function abordagemModelo(c) {
 }
 function osModelo(notas) {
   const g = { problema: [], pecas: [], testes: [], recomendacoes: [], servicos: [] };
-  const frases = notas.replace(/\s+/g, " ").split(/(?<=[.!?;])\s+|,\s+(?=(?:troquei|substitu|testei|medi|calibrei|recomendo|limpei|ajustei|verifiquei|lubrifiquei|apertei)\b)/i).map(x => x.trim().replace(/[.;,]+$/, "")).filter(Boolean);
+  const frases = notas.replace(/\s+/g, " ").split(/(?<=[.!?;])\s+|,\s+(?=(?:e\s+)?(?:troquei|substitu|testei|medi|calibrei|recomendo|limpei|ajustei|verifiquei|lubrifiquei|apertei)\b)|\s+e\s+(?=(?:troquei|testei|calibrei|limpei|ajustei|verifiquei|lubrifiquei|apertei)\b)/i).map(x => x.trim().replace(/^e\s+/i, "").replace(/[.;,]+$/, "")).filter(Boolean);
   for (const f of frases) {
     const n = norm(f);
     const k = /recomend|sugiro|precisa(ra)? (trocar|de)|proxima|em breve/.test(n) ? "recomendacoes"
+      : /nao (lig|funcion|liber|aquec|esquent|sai|imprim|carreg|acend|faz|da )|defeito|parad|quebr|erro|falha|reclam|vazament|com problema/.test(n) ? "problema"
       : /troquei|substitu|trocad|peca nova/.test(n) ? "pecas"
-      : /test|medi|calibr|aferi|\bkv\b|\bma\b|\bmas\b|temperatura|pressao|ciclo|exposic/.test(n) ? "testes"
-      : /nao (lig|funcion|liber|aquec|esquent|sai|imprim|carreg|acend)|defeito|parad|quebr|erro|falha|reclam|vazament/.test(n) ? "problema" : "servicos";
-    g[k].push(f.charAt(0).toUpperCase() + f.slice(1) + ".");
+      : /^calibr/.test(n) ? "servicos"
+      : /test|medi|aferi|\bkv\b|\bma\b|\bmas\b|temperatura|pressao|ciclo|exposic/.test(n) ? "testes" : "servicos";
+    const frase = f.charAt(0).toUpperCase() + f.slice(1) + ".";
+    g[k].push(frase);
+    if (k === "pecas") g.servicos.push(frase);
   }
   const nt = norm(notas);
   return { problema: g.problema.join(" "), diagnostico: "", servicos: g.servicos.join(" "), pecas: g.pecas.join("\n"), testes: g.testes.join(" "), recomendacoes: g.recomendacoes.join(" "),
     situacao: /aguardando peca/.test(nt) ? "Aguardando peça" : /fora de operacao|nao ficou|continua parad/.test(nt) ? "Fora de operação" : /restric/.test(nt) ? "Funcionando com restrições" : "Equipamento em funcionamento" };
 }
-let empresa = {}, equipamentos = [], abordagens = {}, osLista = [];
 
-/* ---------- abas ---------- */
+/* ---------- navegação ---------- */
+const ABAS = ["hoje", "clientes", "preventivas", "relatorio", "ajustes"];
+const ALIAS = { prospeccao: "clientes", empresa: "ajustes" };
 let focoCnes = "";
 function rota() {
-  const h = location.hash.slice(1);
-  let aba = ["prospeccao", "preventivas", "relatorio", "empresa"].includes(h) ? h : "prospeccao";
-  if (/^c\d{7}$/.test(h)) { aba = "prospeccao"; focoCnes = h.slice(1); desenharProspects(); }
-  for (const s of document.querySelectorAll("main>section")) s.hidden = s.id !== aba;
-  for (const a of document.querySelectorAll(".tabs a")) a.toggleAttribute("aria-current", a.dataset.aba === aba);
+  let h = location.hash.slice(1); h = ALIAS[h] || h;
+  let aba = ABAS.includes(h) ? h : "hoje";
+  if (/^c\d{7}$/.test(h)) { aba = "clientes"; focoCnes = h.slice(1); desenharProspects(); }
+  for (const s of document.querySelectorAll("main>section")) s.hidden = s.id !== "aba-" + aba;
+  for (const a of document.querySelectorAll("[data-aba]")) a.toggleAttribute("aria-current", a.dataset.aba === aba);
+  document.title = { hoje: "PCM Campo", clientes: "Clientes · PCM", preventivas: "Preventivas · PCM", relatorio: "Relatório · PCM", ajustes: "Ajustes · PCM" }[aba];
 }
-addEventListener("hashchange", () => { rota(); window.scrollTo(0, 0); });
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+addEventListener("hashchange", () => { rota(); if (!focoCnes) window.scrollTo(0, 0); });
 
 /* ---------- empresa ---------- */
 const lerEmpresaForm = () => Object.fromEntries(new FormData($("fEmp")));
 const emp = () => ({ ...lerEmpresaForm(), ...empresa });
 function preencherEmpresa() {
   for (const [k, v] of Object.entries(empresa)) if ($("fEmp").elements[k]) $("fEmp").elements[k].value = v;
-  $("marca").textContent = emp().nome || "PCM Serviços de Manutenção";
-  $("boasVindas").hidden = !!emp().vendedor;
-  if (!$("rTec").value && empresa.rt) $("rTec").value = empresa.rt;
+  $("marca").textContent = (emp().nome || "PCM Serviços de Manutenção").replace(/ de Manutenção$/, "");
+  if (!$("rTec").value && (empresa.rt || empresa.vendedor)) $("rTec").value = empresa.rt || empresa.vendedor;
 }
-$("fEmp").addEventListener("submit", async ev => {
-  ev.preventDefault(); empresa = lerEmpresaForm(); preencherEmpresa();
-  guardar(); aviso("Salvo");
+$("fEmp").addEventListener("submit", ev => { ev.preventDefault(); empresa = lerEmpresaForm(); preencherEmpresa(); guardar(); aviso("Dados da empresa salvos"); });
+$("hComecar").addEventListener("submit", ev => {
+  ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
+  empresa = { ...lerEmpresaForm(), ...empresa, ...d }; preencherEmpresa(); guardar(); aviso(`Pronto, ${d.vendedor.split(" ")[0]}!`);
 });
 
-/* ---------- prospecção ---------- */
-let clientes = [], filtrados = [], mostrar = 30, clientesComp = "";
+/* ---------- HOJE ---------- */
+let licitacoes = null;
+fetch("/dados.json").then(r => r.ok ? r.json() : null).then(d => {
+  const agora = new Date();
+  licitacoes = (d?.licitacoes || []).filter(l => l.encerramento && new Date(String(l.encerramento).slice(0, 19)) > agora)
+    .sort((a, b) => String(a.encerramento).localeCompare(String(b.encerramento)));
+  desenharHoje();
+}).catch(() => { licitacoes = []; desenharHoje(); });
+function itemAgenda({ tom = "", titulo, texto, href, botao, dados = "" }) {
+  const corpo = `<span class="sinal" aria-hidden="true"></span><span class="tarefa-txt"><b>${titulo}</b>${texto ? `<small>${texto}</small>` : ""}</span>`;
+  return `<li class="tarefa ${tom}">${href ? `<a href="${href}" ${dados}>${corpo}<span class="verbo">${botao}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a>` : `<div>${corpo}</div>`}</li>`;
+}
+function desenharHoje() {
+  if (!$("hAgenda")) return;
+  const nome = (empresa.vendedor || "").split(" ")[0];
+  $("hSauda").textContent = saudacao() + (nome ? `, ${nome}` : "");
+  $("hData").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  $("hComecar").hidden = !!empresa.vendedor;
+  const it = [];
+  const venc = equipamentos.filter(e => dias(vencimento(e)) < 0), breve = equipamentos.filter(e => { const d = dias(vencimento(e)); return d >= 0 && d <= 30; });
+  const resumo = l => l.slice(0, 2).map(e => `${esc(e.equipamento)}, ${esc(e.cliente)}`).join("; ") + (l.length > 2 ? "…" : "");
+  if (venc.length) it.push(itemAgenda({ tom: "urgente", titulo: plural(venc.length, "preventiva vencida", "preventivas vencidas"), texto: resumo(venc), href: "#preventivas", botao: "Avisar clientes" }));
+  if (breve.length) it.push(itemAgenda({ tom: "atencao", titulo: `${plural(breve.length, "preventiva vence", "preventivas vencem")} em 30 dias`, texto: resumo(breve), href: "#preventivas", botao: "Ver" }));
+  if (!equipamentos.length) it.push(itemAgenda({ titulo: "Cadastre os equipamentos que você atende", texto: "O app avisa quando a preventiva vencer e escreve o lembrete para o cliente.", href: "#preventivas", botao: "Cadastrar" }));
+  if (licitacoes == null) it.push(itemAgenda({ titulo: "Procurando licitações…" }));
+  else if (licitacoes.length) {
+    const l = licitacoes[0], n = Math.max(0, dias(String(l.encerramento).slice(0, 10)));
+    const valor = Number(l.valor_estimado) ? Number(l.valor_estimado).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }) : "";
+    it.push(itemAgenda({ tom: n <= 3 ? "urgente" : "atencao", titulo: `Licitação em ${esc(l.municipio)} ${n === 0 ? "fecha hoje" : `fecha em ${plural(n, "dia", "dias")}`}`, texto: [valor && `Valor estimado ${valor}`, licitacoes.length > 1 ? `e mais ${licitacoes.length - 1} aberta${licitacoes.length > 2 ? "s" : ""}` : ""].filter(Boolean).join(", "), href: `/licitacoes#l/${encodeURIComponent(l.slug)}`, botao: "Ver licitação" }));
+  } else it.push(itemAgenda({ titulo: "Nenhuma licitação aberta agora", texto: "A lista é atualizada toda manhã.", href: "/licitacoes", botao: "Ver próximas" }));
+  if (clientes.length) {
+    const novos = clientes.filter(c => c.parados > 0 && c.telefone && situacao(c) === "Novo").length;
+    const neg = Object.values(abordagens).filter(a => ["Contatado", "Respondeu", "Visita marcada"].includes(a.situacao)).length;
+    if (neg) it.push(itemAgenda({ titulo: plural(neg, "cliente em negociação", "clientes em negociação"), texto: "Dê retorno para quem você já procurou.", href: "#clientes", botao: "Ver", dados: 'data-filtro="contatados"' }));
+    it.push(itemAgenda({ titulo: plural(novos, "clínica com aparelho fora de uso", "clínicas com aparelho fora de uso"), texto: "Ainda não procuradas e com telefone. Boas para oferecer conserto.", href: "#clientes", botao: "Ver clientes", dados: 'data-filtro="parado,tel"' }));
+  }
+  const atraso = diasDesdeCopia();
+  if ((equipamentos.length || osLista.length || Object.keys(abordagens).length) && atraso >= 7)
+    it.push(itemAgenda({ tom: "atencao", titulo: "Faça uma cópia de segurança", texto: atraso === Infinity ? "Você ainda não baixou nenhuma. Os cadastros ficam só neste celular." : `A última foi há ${atraso} dias.`, href: "#ajustes", botao: "Baixar", dados: 'data-ir="copia"' }));
+  $("hAgenda").innerHTML = it.join("");
+  $("hOS").innerHTML = listaOS(osLista.slice(0, 3)) || `<p class="vazio-linha">Nenhum relatório ainda. O primeiro sai em dois minutos.</p>`;
+}
+document.addEventListener("click", ev => {
+  const a = ev.target.closest("[data-filtro]");
+  if (a) { for (const b of document.querySelectorAll(".chip")) b.setAttribute("aria-pressed", a.dataset.filtro.split(",").includes(b.dataset.f)); mostrar = 30; desenharProspects(); }
+  const ir = ev.target.closest("[data-ir]"); if (ir) setTimeout(() => $(ir.dataset.ir)?.scrollIntoView({ block: "start" }), 50);
+});
+function listaOS(l) {
+  return l.length ? `<ul class="lista-os">${l.map(o => `<li><span class="numero-os">${esc(o.numero)}</span><div><b>${esc(o.equipamento || "Equipamento")}</b><small>${esc(o.cliente || "Cliente")}, ${esc(br(o.data))}, ${esc(o.tipo.replace("Manutenção ", ""))}</small></div></li>`).join("")}</ul>` : "";
+}
+
+/* ---------- CLIENTES ---------- */
 const SIT = ["Novo", "Contatado", "Respondeu", "Visita marcada", "Cliente", "Sem interesse"];
 $("pSit").insertAdjacentHTML("beforeend", SIT.map(s => `<option>${s}</option>`).join(""));
-
+const situacao = c => abordagens[c.cnes]?.situacao || "Novo";
+const classeSit = s => "sit-" + norm(s).replace(/\s/g, "-");
 function cardProspect(c) {
-  const ab = abordagens[c.cnes] || {}, t = ab.texto;
-  const chip = i => { const p = i.existentes - i.em_uso; return `<li class="${p > 0 ? "alerta" : ""}">${esc(acento(i.nome))} · ${i.existentes}${p > 0 ? ` (${p} fora de uso)` : ""}</li>`; };
-  const resto = c.equipamentos.length - 6;
-  const tel = c.telefone ? `<span>Tel. ${esc(c.telefone)}</span>` : "";
-  const cel = celular(c.telefone);
-  const msg = t ? `<details class="msg" open><summary>Abordagem pronta</summary>
-    <p class="lbl">WhatsApp</p><div class="saida">${esc(t.whatsapp)}</div>
-    <div class="acoes">${cel ? `<a class="btn verde" href="https://wa.me/${cel}?text=${encodeURIComponent(t.whatsapp)}">Abrir no WhatsApp</a>` : ""}<button class="btn" data-copiar="whatsapp" data-c="${esc(c.cnes)}">Copiar mensagem</button></div>
-    <p class="lbl">E-mail · ${esc(t.email_assunto)}</p><div class="saida">${esc(t.email_corpo)}</div>
-    <div class="acoes"><button class="btn" data-copiar="email" data-c="${esc(c.cnes)}">Copiar e-mail</button></div>
-    <p class="lbl">Se ligar</p><div class="saida">${esc((t.roteiro_ligacao || []).map((l, i) => `${i + 1}. ${l}`).join("\n"))}</div>
-    <p class="lbl">Próximo passo</p><div class="saida">${esc(t.proximo_passo)}</div></details>` : "";
-  return `<article class="card" id="p${esc(c.cnes)}">
-  <div class="topo"><div><p class="meta">${esc(c.municipio)} · ${esc(c.segmento)}</p><h3>${esc(bonito(c.nome))}</h3><p class="meta">${esc(bonito(c.tipo))}</p></div>
-  <select data-sit="${esc(c.cnes)}" aria-label="Situação">${SIT.map(s => `<option ${s === (ab.situacao || "Novo") ? "selected" : ""}>${s}</option>`).join("")}</select></div>
-  <ul class="chips">${c.equipamentos.slice(0, 6).map(chip).join("")}${resto > 0 ? `<li>+${resto} outros</li>` : ""}</ul>
-  <div class="contato">${tel}${c.email ? `<span>${esc(c.email)}</span>` : ""}${c.endereco ? `<span>${esc([c.endereco, c.bairro].filter(Boolean).join(", "))}</span>` : ""}</div>
-  <div class="acoes">
-    <button class="btn main" data-abordar="${esc(c.cnes)}">${t ? "Reescrever abordagem" : "Escrever abordagem"}</button>
-    ${c.telefone ? `<a class="btn" href="tel:${digitos(c.telefone)}">Ligar</a>` : ""}
-    <a class="btn" href="${esc(c.link_cnes)}">Ficha no CNES</a>
+  const ab = abordagens[c.cnes] || {}, t = ab.texto, cel = celular(c.telefone);
+  const parados = c.equipamentos.filter(i => i.existentes > i.em_uso);
+  const nomes = c.equipamentos.slice(0, 3).map(i => acento(i.nome));
+  const resto = c.equipamentos.length - nomes.length;
+  const sit = situacao(c);
+  const msg = t ? `<div class="mensagem">
+    <h4>Mensagem para WhatsApp</h4><p class="texto-msg">${esc(t.whatsapp)}</p>
+    <div class="linha-acoes">${cel ? `<a class="btn zap" href="https://wa.me/${cel}?text=${encodeURIComponent(t.whatsapp)}" target="_blank" rel="noopener" data-enviado="${esc(c.cnes)}">${ICONE.zap}Enviar no WhatsApp</a>` : ""}<button class="btn contorno" data-copiar="whatsapp" data-c="${esc(c.cnes)}">${ICONE.copia}Copiar</button></div>
+    ${cel ? "" : `<p class="apoio">O telefone deste cliente não é celular. Ligue ou copie a mensagem.</p>`}
+    <details><summary>E-mail e roteiro de ligação</summary>
+      <h4>E-mail: ${esc(t.email_assunto)}</h4><p class="texto-msg">${esc(t.email_corpo)}</p>
+      <button class="btn contorno" data-copiar="email" data-c="${esc(c.cnes)}">${ICONE.copia}Copiar e-mail</button>
+      <h4>Se ligar</h4><ol class="roteiro">${(t.roteiro_ligacao || []).map(l => `<li>${esc(l)}</li>`).join("")}</ol>
+      <h4>Próximo passo</h4><p>${esc(t.proximo_passo)}</p>
+    </details></div>` : "";
+  return `<article class="cartao cliente" id="p${esc(c.cnes)}">
+  <p class="local">${esc(municipio(c.municipio))}<span>${esc(c.segmento)}</span></p>
+  <h3>${esc(bonito(c.nome))}</h3>
+  ${parados.length ? `<p class="etiqueta vermelha">${esc(acento(parados[0].nome))}${parados.length > 1 ? ` e mais ${plural(parados.length - 1, "aparelho", "aparelhos")}` : ""} fora de uso</p>` : ""}
+  <p class="aparelhos">${esc(nomes.join(", "))}${resto > 0 ? ` e mais ${resto}` : ""}</p>
+  ${c.telefone || c.endereco ? `<p class="contato">${c.telefone ? `<span>${esc(c.telefone)}</span>` : ""}${c.endereco ? `<span>${esc([c.endereco, c.bairro].filter(Boolean).join(", "))}</span>` : ""}</p>` : ""}
+  <div class="linha-acoes">
+    <button class="btn ${t ? "contorno" : "principal"}" data-abordar="${esc(c.cnes)}">${t ? "Escrever de novo" : "Escrever mensagem"}</button>
+    ${c.telefone ? `<a class="btn contorno" href="tel:${digitos(c.telefone)}">${ICONE.tel}Ligar</a>` : ""}
   </div>
-  <p class="small mute" data-status="${esc(c.cnes)}"></p>${msg}
+  <p class="apoio" data-status="${esc(c.cnes)}" aria-live="polite"></p>
+  ${msg}
+  <div class="rodape-cartao">
+    <label class="situacao">Situação<select data-sit="${esc(c.cnes)}" class="${classeSit(sit)}">${SIT.map(s => `<option ${s === sit ? "selected" : ""}>${s}</option>`).join("")}</select></label>
+    <a class="link" href="${esc(c.link_cnes)}" target="_blank" rel="noopener">Ficha no CNES</a>
+  </div>
 </article>`;
 }
+const ativo = f => document.querySelector(`.chip[data-f="${f}"]`)?.getAttribute("aria-pressed") === "true";
 function desenharProspects() {
-  const q = norm($("pQ").value), seg = $("pSeg").value, sit = $("pSit").value, mun = $("pMun").value, so = $("pTelSo").checked, par = $("pPar").checked;
-  filtrados = clientes.filter(c => (!seg || c.segmento === seg) && (!mun || c.municipio === mun) && (!so || c.telefone) && (!par || c.parados > 0) &&
-    (!sit || (abordagens[c.cnes]?.situacao || "Novo") === sit) &&
-    (!q || norm([c.nome, c.razao_social, c.bairro, c.municipio, c.tipo, c.equipamentos.map(i => i.nome).join(" ")].join(" ")).includes(q)));
+  const q = norm($("pQ").value), seg = $("pSeg").value, sit = $("pSit").value, mun = $("pMun").value;
+  const fTel = ativo("tel"), fPar = ativo("parado"), fMan = ativo("manaus"), fInt = ativo("interior"), fNeg = ativo("contatados");
+  filtrados = clientes.filter(c => (!seg || c.segmento === seg) && (!mun || c.municipio === mun) && (!fTel || c.telefone) && (!fPar || c.parados > 0) &&
+    (!fMan || c.municipio === "Manaus") && (!fInt || c.municipio !== "Manaus") &&
+    (!fNeg || ["Contatado", "Respondeu", "Visita marcada"].includes(situacao(c))) &&
+    (!sit || situacao(c) === sit) &&
+    (!q || norm([c.nome, c.razao_social, c.bairro, c.municipio, municipio(c.municipio), c.tipo, c.equipamentos.map(i => i.nome).join(" ")].join(" ")).includes(q)));
   let lista = filtrados.slice(0, mostrar);
   const foco = focoCnes && clientes.find(c => c.cnes === focoCnes);
   if (foco) lista = [foco, ...lista.filter(c => c !== foco)];
-  $("pLista").innerHTML = lista.map(cardProspect).join("") || (clientes.length ? `<div class="card vazio"><h3>Nenhum cliente com esses filtros</h3><p class="mute">Tente limpar a busca ou escolher "Todos".</p></div>` : "");
+  const algumFiltro = q || seg || sit || mun || fTel || fPar || fMan || fInt || fNeg;
+  $("pLista").innerHTML = lista.map(cardProspect).join("") || (clientes.length ? `<div class="vazio"><h3>Nenhum cliente com esses filtros</h3><p>Tire algum filtro ou mude a busca.</p><button class="btn contorno" id="pLimpar">Limpar filtros</button></div>` : "");
   $("pMais").hidden = filtrados.length <= mostrar;
-  $("pN").textContent = filtrados.length.toLocaleString("pt-BR");
-  $("pTel").textContent = filtrados.filter(c => c.telefone).length.toLocaleString("pt-BR");
-  $("pCont").textContent = Object.values(abordagens).filter(a => a.situacao && a.situacao !== "Novo").length;
+  if (clientes.length) $("pConta").textContent = algumFiltro ? plural(filtrados.length, "cliente encontrado", "clientes encontrados") : `${plural(filtrados.length, "cliente", "clientes")}, os mais promissores primeiro`;
+  if (foco) requestAnimationFrame(() => $("p" + foco.cnes)?.scrollIntoView({ block: "start" }));
 }
-for (const id of ["pQ", "pSeg", "pSit", "pMun", "pTelSo", "pPar"]) $(id).addEventListener("input", () => { mostrar = 30; focoCnes = ""; desenharProspects(); });
+function limparFiltros() { $("pQ").value = ""; for (const id of ["pSeg", "pSit", "pMun"]) $(id).value = ""; for (const b of document.querySelectorAll(".chip")) b.setAttribute("aria-pressed", "false"); mostrar = 30; desenharProspects(); }
+for (const id of ["pQ", "pSeg", "pSit", "pMun"]) $(id).addEventListener("input", () => { mostrar = 30; focoCnes = ""; desenharProspects(); });
+for (const b of document.querySelectorAll(".chip")) b.addEventListener("click", () => {
+  b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+  if (b.dataset.f === "manaus" && ativo("manaus")) document.querySelector('.chip[data-f="interior"]').setAttribute("aria-pressed", "false");
+  if (b.dataset.f === "interior" && ativo("interior")) document.querySelector('.chip[data-f="manaus"]').setAttribute("aria-pressed", "false");
+  mostrar = 30; focoCnes = ""; desenharProspects();
+});
 $("pMais").addEventListener("click", () => { mostrar += 30; desenharProspects(); });
-
-async function salvarAbordagem(cnes, dados) {
-  abordagens[cnes] = { ...(abordagens[cnes] || {}), ...dados, cnes, atualizado: new Date().toISOString() };
-  guardar();
-}
-$("pLista").addEventListener("change", async ev => {
+function salvarAbordagem(cnes, dados) { abordagens[cnes] = { ...(abordagens[cnes] || {}), ...dados, cnes, atualizado: new Date().toISOString() }; guardar(); }
+$("pLista").addEventListener("change", ev => {
   const s = ev.target.closest("[data-sit]"); if (!s) return;
-  try { await salvarAbordagem(s.dataset.sit, { situacao: s.value }); aviso("Situação salva: " + s.value); } catch { aviso("Não foi possível salvar"); }
+  salvarAbordagem(s.dataset.sit, { situacao: s.value }); s.className = classeSit(s.value); aviso("Situação: " + s.value);
 });
 $("pLista").addEventListener("click", async ev => {
+  if (ev.target.closest("#pLimpar")) return limparFiltros();
+  const env = ev.target.closest("[data-enviado]");
+  if (env) { if (situacao({ cnes: env.dataset.enviado }) === "Novo") { salvarAbordagem(env.dataset.enviado, { situacao: "Contatado" }); const s = document.querySelector(`[data-sit="${env.dataset.enviado}"]`); if (s) { s.value = "Contatado"; s.className = classeSit("Contatado"); } } return; }
   const cp = ev.target.closest("[data-copiar]");
-  if (cp) { const t = abordagens[cp.dataset.c].texto; copiar(cp.dataset.copiar === "email" ? `${t.email_assunto}\n\n${t.email_corpo}` : t.whatsapp); return; }
+  if (cp) { const t = abordagens[cp.dataset.c].texto; copiar(cp.dataset.copiar === "email" ? `${t.email_assunto}\n\n${t.email_corpo}` : t.whatsapp, cp.dataset.copiar === "email" ? "E-mail copiado" : "Mensagem copiada"); return; }
   const b = ev.target.closest("[data-abordar]"); if (!b) return;
   const c = clientes.find(x => x.cnes === b.dataset.abordar);
   const st = document.querySelector(`[data-status="${c.cnes}"]`);
-  b.disabled = true; st.textContent = ia() ? "Escrevendo a abordagem com IA, leva uns 20 segundos…" : "";
+  b.disabled = true; st.textContent = ia() ? "Escrevendo com IA, leva uns 20 segundos…" : "";
   const e = emp();
   const pedido = `Você é o vendedor de uma empresa pequena de manutenção de equipamentos médico-hospitalares em Manaus. Escreva uma abordagem comercial em português do Brasil para o estabelecimento abaixo.
 
 EMPRESA: ${e.nome}. ${e.servicos}. Telefone: ${e.telefone || "(não informado)"}. Quem assina: ${e.vendedor || "(nome do vendedor)"}.
 
 ESTABELECIMENTO (dados públicos do CNES/DATASUS, competência ${clientesComp}):
-${JSON.stringify({ nome: bonito(c.nome), razao_social: c.razao_social, tipo: c.tipo, esfera: c.esfera, segmento: c.segmento, municipio: c.municipio, bairro: c.bairro, equipamentos: c.equipamentos.map(i => ({ nome: i.nome, existentes: i.existentes, em_uso: i.em_uso, atende_sus: i.sus })), compras_do_nicho_publicadas_no_PNCP_pelo_municipio: c.compras_pncp_municipio })}
+${JSON.stringify({ nome: bonito(c.nome), razao_social: c.razao_social, tipo: c.tipo, esfera: c.esfera, segmento: c.segmento, municipio: municipio(c.municipio), bairro: c.bairro, equipamentos: c.equipamentos.map(i => ({ nome: i.nome, existentes: i.existentes, em_uso: i.em_uso, atende_sus: i.sus })), compras_do_nicho_publicadas_no_PNCP_pelo_municipio: c.compras_pncp_municipio })}
 
 REGRAS:
+- Comece com "${saudacao()}!".
 - Cite 1 ou 2 equipamentos concretos que eles têm e que a empresa atende. Se o cadastro mostra equipamentos existentes que não estão em uso, mencione com cuidado, como pergunta ("o cadastro do CNES indica que um dos aparelhos está fora de uso; ele ainda precisa de reparo?"), nunca como afirmação.
 - Fale de resultado para eles: equipamento parado é exame que não acontece, risco com a vigilância sanitária, testes de controle de qualidade em dia.
 - Se for público, a compra é por dispensa ou licitação: ofereça diagnóstico técnico gratuito e orçamento para instruir a dispensa, e peça o contato do setor de patrimônio, engenharia clínica ou compras. Para o interior, mencione que a empresa atende o interior e pode agrupar visitas.
@@ -422,107 +515,120 @@ REGRAS:
 Responda só com JSON: {"whatsapp": "...", "email_assunto": "...", "email_corpo": "...", "roteiro_ligacao": ["...", "..."], "proximo_passo": "..."}`;
   try {
     const r = ia() ? await claudeAPI(pedido) : abordagemModelo(c);
-    await salvarAbordagem(c.cnes, { texto: r, situacao: abordagens[c.cnes]?.situacao || "Novo" });
-    focoCnes = c.cnes; desenharProspects(); $("p" + c.cnes)?.scrollIntoView({ block: "start" });
+    salvarAbordagem(c.cnes, { texto: r, situacao: situacao(c) });
+    focoCnes = c.cnes; desenharProspects(); focoCnes = "";
   } catch (er) {
-    st.textContent = er.code === "chave" ? "A chave da API não foi aceita. Confira em Configurar." : er.code === "rate_limited" ? "Muitos pedidos seguidos. Espere um minuto." : "A IA não respondeu. Tente de novo ou apague a chave para usar os modelos prontos.";
+    st.textContent = er.code === "chave" ? "A chave da IA não foi aceita. Confira em Ajustes." : er.code === "rate_limited" ? "Muitos pedidos seguidos. Espere um minuto." : "A IA não respondeu. Tente de novo ou apague a chave em Ajustes para usar os textos prontos.";
     b.disabled = false;
   }
 });
-fetch("../clientes/clientes.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+fetch("/clientes/clientes.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
   clientes = d.clientes; clientesComp = `${d.competencia.slice(4)}/${d.competencia.slice(0, 4)}`;
-  $("pInfo").textContent = `${clientes.length.toLocaleString("pt-BR")} clínicas, hospitais e unidades de saúde do Amazonas com equipamentos que a PCM atende, pelo cadastro público CNES (${clientesComp}). Os primeiros têm mais equipamentos de imagem, aparelhos fora de uso e o perfil que mais compra.`;
-  const op = (el, vals) => el.insertAdjacentHTML("beforeend", vals.map(v => `<option>${esc(v)}</option>`).join(""));
-  op($("pSeg"), [...new Set(clientes.map(c => c.segmento))].sort());
-  op($("pMun"), [...new Set(clientes.map(c => c.municipio))].sort((a, b) => a.localeCompare(b, "pt")));
-  desenharProspects();
-}).catch(() => { $("pInfo").textContent = "A lista do CNES não carregou. Recarregue a página."; });
+  $("pInfo").textContent = `${plural(clientes.length, "clínica, hospital ou unidade de saúde", "clínicas, hospitais e unidades de saúde")} do Amazonas com aparelhos que a PCM atende (CNES de ${clientesComp}).`;
+  $("pSeg").insertAdjacentHTML("beforeend", [...new Set(clientes.map(c => c.segmento))].sort().map(v => `<option>${esc(v)}</option>`).join(""));
+  $("pMun").insertAdjacentHTML("beforeend", [...new Set(clientes.map(c => c.municipio))].sort((a, b) => municipio(a).localeCompare(municipio(b), "pt")).map(v => `<option value="${esc(v)}">${esc(municipio(v))}</option>`).join(""));
+  desenharProspects(); desenharHoje();
+}).catch(() => { $("pInfo").textContent = "A lista de clientes não carregou. Confira a internet e abra de novo."; });
 
-/* ---------- preventivas ---------- */
+/* ---------- PREVENTIVAS ---------- */
 const vencimento = e => somaMeses(e.ultima, e.meses || 6);
-function estado(e) { const d = dias(vencimento(e)); return d < 0 ? ["vencida", `vencida há ${-d} dia${d === -1 ? "" : "s"}`] : d <= 30 ? ["breve", d === 0 ? "vence hoje" : `vence em ${d} dia${d === 1 ? "" : "s"}`] : ["ok", `vence em ${br(vencimento(e))}`]; }
+function estado(e) {
+  const d = dias(vencimento(e));
+  return d < 0 ? ["vencida", d === -1 ? "Venceu ontem" : `Venceu há ${-d} dias`] : d <= 30 ? ["breve", d === 0 ? "Vence hoje" : d === 1 ? "Vence amanhã" : `Vence em ${d} dias`] : ["ok", `Próxima em ${br(vencimento(e))}`];
+}
 function msgLembrete(e) {
   const p = emp(), d = dias(vencimento(e));
-  return `Olá${e.contato ? ", " + e.contato : ""}! Aqui é ${p.vendedor || "a equipe"} da ${p.nome}. A manutenção preventiva do ${e.equipamento}${e.serie ? " (série " + e.serie + ")" : ""}${e.local ? ", no setor " + e.local + "," : ""} ${d < 0 ? "venceu em" : "vence em"} ${br(vencimento(e))}. Podemos agendar a visita técnica? Me diga o melhor dia e horário.`;
+  return `${saudacao()}${e.contato ? ", " + e.contato : ""}! Aqui é ${p.vendedor ? p.vendedor + ", da" : "a equipe da"} ${p.nome}. A manutenção preventiva do ${e.equipamento}${e.serie ? " (série " + e.serie + ")" : ""}${e.local ? ", no setor " + e.local + "," : ""} ${d < 0 ? "venceu em" : "vence em"} ${br(vencimento(e))}. Podemos agendar a visita técnica? Me diga o melhor dia e horário.`;
+}
+function zapDe(t) { const d = digitos(t).replace(/^55/, ""); return celular(t) || (d.length === 10 ? "55" + d : ""); }
+function cardEquip(e) {
+  const [cls, txt] = estado(e), w = zapDe(e.whatsapp);
+  const detalhes = [e.modelo, e.serie && "série " + e.serie, `a cada ${e.meses} ${e.meses == 1 ? "mês" : "meses"}`, "última em " + br(e.ultima)].filter(Boolean).join(", ");
+  const lembrete = w ? `<a class="btn ${cls === "ok" ? "contorno" : "zap"}" href="https://wa.me/${w}?text=${encodeURIComponent(msgLembrete(e))}" target="_blank" rel="noopener">${ICONE.zap}Mandar lembrete</a>` : `<button class="btn contorno" data-msg="${esc(e.id)}">${ICONE.copia}Copiar lembrete</button>`;
+  return `<article class="cartao equip">
+  <p class="etiqueta ${cls === "vencida" ? "vermelha" : cls === "breve" ? "amarela" : "verde"}">${esc(txt)}</p>
+  <h3>${esc(e.equipamento)}</h3>
+  <p class="local">${esc(e.cliente)}${e.local ? `<span>${esc(e.local)}</span>` : ""}</p>
+  <p class="aparelhos">${esc(detalhes)}${e.obs ? `. ${esc(e.obs)}` : ""}</p>
+  <div class="linha-acoes">${lembrete}<button class="btn contorno" data-os="${esc(e.id)}">Fazer relatório</button>
+    <details class="menu"><summary class="btn texto" aria-label="Mais ações para ${esc(e.equipamento)}">Mais</summary><div><button class="btn texto" data-editar="${esc(e.id)}">Editar</button><button class="btn texto perigo" data-excluir="${esc(e.id)}">Excluir</button></div></details>
+  </div>
+</article>`;
 }
 function desenharEquip() {
   const q = norm($("eQ").value);
   const ord = [...equipamentos].sort((a, b) => vencimento(a).localeCompare(vencimento(b)));
-  let v = 0, b30 = 0, ok = 0;
-  for (const e of ord) { const c = estado(e)[0]; c === "vencida" ? v++ : c === "breve" ? b30++ : ok++; }
-  $("nVenc").textContent = v; $("nBreve").textContent = b30; $("nOk").textContent = ok;
-  $("eFiltro").hidden = equipamentos.length < 6;
-  const vis = ord.filter(e => !q || norm([e.cliente, e.equipamento, e.modelo, e.serie, e.local].join(" ")).includes(q));
-  $("eLista").innerHTML = vis.map(e => {
-    const [cls, txt] = estado(e), w = celular(e.whatsapp) || (digitos(e.whatsapp).length >= 10 ? "55" + digitos(e.whatsapp).replace(/^55/, "") : "");
-    return `<article class="card">
-  <p class="meta">${esc(e.cliente)}${e.local ? " · " + esc(e.local) : ""}</p>
-  <h3>${esc(e.equipamento)} <span class="estado ${cls}">${esc(txt)}</span></h3>
-  <p class="small mute" style="margin:4px 0 0">${esc([e.modelo, e.serie && "série " + e.serie, "última preventiva " + br(e.ultima), "a cada " + e.meses + " meses", e.obs].filter(Boolean).join(" · "))}</p>
-  <div class="acoes">
-    ${w ? `<a class="btn ${cls !== "ok" ? "verde" : ""}" href="https://wa.me/${w}?text=${encodeURIComponent(msgLembrete(e))}">Lembrete no WhatsApp</a>` : `<button class="btn" data-msg="${esc(e.id)}">Copiar lembrete</button>`}
-    <button class="btn" data-os="${esc(e.id)}">Fazer relatório</button>
-    <button class="btn" data-editar="${esc(e.id)}">Editar</button>
-    <button class="btn perigo" data-excluir="${esc(e.id)}">Excluir</button>
-  </div>
-</article>`;
-  }).join("") || (equipamentos.length ? `<p class="mute">Nada encontrado.</p>` : `<div class="card vazio"><h3>Nenhum equipamento cadastrado</h3><p class="mute">Comece pelos clientes que já têm contrato. Se a lista estiver numa planilha, use "Colar da planilha".</p></div>`);
-  $("rEquip").innerHTML = `<option value="">Outro (preencher abaixo)</option>` + ord.map(e => `<option value="${esc(e.id)}">${esc(e.cliente + " · " + e.equipamento + (e.serie ? " · " + e.serie : ""))}</option>`).join("");
+  const grupos = { vencida: [], breve: [], ok: [] };
+  for (const e of ord) if (!q || norm([e.cliente, e.equipamento, e.modelo, e.serie, e.local].join(" ")).includes(q)) grupos[estado(e)[0]].push(e);
+  const nV = ord.filter(e => estado(e)[0] === "vencida").length, nB = ord.filter(e => estado(e)[0] === "breve").length;
+  $("ePlacar").textContent = equipamentos.length ? [nV && plural(nV, "vencida", "vencidas"), nB && `${plural(nB, "vence", "vencem")} em 30 dias`, `${plural(equipamentos.length, "equipamento", "equipamentos")} no total`].filter(Boolean).join(", ") + "." : "Os equipamentos que você atende, com a data da próxima preventiva.";
+  $("eFiltro").hidden = equipamentos.length < 6; $("eExtras").hidden = !equipamentos.length;
+  const sec = (t, l) => l.length ? `<h2 class="titulo-sec">${t}<span>${l.length}</span></h2>${l.map(cardEquip).join("")}` : "";
+  const html = sec("Vencidas", grupos.vencida) + sec("Vencem em 30 dias", grupos.breve) + sec("Em dia", grupos.ok);
+  $("eLista").innerHTML = html || (equipamentos.length ? `<div class="vazio"><h3>Nada encontrado</h3><p>Mude a busca.</p></div>`
+    : `<div class="vazio"><h3>Nenhum equipamento ainda</h3><p>Comece pelos clientes que já têm contrato. O app avisa quando a preventiva vencer e escreve o lembrete para o WhatsApp do cliente.</p><div class="linha-acoes centro"><button class="btn principal" data-novo>Cadastrar o primeiro</button><button class="btn contorno" data-colar>Colar da planilha</button></div></div>`);
+  $("rEquip").innerHTML = `<option value="">Outro, vou preencher</option>` + ord.map(e => `<option value="${esc(e.id)}">${esc(e.equipamento + ", " + e.cliente + (e.serie ? ", série " + e.serie : ""))}</option>`).join("");
+  $("listaClientes").innerHTML = [...new Set(equipamentos.map(e => e.cliente))].map(c => `<option value="${esc(c)}">`).join("");
 }
 $("eQ").addEventListener("input", desenharEquip);
 let editando = null;
 function abrirForm(e) {
   editando = e?.id || null; $("eTitulo").textContent = e ? "Editar equipamento" : "Novo equipamento";
-  const f = $("eForm"); f.reset(); f.elements.meses.value = 6;
-  if (e) for (const k of ["cliente", "contato", "whatsapp", "equipamento", "modelo", "serie", "local", "ultima", "meses", "obs"]) f.elements[k].value = e[k] ?? "";
-  f.hidden = false; f.scrollIntoView({ block: "start" }); f.elements.cliente.focus();
+  const f = $("eForm"); f.reset(); f.elements.meses.value = "6";
+  if (e) { for (const k of ["cliente", "contato", "whatsapp", "equipamento", "modelo", "serie", "local", "ultima", "obs"]) f.elements[k].value = e[k] ?? "";
+    if (![...f.elements.meses.options].some(o => o.value == e.meses)) f.elements.meses.add(new Option(`${e.meses} meses`, e.meses)); f.elements.meses.value = String(e.meses); }
+  f.querySelector("details").open = !!(e && (e.modelo || e.serie || e.local || e.obs));
+  $("eDialogo").showModal(); f.elements.cliente.focus();
 }
-async function gravarEquip(e) {
-  const i = equipamentos.findIndex(x => x.id === e.id);
-  if (i >= 0) equipamentos[i] = e; else equipamentos.push(e);
-  desenharEquip();
-  guardar();
-}
+function gravarEquip(e) { const i = equipamentos.findIndex(x => x.id === e.id); if (i >= 0) equipamentos[i] = e; else equipamentos.push(e); desenharEquip(); guardar(); }
 $("eNovo").addEventListener("click", () => abrirForm(null));
-$("eCancelar").addEventListener("click", () => { $("eForm").hidden = true; });
-$("eForm").addEventListener("submit", async ev => {
+for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", ev => { if (ev.target.closest("[data-fechar]") || ev.target === d) d.close(); });
+$("eForm").addEventListener("submit", ev => {
   ev.preventDefault();
   const d = Object.fromEntries(new FormData($("eForm"))); d.meses = Number(d.meses) || 6; d.id = editando || uid();
-  try { await gravarEquip(d); $("eForm").hidden = true; aviso("Equipamento salvo"); } catch { aviso("Não foi possível salvar"); }
+  gravarEquip(d); $("eDialogo").close(); aviso(editando ? "Equipamento atualizado" : "Equipamento cadastrado");
 });
-$("eLista").addEventListener("click", async ev => {
+$("eLista").addEventListener("click", ev => {
+  if (ev.target.closest("[data-novo]")) return abrirForm(null);
+  if (ev.target.closest("[data-colar]")) return abrirImportar();
   const t = ev.target.closest("button"); if (!t) return;
   const id = t.dataset.editar || t.dataset.excluir || t.dataset.msg || t.dataset.os;
   const e = equipamentos.find(x => x.id === id); if (!e) return;
-  if (t.dataset.editar) abrirForm(e);
-  if (t.dataset.msg) copiar(msgLembrete(e));
+  if (t.dataset.editar) { t.closest("details").open = false; abrirForm(e); }
+  if (t.dataset.msg) copiar(msgLembrete(e), "Lembrete copiado");
   if (t.dataset.os) { $("rEquip").value = e.id; usarEquip(); location.hash = "relatorio"; }
   if (t.dataset.excluir) {
-    if (t.dataset.confirmar) { equipamentos = equipamentos.filter(x => x.id !== id); desenharEquip(); guardar(); aviso("Excluído"); }
-    else { t.dataset.confirmar = "1"; t.textContent = "Toque de novo para excluir"; }
+    equipamentos = equipamentos.filter(x => x.id !== id); desenharEquip(); guardar();
+    desfazer(`${e.equipamento} excluído.`, () => { equipamentos.push(e); desenharEquip(); guardar(); });
   }
 });
-$("eImportarAbrir").addEventListener("click", () => { $("eImportar").hidden = false; $("eColar").focus(); });
-$("eImportarCancelar").addEventListener("click", () => { $("eImportar").hidden = true; });
-$("eImportarOk").addEventListener("click", async () => {
+function desfazer(texto, acao) {
+  const el = $("toast"); el.innerHTML = `${esc(texto)} <button type="button">Desfazer</button>`; el.hidden = false;
+  el.querySelector("button").onclick = () => { acao(); el.hidden = true; };
+  clearTimeout(aviso.t); aviso.t = setTimeout(() => el.hidden = true, 6000);
+}
+function abrirImportar() { $("eImportar").showModal(); $("eColar").focus(); }
+$("eImportarAbrir").addEventListener("click", abrirImportar);
+$("eImportarOk").addEventListener("click", () => {
   const linhas = $("eColar").value.split(/\r?\n/).map(l => l.split(l.includes("\t") ? "\t" : ";").map(s => s.trim())).filter(l => l.length >= 4 && l[0]);
   let ok = 0, ruins = 0;
   for (const l of linhas) {
     const m = (l[7] || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
     if (!m) { ruins++; continue; }
     const ano = m[3].length === 2 ? "20" + m[3] : m[3];
-    try { await gravarEquip({ id: uid(), cliente: l[0], contato: l[1] || "", whatsapp: l[2] || "", equipamento: l[3], modelo: l[4] || "", serie: l[5] || "", local: l[6] || "", ultima: `${ano}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`, meses: Number(l[8]) || 6, obs: "" }); ok++; } catch { ruins++; }
+    equipamentos.push({ id: uid(), cliente: l[0], contato: l[1] || "", whatsapp: l[2] || "", equipamento: l[3], modelo: l[4] || "", serie: l[5] || "", local: l[6] || "", ultima: `${ano}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`, meses: Number(l[8]) || 6, obs: "" }); ok++;
   }
-  aviso(`${ok} importado(s)${ruins ? `, ${ruins} linha(s) sem data ignorada(s)` : ""}`);
-  if (ok) { $("eImportar").hidden = true; $("eColar").value = ""; }
+  desenharEquip(); guardar();
+  aviso(ok ? `${plural(ok, "equipamento importado", "equipamentos importados")}${ruins ? `; ${plural(ruins, "linha sem data ficou de fora", "linhas sem data ficaram de fora")}` : ""}` : "Nenhuma linha com data no formato dd/mm/aaaa.");
+  if (ok) { $("eImportar").close(); $("eColar").value = ""; }
 });
-$("eExportar").addEventListener("click", async () => {
+$("eExportar").addEventListener("click", () => {
   const cab = ["cliente", "contato", "whatsapp", "equipamento", "modelo", "serie", "local", "ultima", "meses", "vencimento", "obs"];
   const csv = [cab.join(";"), ...equipamentos.map(e => cab.map(k => `"${String(k === "vencimento" ? br(vencimento(e)) : k === "ultima" ? br(e.ultima) : e[k] ?? "").replace(/"/g, '""')}"`).join(";"))].join("\r\n");
-  baixar(`preventivas-${hoje()}.csv`, new Blob(["\ufeff" + csv], { type: "text/csv" }));
+  baixar(`preventivas-${hoje()}.csv`, new Blob(["﻿" + csv], { type: "text/csv" }));
 });
 
-/* ---------- relatório ---------- */
+/* ---------- RELATÓRIO ---------- */
 let fotos = [];
 $("rData").value = hoje();
 function usarEquip() {
@@ -537,71 +643,66 @@ function reduzir(file) {
       const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement("canvas");
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      c.toBlob(b => ok({ blob: b, url: c.toDataURL("image/jpeg", .8), w: c.width, h: c.height }), "image/jpeg", .8);
-      URL.revokeObjectURL(img.src);
+      ok({ url: c.toDataURL("image/jpeg", .8), w: c.width, h: c.height }); URL.revokeObjectURL(img.src);
     }; img.onerror = falha; img.src = URL.createObjectURL(file);
   });
 }
-function desenharFotos() { $("rFotosVer").innerHTML = fotos.map((f, i) => `<figure><img src="${f.url}" alt="Foto ${i + 1}"><button type="button" data-tirar="${i}" aria-label="Remover foto ${i + 1}">×</button></figure>`).join(""); }
+function desenharFotos() { $("rFotosVer").innerHTML = fotos.map((f, i) => `<figure><img src="${f.url}" alt="Foto ${i + 1}"><button type="button" data-tirar="${i}" aria-label="Tirar a foto ${i + 1}">×</button></figure>`).join(""); }
 $("rFotos").addEventListener("change", async ev => {
-  for (const f of ev.target.files) { if (fotos.length >= 8) { aviso("Máximo de 8 fotos"); break; } try { fotos.push(await reduzir(f)); } catch {} }
+  for (const f of ev.target.files) { if (fotos.length >= 8) { aviso("Cabem até 8 fotos"); break; } try { fotos.push(await reduzir(f)); } catch {} }
   ev.target.value = ""; desenharFotos();
 });
 $("rFotosVer").addEventListener("click", ev => { const b = ev.target.closest("[data-tirar]"); if (b) { fotos.splice(Number(b.dataset.tirar), 1); desenharFotos(); } });
 let ouvindo = false;
-$("rMic").addEventListener("click", () => {
-  if (!reco) return;
-  if (ouvindo) { reco.stop(); return; }
-  try { reco.start(); } catch { aviso("O ditado não iniciou."); }
-});
+$("rMic").addEventListener("click", () => { if (!reco) return; if (ouvindo) { reco.stop(); return; } try { reco.start(); } catch { aviso("O ditado não começou. Tente de novo."); } });
 $("rGerar").addEventListener("click", async () => {
   if (!$("rNotas").value.trim() && !fotos.length) { aviso("Dite ou escreva o que foi feito"); $("rNotas").focus(); return; }
   if (ouvindo) reco.stop();
-  if (!ia()) { mostrarOS(osModelo($("rNotas").value)); $("rStatus").textContent = "Confira e complete os campos, principalmente o diagnóstico."; return; }
-  $("rGerar").disabled = true; $("rStatus").textContent = "Escrevendo a OS com IA, leva uns 30 segundos…";
-  const comFotos = fotos.length;
+  if (!ia()) { mostrarOS(osModelo($("rNotas").value)); $("rStatus").textContent = "Pronto. Confira os campos e complete o diagnóstico."; return; }
+  $("rGerar").disabled = true; $("rStatus").textContent = "Organizando com IA, leva uns 30 segundos…";
   const pedido = `Você redige ordens de serviço de manutenção de equipamentos médico-hospitalares, em português do Brasil, com linguagem técnica e objetiva, adequada para o fiscal de contrato atestar.
 Serviço: ${$("rTipo").value}. Equipamento: ${$("rEq").value || "não informado"} (${$("rSerie").value || "sem série"}). Cliente: ${$("rCli").value || "não informado"}.
 Anotações do técnico (ditadas, podem ter erros de fala):
 """${$("rNotas").value}"""
-${comFotos ? `Há ${fotos.length} foto(s) anexada(s) do serviço; use o que for visível nelas (placa de identificação, peças, painel, leituras) e escreva uma legenda curta para cada uma.` : ""}
+${fotos.length ? `Há ${fotos.length} foto(s) anexada(s) do serviço; use o que for visível nelas (placa de identificação, peças, painel, leituras) e escreva uma legenda curta para cada uma.` : ""}
 Regras: não invente medições, peças ou testes que não estejam nas anotações ou nas fotos; se faltar algo importante, escreva "a confirmar". Se for preventiva, liste os itens verificados.
 Responda só com JSON: {"problema": "...", "diagnostico": "...", "servicos": "...", "pecas": "uma por linha ou vazio", "testes": "...", "situacao": "Equipamento em funcionamento|Funcionando com restrições|Aguardando peça|Fora de operação", "recomendacoes": "...", "legendas_fotos": ["..."]}`;
   try {
     const r = await claudeAPI(pedido, fotos);
     (r.legendas_fotos || []).forEach((l, i) => { if (fotos[i]) fotos[i].legenda = String(l); });
-    mostrarOS(r); $("rStatus").textContent = "";
-  } catch (e) {
+    mostrarOS(r); $("rStatus").textContent = "Pronto. Confira os campos.";
+  } catch {
     $("rStatus").textContent = "A IA não respondeu; organizei pelas suas anotações. Confira os campos.";
     mostrarOS(osModelo($("rNotas").value));
   } finally { $("rGerar").disabled = false; }
 });
 function proximoNumero() { const a = ($("rData").value || hoje()).slice(0, 4); const n = osLista.filter(o => (o.numero || "").startsWith("OS-" + a)).length + 1; return `OS-${a}-${String(n).padStart(3, "0")}`; }
 function mostrarOS(r) {
-  const f = $("rOS"); f.hidden = false; $("rNum").textContent = proximoNumero(); $("rSalvo").textContent = "";
+  const f = $("rOS"); f.hidden = false; $("rEspera").hidden = true; $("rNum").textContent = proximoNumero(); $("rSalvo").textContent = "";
   for (const k of ["problema", "diagnostico", "servicos", "pecas", "testes", "recomendacoes"]) f.elements[k].value = r[k] || "";
   if (r.situacao && [...f.elements.situacao.options].some(o => o.text === r.situacao)) f.elements.situacao.value = r.situacao;
   const e = equipamentos.find(x => x.id === $("rEquip").value);
   f.elements.proxima.value = /preventiva/i.test($("rTipo").value) ? somaMeses($("rData").value || hoje(), e?.meses || 6) : "";
-  f.scrollIntoView({ behavior: "smooth", block: "start" });
+  $("rPasso3").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 function textoOS() {
   const f = $("rOS").elements;
-  return [`${$("rNum").textContent} · ${$("rTipo").value} · ${br($("rData").value)}`, `Cliente: ${$("rCli").value}`, `Equipamento: ${$("rEq").value} ${$("rSerie").value}`,
-    `Problema: ${f.problema.value}`, `Diagnóstico: ${f.diagnostico.value}`, `Serviços: ${f.servicos.value}`, f.pecas.value && `Peças: ${f.pecas.value}`,
-    `Testes: ${f.testes.value}`, `Situação final: ${f.situacao.value}`, f.proxima.value && `Próxima preventiva: ${br(f.proxima.value)}`, `Recomendações: ${f.recomendacoes.value}`, `Técnico: ${$("rTec").value}`].filter(Boolean).join("\n");
+  return [`${$("rNum").textContent}, ${$("rTipo").value}, ${br($("rData").value)}`, `Cliente: ${$("rCli").value}`, `Equipamento: ${$("rEq").value} ${$("rSerie").value}`.trim(),
+    f.problema.value && `Problema relatado: ${f.problema.value}`, f.diagnostico.value && `Diagnóstico: ${f.diagnostico.value}`, f.servicos.value && `Serviços executados: ${f.servicos.value}`, f.pecas.value && `Peças substituídas: ${f.pecas.value}`,
+    f.testes.value && `Testes e medições: ${f.testes.value}`, `Situação final: ${f.situacao.value}`, f.proxima.value && `Próxima preventiva: ${br(f.proxima.value)}`, f.recomendacoes.value && `Recomendações: ${f.recomendacoes.value}`, $("rTec").value && `Técnico: ${$("rTec").value}`].filter(Boolean).join("\n");
 }
-$("rCopiar").addEventListener("click", () => copiar(textoOS()));
-$("rLimpar").addEventListener("click", () => { $("rOS").hidden = true; $("rOS").reset(); $("rNotas").value = ""; fotos = []; desenharFotos(); $("rStatus").textContent = ""; $("rEquip").value = ""; for (const id of ["rCli", "rEq", "rSerie", "rContrato"]) $(id).value = ""; window.scrollTo(0, 0); });
+$("rCopiar").addEventListener("click", () => copiar(textoOS(), "Texto do relatório copiado"));
+$("rLimpar").addEventListener("click", () => { $("rOS").hidden = true; $("rEspera").hidden = false; $("rOS").reset(); $("rNotas").value = ""; fotos = []; desenharFotos(); $("rStatus").textContent = ""; $("rEquip").value = ""; for (const id of ["rCli", "rEq", "rSerie", "rContrato"]) $(id).value = ""; window.scrollTo(0, 0); });
 function gerarPDF() {
   const { jsPDF } = window.jspdf; const doc = new jsPDF({ unit: "mm", format: "a4" });
-  const p = emp(), f = $("rOS").elements, M = 16, W = 210 - 2 * M; let y = 18;
+  const p = emp(), f = $("rOS").elements, M = 16, W = 210 - 2 * M; let y = 20;
   const quebra = h => { if (y + h > 280) { doc.addPage(); y = 18; } };
-  doc.setFillColor(0, 168, 98); doc.rect(0, 0, 210, 6, "F");
+  doc.setFillColor(15, 61, 58); doc.rect(0, 0, 210, 8, "F"); doc.setFillColor(245, 197, 24); doc.rect(0, 8, 210, 1.5, "F");
+  doc.setTextColor(20, 32, 30);
   doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.text(p.nome || "PCM Serviços de Manutenção", M, y);
   doc.setFontSize(12); doc.text($("rNum").textContent, 210 - M, y, { align: "right" }); y += 6;
   doc.setFont("helvetica", "normal"); doc.setFontSize(9);
-  doc.text([p.cnpj && "CNPJ " + p.cnpj, p.telefone, p.endereco].filter(Boolean).join(" · "), M, y); y += 8;
+  doc.text([p.cnpj && "CNPJ " + p.cnpj, p.telefone, p.endereco].filter(Boolean).join("   |   "), M, y); y += 9;
   doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.text(`Relatório técnico: ${$("rTipo").value}`, M, y); y += 7;
   doc.setFontSize(10);
   for (const [k, v] of [["Cliente", $("rCli").value], ["Equipamento", $("rEq").value], ["Marca, modelo e série", $("rSerie").value], ["Data", br($("rData").value)], ["Técnico", $("rTec").value], ["Contrato / processo", $("rContrato").value]].filter(c => c[1])) {
@@ -633,47 +734,53 @@ function gerarPDF() {
   doc.text(["Recebido / atestado por (nome, cargo, matrícula)", "Data: ____/____/______"], 210 - M - 75, y + 5);
   return doc.output("blob");
 }
-$("rOS").addEventListener("submit", async ev => {
+$("rOS").addEventListener("submit", ev => {
   ev.preventDefault();
-  if (!window.jspdf) { $("rSalvo").textContent = "O gerador de PDF não carregou. Use Copiar texto ou recarregue a página."; return; }
+  if (!window.jspdf) { $("rSalvo").textContent = "O gerador de PDF ainda não carregou. Espere alguns segundos ou use Copiar texto."; return; }
   const num = $("rNum").textContent;
   const reg = { id: uid(), numero: num, data: $("rData").value, tipo: $("rTipo").value, cliente: $("rCli").value, equipamento: $("rEq").value, serie: $("rSerie").value, tecnico: $("rTec").value, equipamento_id: $("rEquip").value, texto: textoOS(), fotos: fotos.length, criado: new Date().toISOString() };
   try { baixar(`${num} ${$("rCli").value || "cliente"}.pdf`.replace(/[\\/:*?"<>|]/g, "-"), gerarPDF()); }
-  catch { $("rSalvo").textContent = "Não foi possível gerar o PDF."; return; }
+  catch { $("rSalvo").textContent = "Não deu para gerar o PDF. Use Copiar texto."; return; }
   if (osLista.some(o => o.numero === num)) { aviso("PDF baixado de novo"); return; }
   osLista.unshift(reg); desenharHist();
-  try {
-    guardar();
-    const e = equipamentos.find(x => x.id === reg.equipamento_id), prev = e && /preventiva/i.test(reg.tipo);
-    if (prev) await gravarEquip({ ...e, ultima: reg.data });
-    $("rSalvo").textContent = `${num} salva.${prev ? " A preventiva do equipamento foi atualizada." : ""}`;
-  } catch { $("rSalvo").textContent = "O PDF foi baixado, mas a OS não ficou salva no app."; }
+  const e = equipamentos.find(x => x.id === reg.equipamento_id), prev = e && /preventiva/i.test(reg.tipo);
+  if (prev) gravarEquip({ ...e, ultima: reg.data }); else guardar();
+  $("rSalvo").textContent = `${num} salvo e baixado.${prev ? " A próxima preventiva do equipamento já foi atualizada." : ""}`;
+  aviso("PDF baixado");
 });
-function desenharHist() { $("rHist").innerHTML = osLista.slice(0, 15).map(o => `<p>${esc(o.numero)} · ${esc(br(o.data))} · ${esc(o.cliente)} · ${esc(o.equipamento)} · ${esc(o.tipo)}</p>`).join("") || `<p class="mute">Nenhuma OS ainda.</p>`; }
+function desenharHist() { $("rHist").innerHTML = listaOS(osLista.slice(0, 15)) || `<p class="vazio-linha">Os relatórios que você baixar aparecem aqui.</p>`; }
 
-/* ---------- capacidades ---------- */
-try { const d = JSON.parse(localStorage.getItem(CHAVE) || "{}"); empresa = d.empresa || {}; equipamentos = d.equipamentos || []; abordagens = d.abordagens || {}; osLista = d.os || []; } catch {}
-desenharEquip(); desenharHist(); rota(); preencherEmpresa(); $("iaChave").value = ia();
-$("iaSalvar").addEventListener("click", () => { try { const v = $("iaChave").value.trim(); v ? localStorage.setItem(CHAVE_IA, v) : localStorage.removeItem(CHAVE_IA); aviso(v ? "Chave salva neste aparelho" : "IA desligada"); } catch { aviso("Não foi possível salvar"); } });
-$("bBaixar").addEventListener("click", () => { baixar(`pcm-copia-${hoje()}.json`, new Blob([JSON.stringify({ empresa, equipamentos, abordagens, os: osLista, versao: 1 }, null, 1)], { type: "application/json" })); try { localStorage.setItem(CHAVE + "-backup", hoje()); } catch {} infoBackup(); });
+/* ---------- AJUSTES e cópia ---------- */
+function diasDesdeCopia() { let u = ""; try { u = localStorage.getItem(CHAVE + "-backup") || ""; } catch {} return u ? -dias(u) : Infinity; }
+function infoBackup() {
+  const a = diasDesdeCopia();
+  $("bInfo").textContent = a === Infinity ? "Nenhuma cópia baixada ainda." : a === 0 ? "Última cópia: hoje." : `Última cópia: há ${plural(a, "dia", "dias")}.`;
+  $("bInfo").classList.toggle("alerta", a >= 7);
+}
+$("iaSalvar").addEventListener("click", () => { try { const v = $("iaChave").value.trim(); v ? localStorage.setItem(CHAVE_IA, v) : localStorage.removeItem(CHAVE_IA); aviso(v ? "Chave salva neste celular" : "IA desligada"); } catch { aviso("Não deu para salvar a chave"); } });
+$("bBaixar").addEventListener("click", () => { baixar(`pcm-copia-${hoje()}.json`, new Blob([JSON.stringify({ empresa, equipamentos, abordagens, os: osLista, versao: 1 }, null, 1)], { type: "application/json" })); try { localStorage.setItem(CHAVE + "-backup", hoje()); } catch {} infoBackup(); desenharHoje(); aviso("Cópia baixada"); });
 $("bArq").addEventListener("change", async ev => {
   const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
   try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.equipamentos)) throw 0;
     empresa = d.empresa || {}; equipamentos = d.equipamentos; abordagens = d.abordagens || {}; osLista = d.os || [];
-    guardar(); preencherEmpresa(); desenharEquip(); desenharHist(); desenharProspects(); aviso(`Cópia restaurada: ${equipamentos.length} equipamento(s)`);
+    guardar(); preencherEmpresa(); desenharEquip(); desenharHist(); desenharProspects(); aviso(`Cópia restaurada: ${plural(equipamentos.length, "equipamento", "equipamentos")}`);
   } catch { aviso("Esse arquivo não é uma cópia do app"); }
 });
-function infoBackup() { let u = ""; try { u = localStorage.getItem(CHAVE + "-backup") || ""; } catch {} $("bInfo").textContent = u ? `Última cópia baixada em ${br(u)}.` : "Nenhuma cópia baixada ainda."; }
-infoBackup();
+
+/* ---------- início ---------- */
+try { const d = JSON.parse(localStorage.getItem(CHAVE) || "{}"); empresa = d.empresa || {}; equipamentos = d.equipamentos || []; abordagens = d.abordagens || {}; osLista = d.os || []; } catch {}
+desenharEquip(); desenharHist(); rota(); preencherEmpresa(); infoBackup(); desenharHoje(); $("iaChave").value = ia();
+addEventListener("load", () => { if (!/^c\d{7}$/.test(location.hash.slice(1))) window.scrollTo(0, 0); });
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (SR) {
   reco = new SR(); reco.lang = "pt-BR"; reco.continuous = true; reco.interimResults = false;
   reco.onresult = ev => { const t = $("rNotas"); for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) t.value = (t.value ? t.value.trimEnd() + " " : "") + ev.results[i][0].transcript.trim(); };
-  const estadoMic = on => { ouvindo = on; $("rMic").textContent = on ? "Parar ditado" : "Ditar"; $("rMic").classList.toggle("ouvindo", on); };
+  const estadoMic = on => { ouvindo = on; $("rMic").querySelector("span").textContent = on ? "Parar ditado" : "Ditar"; $("rMic").classList.toggle("ouvindo", on); };
   reco.onstart = () => estadoMic(true); reco.onend = () => estadoMic(false);
   reco.onerror = ev => { if (ev.error === "not-allowed") aviso("Permita o microfone para ditar"); };
   $("rMic").hidden = false;
-} else $("rDicaMic").textContent = "Escreva o que foi feito, do jeito que sair. Neste navegador o ditado não funciona; no Chrome do celular funciona, ou use o microfone do teclado.";
+} else $("rDicaMic").textContent = "Escreva o que foi feito, do jeito que sair. Para ditar, use o microfone do teclado do celular.";
 }
 </script>
 </body></html>

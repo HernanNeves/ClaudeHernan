@@ -6,44 +6,46 @@
 <meta name="robots" content="noindex">
 <title>Licitações abertas · PCM</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2300a862%22/%3E%3Cpath d=%22M9 17l5 5 9-11%22 stroke=%22white%22 stroke-width=%223.5%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
-<meta name="theme-color" content="#00a862">
+<meta name="theme-color" content="#0f3d3a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/tema.js"></script>
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f6f8f7,#06110b);--card:light-dark(#fff,#0c1c14);--ink:light-dark(#0b0b10,#e9f5ee);--mute:light-dark(#5b6168,#9db3a7);
---line:light-dark(#e2e7e4,#1d3529);--mist:light-dark(#eafaf2,#0f261a);--green:#00a862;--green-ink:light-dark(#00703f,#3ddc97);
---red:light-dark(#b42318,#ff8a80);--redbg:light-dark(#fdecea,#3a1414);--amber:light-dark(#8a5200,#ffc266);--amberbg:light-dark(#fff4e0,#33240a);
---shadow:0 1px 2px rgb(0 0 0/.04),0 4px 16px rgb(0 0 0/.05)}
+:root{--bg:#eef2f1;--card:#fff;--ink:#15211f;--mute:#55625f;--line:#d3dedb;--mist:#e3eeec;--green:#0f3d3a;--green-ink:#175954;
+--red:#b4321a;--redbg:#fbe9e5;--amber:#6b5200;--amberbg:#fff6d1;--shadow:0 1px 0 rgb(15 61 58/.06),0 6px 20px -12px rgb(15 61 58/.25)}
+:root[data-tema=escuro]{--bg:#0b1615;--card:#132422;--ink:#e4eeec;--mute:#a3b6b2;--line:#2a4541;--mist:#1b3431;--green:#0a2321;--green-ink:#8fd8cb;
+--red:#ff9078;--redbg:#3b1812;--amber:#ffd95a;--amberbg:#33290a;--shadow:0 1px 0 rgb(0 0 0/.3),0 8px 24px -14px rgb(0 0 0/.7)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,sans-serif;font-variation-settings:"wdth" 78;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
-header.top{background:var(--green);color:#03140b;padding:28px 0 64px}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin:0 0 8px}
+header.top{background:var(--green);color:#fff;padding:22px 0 64px}
+.eyebrow{font-size:15px;font-weight:600;opacity:.85;margin:0 0 6px}
 header.top h1{font-size:clamp(30px,5vw,46px)}
 header.top p{margin:8px 0 0;max-width:60ch}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:-40px}
 .stat{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
-.stat b{display:block;font:600 clamp(22px,3.4vw,30px)/1.1 "Space Grotesk",sans-serif}
+.stat b{display:block;font:700 clamp(24px,3.4vw,32px)/1.1 Archivo,sans-serif;font-variation-settings:"wdth" 78}
 .stat span{color:var(--mute);font-size:14px}
-nav.sec{display:flex;gap:6px;margin:18px 0 0}
-nav.sec a{padding:8px 14px;border-radius:99px;text-decoration:none;font-weight:600;color:var(--mute)}
+nav.sec{display:flex;flex-wrap:wrap;gap:4px 6px;margin:18px 0 0}
+nav.sec a{flex:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;text-decoration:none;font-weight:600;color:var(--mute)}
+nav.sec a:hover{color:var(--ink)}
 nav.sec a[aria-current=page]{background:var(--ink);color:var(--bg)}
-main{padding:22px 0 60px}
+main{padding:22px 0 60px;max-width:none}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
-.tools input,.tools select{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:46px}
+.tools input,.tools select{font:16px Archivo,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:46px}
 .tools input{flex:1 1 260px}.tools select{flex:0 1 220px}
-:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .lista{display:grid;gap:12px}
 .item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
-.item:hover{border-color:var(--green);transform:translateY(-1px)}
+.item:hover{border-color:var(--green-ink);transform:translateY(-1px)}
 @media (prefers-reduced-motion:reduce){.item{transition:none}.item:hover{transform:none}}
 .prazo{text-align:center;border-radius:12px;padding:10px 6px;background:var(--mist);color:var(--green-ink)}
-.prazo b{display:block;font:600 26px/1 "Space Grotesk",sans-serif}.prazo span{font-size:12px;font-weight:600}
-.prazo.r{background:var(--redbg);color:var(--red)}.prazo.a{background:var(--amberbg);color:var(--amber)}
+.prazo b{display:block;font:700 28px/1 Archivo,sans-serif;font-variation-settings:"wdth" 78}.prazo span{font-size:12px;font-weight:600}
+.prazo.r{background:var(--redbg);color:var(--red);box-shadow:inset 0 0 0 1.5px currentColor}.prazo.a{background:var(--amberbg);color:var(--amber);box-shadow:inset 0 0 0 1.5px #d9ad0b}
 .item h2{font-size:19px;margin:0 0 4px}
 .item .ver{display:inline-block;margin-top:6px;font-weight:600;font-size:14px;color:var(--green-ink)}
 .item .obj{color:var(--mute);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -62,17 +64,17 @@ main{padding:22px 0 60px}
 .fato{background:var(--bg);border-radius:12px;padding:12px 14px}.fato span{display:block;color:var(--mute);font-size:13px}.fato b{font-size:17px}
 .fato.r b{color:var(--red)}.fato.a b{color:var(--amber)}
 .acoes{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;font:600 15px Archivo,sans-serif;cursor:pointer}
 .btn.main{background:var(--ink);color:var(--bg)}
 .sub{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:4px;overflow-x:auto;margin:18px 0 0;padding:8px 0;border-bottom:1px solid var(--line)}
 .sub a{flex:none;padding:8px 14px;border-radius:99px;text-decoration:none;font-weight:600;color:var(--mute)}
 .sub a:hover{color:var(--ink);background:var(--mist)}
 .bloco{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin-top:16px;scroll-margin-top:64px}
 .bloco>h3{font-size:22px;margin-bottom:4px}
-.bloco h4{font:600 16px "Space Grotesk",Inter,sans-serif;margin:24px 0 10px}
+.bloco h4{font:600 16px Archivo,sans-serif;margin:24px 0 10px}
 .bloco .hint{color:var(--mute);margin:0 0 14px;font-size:15px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 18px}
-.kpi{background:var(--bg);border-radius:12px;padding:12px 14px}.kpi b{display:block;font:600 24px/1.1 "Space Grotesk",sans-serif}.kpi span{color:var(--mute);font-size:13px}
+.kpi{background:var(--bg);border-radius:12px;padding:12px 14px}.kpi b{display:block;font:600 24px/1.1 Archivo,sans-serif}.kpi span{color:var(--mute);font-size:13px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -84,40 +86,44 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .aviso{background:var(--amberbg);color:var(--amber);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px}
 .plano{max-width:78ch}
 .plano h1{font-size:26px;margin:6px 0 12px}.plano h2{font-size:21px;margin:26px 0 8px}.plano h3{font-size:17px;margin:20px 0 6px}
-.plano blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--green);background:var(--mist);border-radius:0 10px 10px 0}
+.plano blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--green-ink);background:var(--mist);border-radius:0 10px 10px 0}
 .plano table{font-size:14px}.plano code{overflow-wrap:anywhere}
 .parte{border-top:1px solid var(--line)}.parte:last-child{border-bottom:1px solid var(--line)}
-.parte>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font:600 18px "Space Grotesk",Inter,sans-serif}
+.parte>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font:600 18px Archivo,sans-serif}
 .parte>summary::-webkit-details-marker{display:none}
-.parte>summary::after{content:"+";font:500 24px Inter,sans-serif;color:var(--mute)}.parte[open]>summary::after{content:"–"}
+.parte>summary::after{content:"+";font:500 24px Archivo,sans-serif;color:var(--mute)}.parte[open]>summary::after{content:"–"}
 .parte .corpo{padding:0 0 18px}.parte .corpo>:first-child{margin-top:0}
 .plano ul,.plano ol{padding-left:22px}.plano li{margin:4px 0}
 .msg{color:var(--green-ink);font-size:14px;margin:10px 0 0;min-height:1em}
-.ajuda{margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
-.ajuda summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-.ajuda ol{margin:0 0 14px;padding-left:20px;color:var(--mute)}.ajuda li{margin:6px 0}
-@media print{body{background:#fff;color:#000}header.top{padding:12px 0;background:#fff;color:#000;border-bottom:2px solid #00a862}
-.stats,nav.sec,.sub,.voltar,.acoes,.tools,.ajuda,.futuras,footer,#vLista{display:none!important}
+@media print{:root[data-tema]{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#ccc;--mist:#eef3f2;--green-ink:#0f3d3a;--red:#b4321a;--amber:#6b5200}body{background:#fff;color:#000}header.top{padding:12px 0;background:#fff;color:#000;border-bottom:2px solid #0f3d3a}
+.stats,.barra,.navbar,.sub,.voltar,.acoes,.tools,.futuras,footer,#vLista{display:none!important}body.radar{padding:0!important}
 .det-head,.bloco{box-shadow:none;border:0;padding:0;margin-top:14px}.parte>summary::after{content:""}
 a{text-decoration:none}table{font-size:11px}}
 footer{color:var(--mute);font-size:14px;padding:0 0 40px}
 body.det .stats,body.det #sub{display:none}body.det header.top h1{font-size:clamp(22px,3vw,28px)}body.det header.top{padding-top:18px}body.det header.top{padding-bottom:28px}body.det main{padding-top:8px}
 .futuras{margin-top:36px}
 .fut-head h2{font-size:24px}.fut-head p{color:var(--mute);margin:6px 0 14px;max-width:70ch}
-.mes{text-align:center;border-radius:12px;padding:10px 6px;background:light-dark(#eef1ff,#141a33);color:light-dark(#3346a8,#a9b6ff)}
-.mes b{display:block;font:600 20px/1 "Space Grotesk",sans-serif;text-transform:capitalize}.mes span{font-size:12px;font-weight:600}
+.mes{text-align:center;border-radius:12px;padding:10px 6px;background:var(--mist);color:var(--green-ink)}
+.mes b{display:block;font:600 20px/1 Archivo,sans-serif;text-transform:capitalize}.mes span{font-size:12px;font-weight:600}
 .item.fut{cursor:default}.item.fut .obj b{color:var(--ink);font-weight:600}
 #verTodas{justify-self:start}.item.fut:hover{transform:none;border-color:var(--line)}
-.tag.abre{background:light-dark(#eef1ff,#141a33);color:light-dark(#3346a8,#a9b6ff)}
+.tag.abre{background:var(--amberbg);color:var(--amber)}
 .msg:empty{display:none}
 @media (max-width:640px){.acoes{display:grid;grid-template-columns:1fr 1fr}.acoes .btn{padding:0 10px;font-size:14px;text-align:center}.acoes .btn.main{grid-column:1/-1}}
 [hidden]{display:none!important}
 @media (max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
 </style>
 </head>
-<body>
+<body class="radar">
+<header class="barra"><div class="barra-in"><p class="marca"><img src="/app/icone-192.png" alt="" width="28" height="28"><span>PCM Serviços</span></p><button class="icone-btn tema-btn" id="temaBtn" type="button" aria-label="Usar modo escuro" aria-pressed="false"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7 5.3 5.3"/></svg></button><a class="icone-btn" href="/app/#ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></a></div></header>
+<nav class="navbar" aria-label="Seções">
+  <a href="/app/#hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg><span>Hoje</span></a>
+  <a href="/licitacoes" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9 12h7M9 16h5"/></svg><span>Licitações</span></a>
+  <a href="/app/#clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/><path d="M15.5 5.2a3.4 3.4 0 0 1 0 6.6M18 14.6c2 .7 3.2 2.5 3.5 5.4"/></svg><span>Clientes</span></a>
+  <a href="/app/#preventivas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15l2.2 2.2 4.8-4.8"/></svg><span>Preventivas</span></a>
+  <a href="/app/#relatorio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg><span>Relatório</span></a>
+</nav>
 <header class="top"><div class="wrap">
-<p class="eyebrow">PCM Serviços de Manutenção</p>
 <h1>Licitações abertas</h1>
 <p id="sub">Manutenção de equipamentos médico-hospitalares no Amazonas.</p>
 </div></header>
@@ -127,7 +133,6 @@ body.det .stats,body.det #sub{display:none}body.det header.top h1{font-size:clam
 <div class="stat"><b id="sV">R$ 0</b><span>em valor estimado</span></div>
 <div class="stat"><b id="sP">—</b><span>próximo prazo</span></div>
 </div>
-<nav class="sec" id="secoes" hidden aria-label="Seções"></nav>
 <main>
 <section id="vLista">
 <div class="tools">
@@ -135,11 +140,6 @@ body.det .stats,body.det #sub{display:none}body.det header.top h1{font-size:clam
 <select id="ordem" aria-label="Ordenar"><option value="prazo">Prazo mais próximo</option><option value="valor">Maior valor</option></select>
 </div>
 <div class="lista" id="lista"></div>
-<details class="ajuda"><summary>Como usar esta página</summary>
-<ol><li>A lista mostra as licitações de manutenção de equipamentos de saúde no Amazonas com prazo aberto. O número à esquerda é quantos dias faltam para enviar a proposta (vermelho: 3 dias ou menos).</li>
-<li>Toque numa licitação para ver o plano para ganhar, os trechos importantes do edital, os itens com preço e quem já ganhou contratos parecidos.</li>
-<li>Em "Vêm aí" ficam as compras que os órgãos já planejaram para os próximos meses, antes de o edital sair.</li>
-<li>A página se atualiza sozinha todo dia de manhã.</li></ol></details>
 <section class="futuras" aria-labelledby="tFut">
 <div class="fut-head"><h2 id="tFut">Vêm aí</h2><p>Compras de manutenção que os órgãos colocaram no plano anual de contratações, antes de publicar o edital. É a hora de se apresentar ao órgão e preparar documentos e preços.</p></div>
 <div class="lista" id="futuras"></div>
@@ -150,7 +150,7 @@ body.det .stats,body.det #sub{display:none}body.det header.top h1{font-size:clam
 <footer id="rodape"></footer>
 </div>
 <script>
-const DADOS = /*__DADOS__*/null || {licitacoes: [], secoes: []};
+const DADOS = /*__DADOS__*/null || {licitacoes: []};
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl = v => v == null || v === "" || Number(v) === 0 ? "—" : Number(v).toLocaleString("pt-BR", {style:"currency", currency:"BRL", maximumFractionDigits: Number(v) >= 10000 ? 0 : 2});
@@ -168,6 +168,10 @@ function nomeProprio(t){
   t = String(t ?? "").trim(); if (t !== t.toLocaleUpperCase("pt-BR")) return t;
   return t.toLocaleLowerCase("pt-BR").split(/\s+/).map((w, i) => i && MINUS.has(w) ? w : /^(ltda|me|epp|eireli|sa|s\/a|am|sus|hemoam|susam|sesai|dsei)$/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
+const ACENTO = {municipio:"município",saude:"saúde",publica:"pública",publico:"público",servicos:"serviços",educacao:"educação",administracao:"administração",fundacao:"fundação",prefeitura:"prefeitura",hospitalar:"hospitalar",tecnologia:"tecnologia",assistencia:"assistência",policia:"polícia",forca:"força",aerea:"aérea",infancia:"infância",camara:"câmara",justica:"justiça",tribunal:"tribunal",nucleo:"núcleo",regiao:"região",distrito:"distrito",indigena:"indígena"};
+const acentuar = t => String(t ?? "").replace(/[A-Za-zÀ-ÿ]+/g, w => { const a = ACENTO[w.toLowerCase()]; return a ? (w[0] === w[0].toUpperCase() ? a[0].toUpperCase() + a.slice(1) : a) : w; });
+const modal = m => String(m || "").replace(/\s*-\s*/g, " ").replace(/ (\S)/g, (x, c) => " " + c.toLowerCase());
+const titulo = x => norm(x.orgao).includes(norm(x.municipio)) ? x.orgao : `${x.municipio}, ${x.orgao}`;
 const https = u => typeof u === "string" && u.startsWith("https://") ? u : null;
 function faltam(s){
   const d = dt(s); if (!d || isNaN(d)) return null;
@@ -180,7 +184,7 @@ function prazoInfo(s){
   if (n <= 0) return {c:"r", num:"Hoje", txt:dataBr(s), longo:"Termina hoje"};
   return {c: n <= 3 ? "r" : n <= 7 ? "a" : "", num: n, txt: n === 1 ? "dia" : "dias", longo: `Faltam ${n} dia${n === 1 ? "" : "s"}`};
 }
-const L = DADOS.licitacoes.filter(l => !l.encerramento || dt(l.encerramento) > new Date()).map(l => ({...l, orgao: nomeProprio(l.orgao), objeto: caixa(l.objeto)}));
+const L = DADOS.licitacoes.filter(l => !l.encerramento || dt(l.encerramento) > new Date()).map(l => ({...l, orgao: acentuar(nomeProprio(l.orgao)), objeto: caixa(l.objeto), modalidade: modal(l.modalidade)}));
 
 /* topo */
 $("sN").textContent = L.length;
@@ -188,10 +192,6 @@ $("sV").textContent = brl(L.reduce((s, l) => s + (Number(l.valor_estimado) || 0)
 const prox = L.filter(l => faltam(l.encerramento) != null).sort((a, b) => dt(a.encerramento) - dt(b.encerramento))[0];
 $("sP").textContent = prox ? dataBr(prox.encerramento) : "—";
 if (DADOS.atualizado) $("sub").textContent = `Manutenção de equipamentos médico-hospitalares no Amazonas. Atualizado em ${DADOS.atualizado}.`;
-if (DADOS.secoes?.length) {
-  $("secoes").hidden = false;
-  $("secoes").innerHTML = `<a href="./" aria-current="page">Licitações</a>` + DADOS.secoes.map(s => `<a href="${esc(s.url)}">${esc(s.nome)}</a>`).join("");
-}
 $("rodape").textContent = `Dados do Portal Nacional de Contratações Públicas (PNCP). Base de comparação: ${DADOS.base_historico || 0} contratações do nicho, ${DADOS.base_resultados || 0} com vencedor e preço. Confira sempre o edital antes de agir.`;
 
 /* lista */
@@ -205,7 +205,7 @@ function renderLista(){
   $("lista").innerHTML = l.map(x => { const p = prazoInfo(x.encerramento);
     return `<a class="item" href="#l/${encodeURIComponent(x.slug)}">
 <div class="prazo ${p.c}"><b>${esc(p.num)}</b><span>${esc(p.txt)}</span></div>
-<div><h2>${esc(x.municipio)} · ${esc(x.orgao)}</h2><p class="obj">${esc(x.objeto)}</p>${x.plano && !x.plano_previo ? `<span class="tag">Plano com IA</span> ` : ""}${faltam(x.abertura) > 0 ? `<span class="tag abre">Propostas abrem em ${esc(dataBr(x.abertura))}</span> ` : ""}<span class="ver">Ver plano e detalhes →</span></div>
+<div><h2>${esc(titulo(x))}</h2><p class="obj">${esc(x.objeto)}</p>${x.plano && !x.plano_previo ? `<span class="tag">Plano com IA</span> ` : ""}${faltam(x.abertura) > 0 ? `<span class="tag abre">Propostas abrem em ${esc(dataBr(x.abertura))}</span> ` : ""}<span class="ver">Ver plano e detalhes →</span></div>
 <div class="val">${esc(brl(x.valor_estimado))}<small>${esc(x.modalidade || "")}</small></div></a>`; }).join("");
 }
 function descPCA(t){
