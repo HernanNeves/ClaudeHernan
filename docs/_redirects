@@ -1,0 +1,3 @@
+# Endereços com nome claro (Netlify). Os do app ficam em docs/<nome>/index.html.
+/licitacoes   /index.html   200
+/licitacoes/  /index.html   200
