@@ -57,7 +57,7 @@ def _nome(t: str) -> str:
     return " ".join(w if i and w in peq else w.capitalize() for i, w in enumerate(t.lower().split()))
 
 
-def montar(lic: dict, ctx: dict | None, hoje: dt.date | None = None) -> str:
+def montar(lic: dict, ctx: dict | None, hoje: dt.date | None = None, edital: dict | None = None) -> str:
     hoje = hoje or dt.date.today()
     ctx = ctx or {}
     itens = ctx.get("itens") or []
@@ -100,8 +100,16 @@ def montar(lic: dict, ctx: dict | None, hoje: dt.date | None = None) -> str:
     nota = 5 + min(len(favor), 4) - min(len(contra), 3)
     veredito = ("Vale disputar, se a habilitação estiver em dia" if nota >= 7 else
                 "Vale analisar o edital antes de decidir" if nota >= 5 else "Só disputar se a conta fechar com folga")
-    add("> **Plano prévio automático**, montado sem IA a partir dos dados do PNCP e do histórico. "
-        "Ele não leu o edital em PDF: confira cada ponto no edital e no termo de referência.\n")
+    temas = (edital or {}).get("temas") or {}
+    titulos = (edital or {}).get("titulos") or {}
+    arqs = (edital or {}).get("arquivos") or []
+    lidos = [a for a in arqs if a.get("paginas_com_texto")]
+    if lidos:
+        add(f"> **Plano prévio automático**, montado sem IA com os dados do PNCP, o histórico e a leitura de "
+            f"{len(lidos)} arquivo(s) do edital. Os trechos citados indicam arquivo e página: confira no original.\n")
+    else:
+        add("> **Plano prévio automático**, montado sem IA a partir dos dados do PNCP e do histórico. "
+            "O edital em PDF ainda não foi lido: confira cada ponto no edital e no termo de referência.\n")
     add("## 1. Veredito")
     add(f"**{veredito}** (nota {max(nota, 1)}/10 pelos critérios abaixo).\n")
     for f in favor:
@@ -191,8 +199,24 @@ def montar(lic: dict, ctx: dict | None, hoje: dt.date | None = None) -> str:
             "Se a PCM for ME/EPP, declare no sistema e tenha a certidão simplificada da Junta.")
     add("\nSe a PCM for ME/EPP, tem empate ficto: no pregão, proposta até 5% acima da melhor pode cobrir.")
 
-    # 5. Riscos
-    add("\n## 5. Riscos para conferir no termo de referência")
+    # 5. O que o edital diz
+    add("\n## 5. O que o edital diz")
+    if temas:
+        add("Trechos encontrados automaticamente nos PDFs, por assunto. Leia o item completo no edital antes de decidir.")
+        for tema, lista in temas.items():
+            add(f"\n**{titulos.get(tema, tema)}**")
+            for t in lista:
+                add(f"> {t['texto']}  \n> _({t['arquivo']}, pág. {t['pagina']})_\n")
+        faltando = [titulos[k] for k in ("prazo_atendimento", "atestado", "pecas", "visita") if k in titulos and k not in temas]
+        if faltando:
+            add(f"\nNão encontrei no texto: {', '.join(faltando).lower()}. Procure no edital ou pergunte ao órgão.")
+    elif arqs:
+        add("Os PDFs do edital foram baixados, mas não têm texto (provavelmente escaneados). Leia manualmente.")
+    else:
+        add("O edital ainda não foi lido. O radar baixa e lê os PDFs na próxima execução.")
+
+    # 6. Riscos
+    add("\n## 6. Riscos para conferir no termo de referência")
     riscos = []
     if "peca" in texto:
         riscos.append("**Peças:** há fornecimento de peças. Confira se existe teto, tabela de fabricante com desconto ou "
@@ -215,7 +239,7 @@ def montar(lic: dict, ctx: dict | None, hoje: dt.date | None = None) -> str:
         add(f"- {r}")
 
     # 6. Habilitação
-    add("\n## 6. Documentos que costumam ser pedidos")
+    add("\n## 7. Documentos que costumam ser pedidos")
     add("- Jurídica: contrato social, documentos dos sócios, cartão CNPJ com CNAE de manutenção de equipamentos.")
     add("- Fiscal e trabalhista: CND federal, FGTS, CNDT, certidões estadual e municipal, todas válidas na data da sessão.")
     add("- Econômico-financeira: balanço do último exercício (ou de abertura, para empresa de 2025) e certidão de falência.")
@@ -224,9 +248,9 @@ def montar(lic: dict, ctx: dict | None, hoje: dt.date | None = None) -> str:
     add("\nNo app Licitações da PCM, a aba Documentos mostra o que está vencido e a aba Montar pacote confere o edital.")
 
     # 7. Próximo passo
-    add("\n## 7. Próximos passos")
+    add("\n## 8. Próximos passos")
     add("1. Baixar o edital e o termo de referência no PNCP.")
-    add("2. Conferir os riscos da seção 5 e decidir se pede esclarecimento.")
+    add("2. Conferir os trechos da seção 5 e os riscos da seção 6 e decidir se pede esclarecimento.")
     add("3. Montar a planilha de custo e definir o piso antes da sessão.")
     add("4. Separar as certidões e os atestados.")
     if lic.get("orgao"):

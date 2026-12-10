@@ -83,9 +83,12 @@ def main() -> None:
             shutil.copy(pasta / "contexto.json", ctx_dir / f"{nome}.json")
         if (pasta / "plano_para_ganhar.md").exists():
             plano = re.sub(r"^<!--.*?-->\s*", "", (pasta / "plano_para_ganhar.md").read_text(encoding="utf-8"))
+        trechos = None
+        if (pasta / "edital_trechos.json").exists():
+            trechos = json.loads((pasta / "edital_trechos.json").read_text(encoding="utf-8"))
         previa = plano is None
         if previa:
-            plano = plano_previo.montar(dict(r), contexto)
+            plano = plano_previo.montar(dict(r), contexto, edital=trechos)
         link = r["link"] if "link" in r.keys() else None
         lista.append({
             "id": cid, "slug": nome, "orgao": r["orgao"], "municipio": r["municipio"], "uf": r["uf"],
@@ -98,6 +101,8 @@ def main() -> None:
             "orgao_hist": (contexto or {}).get("historico_do_orgao"),
             "semelhantes": (contexto or {}).get("historico_de_orgaos_semelhantes"),
             "plano": plano, "plano_previo": previa,
+            "arquivos": [{"titulo": d.get("arquivo") or d.get("titulo"), "url": d["url"]}
+                         for d in (trechos or {}).get("documentos", []) if str(d.get("url") or "").startswith("https://")][:6],
         })
 
     agora = dt.datetime.utcnow() - dt.timedelta(hours=4)  # horário de Manaus

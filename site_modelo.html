@@ -232,6 +232,7 @@ function renderDet(x){
 <div class="acoes">
 <a class="btn main" href="${esc(x.pncp)}" target="_blank" rel="noopener">Abrir edital no PNCP</a>
 ${https(x.sistema) ? `<a class="btn" href="${esc(x.sistema)}" target="_blank" rel="noopener">Sala de disputa</a>` : ""}
+${(x.arquivos || []).filter(f => https(f.url)).map(f => `<a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(String(f.titulo || "Arquivo").replace(/\.pdf$/i, "").slice(0, 40))} (PDF)</a>`).join("")}
 </div></div>
 <nav class="sub" aria-label="Nesta licitação">${secs.map(([id, t]) => `<a href="#l/${encodeURIComponent(x.slug)}/${id}">${esc(t)}</a>`).join("")}</nav>`;
 

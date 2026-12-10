@@ -332,6 +332,12 @@ def comando_buscar(cfg: dict, analisar_top: int = 0, contexto_novos: bool = Fals
     if novos:
         notificar(cfg, montar_alerta(novos))
     if contexto_novos:
+        # Lê o PDF do edital (sem IA) de toda oportunidade aberta que ainda não foi lida.
+        for linha in abertas:
+            try:
+                ler_edital(cfg, linha["id"])
+            except Exception as e:
+                print(f"  falha ao ler o edital de {linha['id']}: {e}", file=sys.stderr)
         # Monta o histórico de toda oportunidade aberta que ainda não tem contexto.json.
         for linha in abertas:
             if (REL_DIR / "editais" / re.sub(r"[^\w]", "_", linha["id"]) / "contexto.json").exists():
@@ -651,8 +657,26 @@ def baixar_documentos(cid: str, destino: Path, limite_mb: float) -> list[dict]:
             incluir = total + mb <= limite_mb
             total += mb if incluir else 0
             docs.append({"titulo": titulo, "arquivo": str(destino / nome_seguro), "mb": round(mb, 2),
-                         "enviar_ia": incluir})
+                         "enviar_ia": incluir, "url": url})
     return docs
+
+
+def ler_edital(cfg: dict, cid: str) -> Path | None:
+    """Baixa os PDFs do edital e grava edital_trechos.json com os trechos-chave (sem IA)."""
+    import leitor_edital
+    pasta = REL_DIR / "editais" / re.sub(r"[^\w]", "_", cid)
+    saida = pasta / "edital_trechos.json"
+    if saida.exists():
+        return saida
+    print(f"  lendo o edital de {cid}...")
+    docs = baixar_documentos(cid, pasta, cfg["analise"]["limite_mb_documentos"])
+    pdfs = [Path(d["arquivo"]) for d in docs if d.get("arquivo")]
+    dados = leitor_edital.ler(pdfs)
+    dados["documentos"] = [{"titulo": d.get("titulo"), "arquivo": Path(d["arquivo"]).name if d.get("arquivo") else None,
+                            "url": d.get("url")} for d in docs]
+    pasta.mkdir(parents=True, exist_ok=True)
+    saida.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
+    return saida
 
 
 def compras_do_orgao(con: sqlite3.Connection, cnpj: str, meses: int, cfg: dict) -> list[dict]:

@@ -27,6 +27,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          pip install -q pypdf
           if [ -n "$ANTHROPIC_API_KEY" ]; then pip install -q anthropic; fi
           python radar.py buscar --contexto --planos 5
       - name: Licitações futuras (planos anuais dos órgãos), às segundas ou quando rodar manualmente
