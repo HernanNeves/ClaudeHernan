@@ -109,7 +109,7 @@ def main() -> None:
     agora = dt.datetime.utcnow() - dt.timedelta(hours=4)  # horário de Manaus
     DOCS.mkdir(exist_ok=True)
     (DOCS / ".nojekyll").write_text("")
-    secoes = [{"nome": n, "url": f"{p}/"} for n, p in (("Clientes", "clientes"), ("Preventivas", "preventivas"))
+    secoes = [{"nome": n, "url": f"{p}/"} for n, p in (("Clientes", "clientes"), ("Preventivas", "preventivas"), ("App da PCM", "app"))
               if (DOCS / p / "index.html").exists()]
     dados = {"atualizado": agora.strftime("%d/%m/%Y às %H:%M"), "base_historico": n_hist,
              "base_resultados": n_res, "app": PAGINA_PLANO, "secoes": secoes, "licitacoes": lista,
