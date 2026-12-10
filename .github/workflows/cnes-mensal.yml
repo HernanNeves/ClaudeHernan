@@ -8,9 +8,6 @@ on:
       competencia:
         description: "Competência AAAAMM (vazio = a mais recente)"
         default: ""
-  push:
-    branches: [claude/project-thread-hesjwf]
-    paths: [modulos/prospeccao/**, .github/workflows/cnes-mensal.yml]
 
 permissions:
   contents: write
