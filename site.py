@@ -119,12 +119,8 @@ def main() -> None:
     agora = dt.datetime.utcnow() - dt.timedelta(hours=4)  # horário de Manaus
     DOCS.mkdir(exist_ok=True)
     (DOCS / ".nojekyll").write_text("")
-    # Links absolutos: a mesma página abre em / e em /licitacoes (com ou sem barra no fim).
-    secoes = [{"nome": n, "url": f"/{p}/"} for n, p in (("Prospecção", "prospeccao"), ("Preventivas", "preventivas"),
-                                                       ("Relatório", "relatorio"), ("Configurar", "configurar"))
-              if (DOCS / p / "index.html").exists()]
     dados = {"atualizado": agora.strftime("%d/%m/%Y às %H:%M"), "base_historico": n_hist,
-             "base_resultados": n_res, "secoes": secoes, "licitacoes": lista,
+             "base_resultados": n_res, "licitacoes": lista,
              "previstas": previstas}
     (DOCS / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, default=str), encoding="utf-8")
     modelo = (BASE / "site_modelo.html").read_text(encoding="utf-8")
