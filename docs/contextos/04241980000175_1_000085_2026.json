@@ -1,0 +1,302 @@
+{
+  "licitacao": {
+    "id": "04241980000175-1-000085/2026",
+    "cnpj": "04241980000175",
+    "ano": 2026,
+    "seq": 85,
+    "uf": "AM",
+    "municipio": "Itacoatiara",
+    "orgao": "MUNICIPIO DE ITACOATIARA",
+    "unidade": "MUNICIPIO DE ITACOATIARA/AM ",
+    "esfera": "M",
+    "modalidade": "Pregão - Eletrônico",
+    "objeto": "[LICITANET] - Locação de Equipamentos Laboratoriais com Fornecimento de Insumos E Reagentes, Manutenção Preventiva E Corretiva E Suporte Técnico Para A Secretaria Municipal De Saúde De Itacoatiara/AM.",
+    "valor_estimado": 0.0,
+    "valor_homologado": null,
+    "situacao": "Divulgada no PNCP",
+    "abertura": "2026-12-11T11:49:21",
+    "encerramento": "2026-12-28T10:00:00",
+    "publicacao": "2026-12-11T11:49:40",
+    "link": "https://licitanet.com.br/sessao/211082",
+    "pontos": 4,
+    "motivos": "manutencao, equipamentos laboratoriais, laboratori",
+    "visto_em": "2026-12-12T03:55:34",
+    "origem": "recente"
+  },
+  "itens": [
+    {
+      "numero": 8313651,
+      "descricao": "Locação de 06 (seis) equipamentos de bioquímica, com manutenção preventiva e corretiva, suporte técnico e fornecimento de insumos e reagentes",
+      "quantidade": 1.0,
+      "unidade": "mensal",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 8313657,
+      "descricao": "Locação de 06 (seis) equipamentos de hematologia, com manutenção preventiva e corretiva, suporte técnico e fornecimento de insumos e reagentes",
+      "quantidade": 1.0,
+      "unidade": "mensal",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 8313662,
+      "descricao": "Locação de 06 (seis) equipamentos de coagulação, com manutenção preventiva e corretiva, suporte técnico e fornecimento de insumos e reagentes",
+      "quantidade": 1.0,
+      "unidade": "mensal",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 8313670,
+      "descricao": "LOCAÇÃO DE 02 EQUIPAMENTOS PRINCIPAIS E 02 BACKUPS DE HEMOGLOBINA GLICADA, COM MANUTENÇÃO E INSUMOS",
+      "quantidade": 1.0,
+      "unidade": "mensal",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    }
+  ],
+  "documentos": [],
+  "historico_do_orgao": {
+    "contratos_do_nicho": [
+      {
+        "objeto": "[LICITANET] - Contratação de Serviços de Manutenção Preventiva, Corretiva e Instalação de Equipamentos Odontológicos, com Fornecimento e Reposição de Peças e Acessórios, em Caráter de Urgência, para atender\nàs necessidades da Secretaria Municipal de Saúde da Prefeitura de Itacoatiara/AM",
+        "fornecedor": "ELIS REGINA BENEZAR SIMPLICIO",
+        "valor_global": 62725.6,
+        "assinatura": "2025-12-22",
+        "vigencia_fim": "2026-12-22",
+        "do_nicho": true,
+        "controle": "04241980000175-2-000056/2025"
+      }
+    ],
+    "aviso": null,
+    "total_contratos_periodo": 125,
+    "fornecedores_frequentes_do_orgao": [
+      [
+        "DISTRIBUIDORA MENEZES LTDA",
+        6
+      ],
+      [
+        "C L SERVICOS EM TECNOLOGIA DA INFORMACAO LTDA",
+        4
+      ],
+      [
+        "PAN CONSTRUCAO E LOCACAO DE EQUIPAMENTOS LTDA",
+        4
+      ],
+      [
+        "S R ENGENHARIA LTDA",
+        4
+      ],
+      [
+        "NORTHPAV PAVIMENTACAO E LOCACAO LTDA",
+        3
+      ],
+      [
+        "AGRO LESTE COMERCIO DE PRODUTOS AGRICOLAS LTDA",
+        3
+      ],
+      [
+        "GEOVANE P DA SILVA LTDA",
+        3
+      ],
+      [
+        "PRELAZIA DE ITACOATIARA",
+        3
+      ],
+      [
+        "G. DE S. DOS SANTOS & CIA LTDA",
+        3
+      ],
+      [
+        "K DE A CERDEIRA",
+        3
+      ]
+    ],
+    "compras_do_nicho_com_resultados": [
+      {
+        "id": "04241980000175-1-000131/2025",
+        "objeto": "[LICITANET] - Contratação de Serviços de Manutenção Preventiva, Corretiva e Instalação de Equipamentos Odontológicos, com Fornecimento e Reposição de Peças e Acessórios, em Caráter de Urgência, para atender\nàs necessidades da Secretaria Municipal de Saúde da Prefeitura de Itacoatiara/AM",
+        "modalidade": "Dispensa",
+        "valor_estimado": 62725.6,
+        "valor_homologado": 62725.6,
+        "publicacao": "2025-10-29T17:06:05",
+        "resultados": [
+          {
+            "item": "Contratação de serviços de manutenção preventiva e corretiva, com reposição de peças e acessórios, abrangendo todos os equipamentos odontológicos listados, destinados aos 21 consultórios odontológicos do Município de Itacoatiara/AM, em regime de pacote. Equipamentos incluídos: Cadeira odontológica completa, Amalgador, Mocho odontológico,\nCompressor odontológico, Fotopolimerizador, Autoclave, Caneta de alta rotação, Contra-ângulo, Peça reta de mão, Destiladora, Aparelho de RX intraoral, Localizador apical, Micro-motor endodôntico com localizador apical, Negatoscópio, Seladora e Ultrassom odontológico.",
+            "unit_estimado": 1568.14,
+            "unit_homologado": 1568.14,
+            "total_homologado": 62725.6,
+            "vencedor": "ELIS REGINA BENEZAR SIMPLICIO",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "04241980000175-1-000085/2026",
+        "objeto": "[LICITANET] - Locação de Equipamentos Laboratoriais com Fornecimento de Insumos E Reagentes, Manutenção Preventiva E Corretiva E Suporte Técnico Para A Secretaria Municipal De Saúde De Itacoatiara/AM.",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-12-11T11:49:40",
+        "resultados": []
+      },
+      {
+        "id": "04241980000175-1-000086/2026",
+        "objeto": "[LICITANET] - Registro De Preços Para Futura E Eventual Contratação De Empresa Especializada Na Manutenção Preventiva E Corretiva De Equipamentos Odontológicos Da Secretaria Municipal De Saúde De Itacoatiara/AM, Com Fornecimento Das Peças Abrangidas Pelas Especificações, Mão De Obra, Materiais, Testes E Logística.",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-12-11T12:55:54",
+        "resultados": []
+      }
+    ]
+  },
+  "historico_de_orgaos_semelhantes": {
+    "contratacoes_semelhantes": [
+      {
+        "id": "04241980000175-1-000086/2026",
+        "orgao": "MUNICIPIO DE ITACOATIARA",
+        "municipio": "Itacoatiara",
+        "uf": "AM",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "[LICITANET] - Registro De Preços Para Futura E Eventual Contratação De Empresa Especializada Na Manutenção Preventiva E Corretiva De Equipamentos Odontológicos Da Secretaria Municipal De Saúde De Itacoatiara/AM, Com Fornecimento Das Peças Abrangidas Pelas Especificações, Mão De Obra, Materiais, Testes E Logística.",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-12-11T12:55:54",
+        "resultados": []
+      },
+      {
+        "id": "04241980000175-1-000131/2025",
+        "orgao": "MUNICIPIO DE ITACOATIARA",
+        "municipio": "Itacoatiara",
+        "uf": "AM",
+        "modalidade": "Dispensa",
+        "objeto": "[LICITANET] - Contratação de Serviços de Manutenção Preventiva, Corretiva e Instalação de Equipamentos Odontológicos, com Fornecimento e Reposição de Peças e Acessórios, em Caráter de Urgência, para atender\nàs necessidades da Secretaria Municipal de Saúde da Prefeitura de Itacoatiara/AM",
+        "valor_estimado": 62725.6,
+        "valor_homologado": 62725.6,
+        "publicacao": "2025-10-29T17:06:05",
+        "resultados": [
+          {
+            "item": "Contratação de serviços de manutenção preventiva e corretiva, com reposição de peças e acessórios, abrangendo todos os equipamentos odontológicos listados, destinados aos 21 consultórios odontológicos do Município de Itacoatiara/AM, em regime de pacote. Equipamentos incluídos: Cadeira odontológica completa, Amalgador, Mocho odontológico,\nCompressor odontológico, Fotopolimerizador, Autoclave, Caneta de alta rotação, Contra-ângulo, Peça reta de mão, Destiladora, Aparelho de RX intraoral, Localizador apical, Micro-motor endodôntico com localizador apical, Negatoscópio, Seladora e Ultrassom odontológico.",
+            "qtd": 40.0,
+            "unit_estimado": 1568.14,
+            "unit_homologado": 1568.14,
+            "total_homologado": 62725.6,
+            "vencedor": "ELIS REGINA BENEZAR SIMPLICIO",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "04011805000191-1-000062/2026",
+        "orgao": "MUNICIPIO DE TABATINGA",
+        "municipio": "Tabatinga",
+        "uf": "AM",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA DE EQUIPAMENTOS ODONTOLÓGICOS, COM FORNECIMENTO DE PEÇAS E ACESSÓRIOS SOB DEMANDA, INCLUINDO SERVIÇOS DE INSTALAÇÃO, DESMONTAGEM E REMONTAGEM DE EQUIPAMENTOS, PARA ATENDER ÀS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE DE TABATINGA/AM.",
+        "valor_estimado": 306272.4,
+        "valor_homologado": null,
+        "publicacao": "2026-11-27T17:51:25",
+        "resultados": []
+      },
+      {
+        "id": "04011805000191-1-000034/2025",
+        "orgao": "MUNICIPIO DE TABATINGA",
+        "municipio": "Tabatinga",
+        "uf": "AM",
+        "modalidade": "Dispensa",
+        "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM MANUTENÇÃO DE EQUIPAMENTOS ODONTOLÓGICOS – INSTALAÇÃO, DESMONTAGEM E MÃO DE OBRA – HORA TÉCNICA COM FORNECIMENTO DE PEÇAS PARA ATENDER AS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE.",
+        "valor_estimado": 34040.0,
+        "valor_homologado": 34040.0,
+        "publicacao": "2025-06-20T13:45:56",
+        "resultados": [
+          {
+            "item": "Montagem/Instalação de cadeira odontológica",
+            "qtd": 2.0,
+            "unit_estimado": 1260.0,
+            "unit_homologado": 1260.0,
+            "total_homologado": 2520.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Desmontagem de cadeira odontológico",
+            "qtd": 1.0,
+            "unit_estimado": 530.0,
+            "unit_homologado": 530.0,
+            "total_homologado": 530.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Instalação de ultrassom odontológica",
+            "qtd": 4.0,
+            "unit_estimado": 435.0,
+            "unit_homologado": 435.0,
+            "total_homologado": 1740.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Manutenção Corretiva  hora técnica com fornecimento de peça em equipamento odontológico  ",
+            "qtd": 130.0,
+            "unit_estimado": 225.0,
+            "unit_homologado": 225.0,
+            "total_homologado": 29250.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "63678320000115-1-000138/2026",
+        "orgao": "FUNDACAO HOSPITALAR DE HEMATOLOGIA E HEMOTERAPIA DO AMAZONAS",
+        "municipio": "Manaus",
+        "uf": "AM",
+        "modalidade": "Dispensa",
+        "objeto": "SERVIÇO DE ENGENHARIA CLÍNICA-HEMOAM",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-11-30T09:21:18",
+        "resultados": []
+      }
+    ],
+    "desconto_medio_sobre_estimado": 0.0,
+    "desconto_mediano_sobre_estimado": 0.0,
+    "amostras_desconto": 2,
+    "vencedores_mais_frequentes": [
+      [
+        "ORNEY HILARIO",
+        4
+      ],
+      [
+        "ELIS REGINA BENEZAR SIMPLICIO",
+        1
+      ]
+    ],
+    "aviso": "Base local vazia ou pequena: rode `python radar.py historico` para enriquecer."
+  },
+  "empresa": {
+    "nome": "PCM Serviços de Manutenção",
+    "cidade_base": "Manaus/AM",
+    "porte": "confirmar (provável ME/EPP)",
+    "especialidades": [
+      "raio-x",
+      "arco cirúrgico",
+      "mamógrafo",
+      "autoclave"
+    ],
+    "atende_interior": true,
+    "observacoes": "Empresa aberta em 2025. Preencher: certidões em dia, atestados disponíveis, registro em conselho, regime tributário."
+  }
+}

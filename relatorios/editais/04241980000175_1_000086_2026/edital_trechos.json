@@ -1,0 +1,210 @@
+{
+ "arquivos": [
+  {
+   "arquivo": "EDITAL_1.PDF",
+   "paginas": 98,
+   "paginas_com_texto": 62
+  },
+  {
+   "arquivo": "AVISOD_1.PDF",
+   "paginas": 1,
+   "paginas_com_texto": 1
+  },
+  {
+   "arquivo": "AVISOD_2.PDF",
+   "paginas": 1,
+   "paginas_com_texto": 1
+  },
+  {
+   "arquivo": "AVISOD_3.PDF",
+   "paginas": 1,
+   "paginas_com_texto": 1
+  }
+ ],
+ "temas": {
+  "sessao": [
+   {
+    "texto": "O Pregão (Eletrônico) será realizado em sessão pública, por meio da",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 1
+   },
+   {
+    "texto": "INTERNET, no endereço https://www.licitanet.com.br/ - “Acesso identificado”",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 1
+   },
+   {
+    "texto": "O Pregão (Eletrônico) será realizado em sessão pública, por meio da INTERNET, mediante condições de  segurança - criptografia e autenticação - em todas as suas fases.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 2
+   }
+  ],
+  "modo_disputa": [
+   {
+    "texto": "10.9 Será adotado para o envio de lances no pregão eletrônico o modo de disputa “ABERTO”, em que  os(as)licitantes apresentarão lances públicos e sucessivos, com prorrogações.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 14
+   }
+  ],
+  "conselho": [
+   {
+    "texto": "Entidade/Órgão Competente da sede ou domicílio da licitante, assinadas pelo representante legal da empresa  e por contabilista registrado no Conselho Regional de Contabilidade – CRC.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 25
+   },
+   {
+    "texto": "13.34.1.5 As demonstrações contábeis e os índices econômicos financeiros deverão ser assinados pelo  representante legal da empresa e por contabilista registrado no Conselho Regional de Contabilidade – CRC.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 25
+   },
+   {
+    "texto": "Quando exigido pela legislação, a empresa e o responsável técnico deverão possuir registro no  conselho profissional competente, bem como apresentar ART, TRT ou documento equivalente antes do início  dos serviços sujeitos à responsabilidade técnica.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 26
+   }
+  ],
+  "pagamento": [
+   {
+    "texto": "23 DO PAGAMENTO  23.1 O pagamento será efetuado na forma da Lei n.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 38
+   },
+   {
+    "texto": "O prazo para pagamento ao contratado e demais condições a ele referentes encontram-se definidos no Termo  de Referência, anexo a este Contrato.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 93
+   }
+  ],
+  "multa": [
+   {
+    "texto": "Multas moratórias de 1% (um por cento) do valor do Contrato por dia, até o trigésimo dia de atraso, se o  objeto não for entregue na data prevista, sem justificativas aceitas pela Contratante;",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 94
+   },
+   {
+    "texto": "Multa de 10% (dez por cento) sobre o valor do contrato não realizado, em caso de inexecução parcial da  obrigação assumida.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 94
+   },
+   {
+    "texto": "Multa de 30% (trinta por cento) sobre o valor do contrato, em caso de inexecução total da obrigação  assumida.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 94
+   }
+  ],
+  "garantia": [
+   {
+    "texto": "58 da Lei Federal nº 14.133/2021, o licitante deverá apresentar, conjuntamente  com a proposta inicial, a garantia de proposta correspondente a 1% (um por cento) do valor da  proposta inicial.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 3
+   },
+   {
+    "texto": "4.4 A garantia da proposta, quando exigida neste edital, deverá ser apresentada exclusivamente nas  modalidades previstas no § 1º do art.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 4
+   },
+   {
+    "texto": "4.6 Não será admitida, em nenhuma hipótese, a substituição da garantia da proposta por declarações  unilaterais da licitante, cartas de intenção ou documentos equivalentes, por não constituírem garantia válida  nos termos da legislação.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 4
+   }
+  ],
+  "financeiro": [
+   {
+    "texto": "12.26 Caso o licitante provisoriamente classificado em primeiro lugar tenha se utilizado de algum tratamento  favorecido às ME/EPPs, havendo dúvidas quanto a idoneidade da informação, o (a) Pregoeiro (a) poderá  verificará se faz jus ao benefício, através de diligência junto ao Balanço Patrimonial e demais demonstrações  contábeis do último exercício social, já exigíveis.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 20
+   },
+   {
+    "texto": "13.34 QUALIFICAÇÃO ECONÔMICO-FINANCEIRA  13.34.1 Cópia do Balanço Patrimonial – BP e da Demonstração de Resultado do Exercício – DRE dos 2  (dois) últimos exercícios sociais, observada a exceção prevista do §6 do art.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 24
+   },
+   {
+    "texto": "Índice de Liquidez Geral – ILG ou Índice de Solvência Geral",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 24
+   }
+  ],
+  "me_epp": [
+   {
+    "texto": "4.8 Será concedido tratamento favorecido para as microempresas e empresas de pequeno porte, para as  sociedades cooperativas mencionadas no artigo 16 da Lei nº 14.133, de 2021, para o agricultor familiar, o  produtor rural pessoa física e para o microempreendedor individual – MEI, nos limites previstos da Lei",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 4
+   },
+   {
+    "texto": "4.8.1 O licitante que deixar de assinalar o campo de Declaração de ME/EPP não terá direito a usufruir do  tratamento favorecido previsto na Lei Complementar nº 123, de 2006, mesmo que microempresa, empresa  de pequeno porte e equiparadas.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 4
+   },
+   {
+    "texto": "7.3.2 cumpre os requisitos estabelecidos no artigo 3° da Lei Complementar nº 123, de 2006, estando apto  a usufruir do tratamento favorecido estabelecido em seus arts.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 9
+   }
+  ],
+  "vigencia": [
+   {
+    "texto": "8.5 A proposta será apresentada com cotação de preços em moeda nacional (Real), expressos em  algarismos, com duas casas decimais depois da vírgula e por extenso, válidos para a data de  apresentação e pelo prazo de vigência da proposta.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 11
+   },
+   {
+    "texto": "12.6 A proposta deverá ser apresentada com cotação de preços em moeda nacional (Real), expressos em  algarismos, com duas casas decimais depois da vírgula e por extenso, válidos para a data de  apresentação e pelo prazo de vigência da proposta.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 17
+   },
+   {
+    "texto": "O prazo de vigência do contrato ou instrumento equivalente, objeto do presente Edital, será de  12 (doze) meses, contados da data da assintaura, podendo ser prorrogado, desde que haja previsão legal e  interesse da administração.",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 31
+   }
+  ],
+  "relatorio": [
+   {
+    "texto": "A assinatura desta ARP, bem como de qualquer Ordem de Serviço dela decorrente, implica na  declaração expressa pela empresa registrada, para todos os fins e efeitos, de que:",
+    "arquivo": "EDITAL_1.PDF",
+    "pagina": 88
+   }
+  ]
+ },
+ "titulos": {
+  "sessao": "Sessão e plataforma",
+  "modo_disputa": "Modo de disputa",
+  "prazo_atendimento": "Prazo de atendimento",
+  "visita": "Visita técnica",
+  "atestado": "Atestados de capacidade técnica",
+  "conselho": "Registro em conselho e responsável técnico",
+  "pecas": "Peças",
+  "deslocamento": "Deslocamento e despesas",
+  "pagamento": "Pagamento",
+  "multa": "Multas",
+  "garantia": "Garantias",
+  "financeiro": "Qualificação econômico-financeira",
+  "me_epp": "ME/EPP",
+  "vigencia": "Vigência e reajuste",
+  "relatorio": "Relatórios e ordem de serviço"
+ },
+ "documentos": [
+  {
+   "titulo": "211103_editais_1797001098.zip",
+   "arquivo": "AVISOD_1.PDF",
+   "url": "https://pncp.gov.br/pncp-api/v1/orgaos/04241980000175/compras/2026/86/arquivos/1"
+  },
+  {
+   "titulo": "211103_editais_1797001098.zip",
+   "arquivo": "AVISOD_2.PDF",
+   "url": "https://pncp.gov.br/pncp-api/v1/orgaos/04241980000175/compras/2026/86/arquivos/1"
+  },
+  {
+   "titulo": "211103_editais_1797001098.zip",
+   "arquivo": "AVISOD_3.PDF",
+   "url": "https://pncp.gov.br/pncp-api/v1/orgaos/04241980000175/compras/2026/86/arquivos/1"
+  },
+  {
+   "titulo": "211103_editais_1797001098.zip",
+   "arquivo": "EDITAL_1.PDF",
+   "url": "https://pncp.gov.br/pncp-api/v1/orgaos/04241980000175/compras/2026/86/arquivos/1"
+  }
+ ]
+}
