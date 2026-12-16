@@ -1,0 +1,1237 @@
+{
+  "licitacao": {
+    "id": "04477600000104-1-000067/2026",
+    "cnpj": "04477600000104",
+    "ano": 2026,
+    "seq": 67,
+    "uf": "AM",
+    "municipio": "Nova Olinda do Norte",
+    "orgao": "MUNICIPIO DE NOVA OLINDA DO NORTE",
+    "unidade": "MUNICIPIO DE NOVA OLINDA DO NORTE/ AM ",
+    "esfera": "M",
+    "modalidade": "Pregão - Eletrônico",
+    "objeto": "REGISTRO DE PREÇOS PARA FUTURA E EVENTUAL CONTRATAÇÃO, SOB DEMANDA, DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS CONTINUADOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA EM EQUIPAMENTOS HOSPITALARES E  ODONTOLÓGICOS DE INTERESSE DA SECRETARIA MUNICIPAL DE SAÚDE DE NOVA OLINDA DO NORTE/AM, COM FORNECIMENTO DE PEÇAS, CONFORME ESPECIFICAÇÕES, CONDIÇÕES, QUANTIDADES E EXIGÊNCIAS A SEREM ESTABELECIDAS NO TERMO DE REFERÊNCIA.",
+    "valor_estimado": 0.0,
+    "valor_homologado": null,
+    "situacao": "Divulgada no PNCP",
+    "abertura": "2026-12-15T13:15:00",
+    "encerramento": "2026-12-30T09:30:00",
+    "publicacao": "2026-12-16T13:48:15",
+    "link": "https://bllcompras.com/Process/ProcessView?param1=[gkz]eF5l_Xep7dHVVlxpdgt3O5oGD6jNkCTATkN0qT9Ebkw1CryxBHWOzYFq3rcvEyHK9jv19vJ1sGU4F4RO1hUt/aUU_S1nl4j0USp9mPixcc4=",
+    "pontos": 4,
+    "motivos": "manutencao, equipamentos hospitalares, hospitalar, odontolog",
+    "visto_em": "2026-12-16T20:07:56",
+    "origem": "recente"
+  },
+  "itens": [
+    {
+      "numero": 1,
+      "descricao": "Agitador / Kline",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 2,
+      "descricao": "Microscópio",
+      "quantidade": 14.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 3,
+      "descricao": "Banho-maria",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 4,
+      "descricao": "Agitador de rotação / Homogeneizador de tubos",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 5,
+      "descricao": "Berço aquecido",
+      "quantidade": 10.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 6,
+      "descricao": "Aparelho de eletrocardiograma HW – Modelo ECG V8",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 7,
+      "descricao": "Aparelho de eletrocardiograma CardioCare-2000",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 8,
+      "descricao": "Aspirador cirúrgico portátil",
+      "quantidade": 20.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 9,
+      "descricao": "Autoclave Baumer",
+      "quantidade": 7.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 10,
+      "descricao": "Autoclave de mesa Stermax Extra 21 Litros – Série nº 111831",
+      "quantidade": 7.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 11,
+      "descricao": "Autoclave Phoenix Luferco",
+      "quantidade": 7.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 12,
+      "descricao": "Balança digital",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 13,
+      "descricao": "Bio Sensor",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 14,
+      "descricao": "Bioquímica Huma Lyzer Primus Human",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 15,
+      "descricao": "Bisturi elétrico",
+      "quantidade": 14.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 16,
+      "descricao": "Bomba de infusão",
+      "quantidade": 10.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 17,
+      "descricao": "Centrífuga",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 18,
+      "descricao": "Computador Mod. Regius 110HA – S/N 224WR22",
+      "quantidade": 7.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 19,
+      "descricao": "Concentrador de oxigênio",
+      "quantidade": 70.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 20,
+      "descricao": "Desfibrilador portátil",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 21,
+      "descricao": "Foco cirúrgico de teto",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 22,
+      "descricao": "Hematologia Horiba Medical – ABX Micros ES 60",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 23,
+      "descricao": "Impressora para aparelho de ultrassom",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 24,
+      "descricao": "Incubadora de transporte Olidef – Modelo RWT Plus",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 25,
+      "descricao": "Incubadora",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 26,
+      "descricao": "Máquina de lavar Baumer – Mod. 023C03205",
+      "quantidade": 7.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 27,
+      "descricao": "Máquina secadora",
+      "quantidade": 7.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 28,
+      "descricao": "Monitor cardíaco multiparâmetro",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 29,
+      "descricao": "Monitor multiparâmetros infantil Dixtal DX2022",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 30,
+      "descricao": "Nobreak",
+      "quantidade": 18.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 31,
+      "descricao": "Seladora",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 32,
+      "descricao": "Ventilador de resgate",
+      "quantidade": 10.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 33,
+      "descricao": "Raio-X portátil NTECALL 100",
+      "quantidade": 7.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 34,
+      "descricao": "Compressor de enchimento de oxigênio",
+      "quantidade": 7.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 35,
+      "descricao": "Aparelho de ultrassom – Mod. Siemens NX3 Elite",
+      "quantidade": 7.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 36,
+      "descricao": "Raio-X portátil Phillips 300",
+      "quantidade": 7.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 37,
+      "descricao": "Aparelho digitalizador de imagens radiológicas",
+      "quantidade": 7.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 38,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição de conector cotovelo tipo bico para mangueira, conexão macho OD 5/16\" x 1/4\" NPT, modelo de referência VT/VIP ou equivalente.cadeira odontológica",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 39,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição da engrenagem montada para contra- ângulo odontológico (peça de mão), incluindo desmontagem, instalação, alinhamento, lubrificação, testes de funcionamento e fornecimento da peça e de todos os materiais necessários.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 40,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do anel de fixação para peça de mão de alta rotação, incluindo desmontagem, instalação da nova peça, regulagem, lubrificação, testes de funcionamento e fornecimento de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento odontológico.",
+      "quantidade": 30.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 41,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA TROCA DA Bateria de lítio -PARA USO NO EQUIPAMENTO FOTOPOLEMERIZADOR INCLUI MATERIAL.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 42,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição de conector reto para uso em equipamentos odontológicos, incluindo instalação, vedação, testes de funcionamento e fornecimento de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 43,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NA RESISTENCIA TUB RETA VT 21 220 11,1X200MM 800 110 PARA USO EQUIPAMENTO AUTOCLAVE.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 44,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição da capa vibratória para peça de mão do ultrassom odontológico (Sonic Borden ou compatível). O serviço deverá incluir desmontagem do equipamento, remoção da capa vibratória danificada, instalação da nova peça, montagem, regulagem, testes de funcionamento e verificação da eficiência da vibração e do desempenho operacional do equipamento. Inclui o fornecimento de todos os materiais, peças e insumos necessários à execução do serviço.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 45,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição de válvula reguladora de pressão com filtro de ar, compatível com compressor odontológico. O serviço deverá incluir desmontagem do conjunto, remoção da válvula danificada, instalação da nova válvula reguladora de pressão com filtro de ar, regulagem da pressão de trabalho, vedação das conexões, testes de funcionamento, verificação de vazamentos e liberação do equipamento em perfeitas condições de uso. Inclui o fornecimento de todos os materiais, peças e insumos necessários à execução do serviço.",
+      "quantidade": 10.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 46,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA VÁLVULA SOLENOIDE 24VCC 2X1/4 - PARA USO CADEIRA ODONTOLOGICA.",
+      "quantidade": 16.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 47,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição de ventoinha de refrigeração, sentido horário, compatível com compressor odontológico (eixo 9001/9002 ou equivalente), incluindo instalação, alinhamento, testes de funcionamento e fornecimento de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 12.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 48,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA ACABAMENTO TRASEIRO REFLETOR - PARA USO NO REFLETOR DA CADEIRA ODONTOLOGICA INCLUI MATERIAL E MAO DE OBRA.",
+      "quantidade": 20.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 49,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA ANEL VEDAÇÃO SILICONE SHORE - PARA USO NA AUTOCLAVE INCLUI MATERIAL.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 50,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA ANEL VEDAÇÃO SILICONE 21 L AZUL 70A75 - PARA USO NA AUTOCLAVE INCLUI MATERIAL.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 51,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA CABECA MONTADA - PARA USO CONTRA ANGULO, PEÇA DE MÃO. INCLUI MATERIAL.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 52,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA CUBA (CAMARA PARA ESTERILIZAÇÃO) EM AÇO INOX PARA AUTOCLAVE ADONTOLÓGICA,INCLUINDO ANEL DE VEDAÇÃO E ABRAÇADEIRASQUANDO APLICÁVEL.,PARA USO NO EQUIPAMENTO AUTOCLAVE",
+      "quantidade": 10.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 53,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição da junta do engate para equipamento de alta rotação (peça de mão), incluindo desmontagem, instalação, vedação, regulagem, testes de estanqueidade, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 22.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 54,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do diafragma para mesa do equipo da cadeira odontológica, incluindo desmontagem, instalação, vedação, regulagem, testes de estanqueidade, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 20.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 55,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA DISTRIBUIDOR PARA USO EM DIVERSOS EQUIPAMENTOS ODONTOLÓGICOS",
+      "quantidade": 20.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 56,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do distribuidor soldado para uso em diversos equipamentos odontológicos, incluindo desmontagem, instalação, vedação, regulagem, testes de estanqueidade, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 40.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 57,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do eixo completo, compatível com contra- ângulo odontológico (peça de mão). O serviço deverá incluir desmontagem completa do contra-ângulo, remoção do eixo completo desgastado ou danificado, fornecimento e instalação do novo eixo, inspeção das engrenagens, rolamentos, buchas, sistema de transmissão e demais componentes associados, montagem, alinhamento, regulagem, lubrificação, testes de rotação, verificação da transmissão de torque, ausência de vibrações e ruídos anormais, garantindo o perfeito funcionamento do equipamento. Inclui o fornecimento do eixo completo, bem como de todos os materiais, peças complementares e insumos necessários à execução do serviço.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 58,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do eixo pinça para contra-ângulo odontológico (peça de mão), incluindo desmontagem, instalação, alinhamento, regulagem, lubrificação quando aplicável, testes de fixação da broca, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 12.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 59,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do filtro da resistência para destilador de água, incluindo desmontagem, instalação, revisão das conexões elétricas e hidráulicas, limpeza quando necessária, testes de aquecimento, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 10.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 60,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do relé térmico de 8A, tensão nominal de 125/250 VCA e 32 VCC, frequência de 50/60 Hz, modelo de referência compatível com compressor odontológico Gnatus ou equivalente. O serviço deverá incluir desligamento do equipamento, desmontagem do conjunto elétrico, remoção do relé térmico defeituoso, fornecimento e instalação do novo relé compatível, revisão das conexões elétricas, reaperto dos terminais, regulagem da corrente de atuação conforme as especificações do motor, testes de continuidade, proteção contra sobrecarga, acionamento e funcionamento do compressor, garantindo o perfeito desempenho e a segurança do equipamento. Inclui o fornecimento do relé térmico, bem como de todos os materiais, peças complementares e insumos necessários à execução do serviço.",
+      "quantidade": 30.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 61,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do conjunto intermediário com tubos para peça reta odontológica (peça de mão), incluindo desmontagem, instalação, alinhamento, regulagem, lubrificação quando aplicável, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 10.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 62,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA JUNTA DO SPRAY - PARA EQUIPAMENTO ALTA ROTAÇÃO PEÇA DE MÃO.",
+      "quantidade": 22.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 63,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do kit de fecho para porta de autoclave, incluindo desmontagem, instalação, alinhamento, regulagem, testes de abertura, fechamento e funcionamento, bem como fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 12.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 64,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA LUBRIFICANTE UNI SPRAY COMPL. COM 200 ML - PARA USO NA LUBRIFICAÇÃO DAS CANETAS DE ALTA E BAIXA ROTAÇÃO.",
+      "quantidade": 13.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 65,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NA PALHETA DO MICROMOTOR - PARA USO NO EQUIPAMENTO MICROMOTOR",
+      "quantidade": 35.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 66,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NA RESISTENCIA COM SUPORTE PLÁSTICO 220V 50/60 HZ DESTILADOR DE ÁGUA - PARA SO NO DESTILADOR",
+      "quantidade": 8.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 67,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição da resistência tubular reta, modelo de referência VT 12, 8,2 x 220 mm, 600 W, 220 V, ou equivalente, para autoclave, incluindo desmontagem, instalação, revisão das conexões elétricas, vedação, testes de aquecimento, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 10.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 68,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição da válvula de água para mesa do equipo da cadeira odontológica, incluindo desmontagem, instalação, vedação, regulagem da vazão, testes de estanqueidade, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 69,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição da válvula de comando para mesa do equipo da cadeira odontológica, incluindo desmontagem, instalação, vedação, regulagem, testes de estanqueidade, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 12.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 70,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NA VÁLVULA DE RETENÇÃO (PN5 HWSC22140A) (R) - PARA USO COMPRESSOR ODONTOLOGICO",
+      "quantidade": 10.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 71,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição da válvula de saída de ar para compressor odontológico, incluindo desmontagem, instalação, vedação, regulagem, testes de estanqueidade, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 12.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 72,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NA VALVULA ESFERA F/F G.1/4- PARA USO NO GERAL EQUIPAMENTOS ODONTOLOGICOS",
+      "quantidade": 12.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 73,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição da válvula solenoide com bobina 220 V, modelo de referência Thermoval 210/70 ou equivalente, para autoclave, incluindo desmontagem, instalação, revisão das conexões elétricas e hidráulicas, vedação, regulagem, testes de estanqueidade, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 10.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 74,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do acoplamento, modelo de referência CZ Basic ou equivalente, para sugador da cadeira odontológica, incluindo desmontagem, instalação, vedação, regulagem, testes de estanqueidade, testes de sucção e funcionamento, bem como fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 75,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do acoplamento montado para micromotor odontológico, incluindo desmontagem, instalação, alinhamento, regulagem, lubrificação quando aplicável, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 76,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO BOTÃO DO REGISTRO - PARA USO NA GUSPIDEIRA (SUCTOR) INCLUI MATERIALE MÃO DE OBRA",
+      "quantidade": 20.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 77,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO CABEÇOTE DO REFLETOR - PARA USO DO REFLETOR DA CADEIRA ODONTOLOGICA INCLUI MATERIAL E MÃO DE OBRA.",
+      "quantidade": 13.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 78,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO CABO DO CABECOTE DO REFLETOR - PARA USO NO REFLETOR DA CADEIRA ODONTOLOGICA. INCLUI MATERIAL.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 79,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO CABO VT 12/21 NOVA FORMA - PARA USO NAS AUTOCLAVES INCLUI MATERIAL.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 80,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO CILINDRO COMP. HEAD PUMP CYLINDER UTILIZADO NO COMPRESSOR DE AR ODONTOLOGICO INCLUI MATERIAL.",
+      "quantidade": 13.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 81,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do circuito carregador para fotopolimerizador odontológico, incluindo desmontagem, instalação, revisão das conexões elétricas e eletrônicas, testes de carregamento, testes de funcionamento e fornecimento da peça, materiais e demais insumos necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 82,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do circuito de display para autoclave, incluindo desmontagem, instalação, revisão das conexões elétricas e eletrônicas, testes de comunicação e funcionamento, bem como fornecimento da peça, materiais e demais insumos necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 13.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 83,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO CIRCUITO ELETRONICO VT - PARA USO NO EQUIPAMENTO AUTOCLAVES. INCLUI MATERIAL.",
+      "quantidade": 12.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 84,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do circuito de potência, modelo de referência Vitale NV Biv ou equivalente, para autoclave, incluindo desmontagem, instalação, revisão das conexões elétricas e eletrônicas, testes de funcionamento e fornecimento da peça, materiais e demais insumos necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 12.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 85,
+      "descricao": "Manutenção preventiva e corretiva com fornecimento e substituição do conector do sugador Venturi para cadeira odontológica, incluindo desmontagem, instalação, vedação, revisão das conexões pneumáticas e hidráulicas, testes de sucção, testes de funcionamento e fornecimento da peça e de todos os materiais necessários, garantindo o perfeito funcionamento do equipamento.",
+      "quantidade": 16.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 86,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO CONECTOR FCL C/CAPACITOR SOLDADO - PARA USO NO EQUIPAMENTO AUTOCLAVES. INCLUI MATERIAL.",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 87,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO CONECTOR RETO 1/4 X TB10# - PARA USO GERAL EM DIVERSOS EQUIPAMENTOS ODONTOLÓGICOS INCLUI MATERIAL.",
+      "quantidade": 20.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 88,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO CONECTOR RETO PARA USO GERAL EM DIVERSOS EQUIPAMENTOS ODONTOLÓGICOS INCLUI MATERIAL.",
+      "quantidade": 25.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 89,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO DRENO AUTOMÁTICO - PARA USO NO COMPRESSOR ODONTOLOGICO",
+      "quantidade": 20.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 90,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO ELEMENTO FILTRANTE PARA USO NO EQUIPAMENTO COMPRESSOR AR ODONTOLOGICO",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 91,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO FILTRO VÁLVULA SECAGEM - PARA USO NO EQUIPAMENTO AUTOCLAVE",
+      "quantidade": 20.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 92,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO FILTRO C/ VÁLVULA PARA USO NO COMPRESSOR DE AR ODONTOLÓGICO",
+      "quantidade": 12.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 93,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO INJETOR MONTADO - PARA USO NOS SUCTORES",
+      "quantidade": 13.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 94,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO KIT CIRCUITO PLACA LED NOVA VITALE BIV - PARA EQUIPAMENTO ODONTOLÓGICO AUTOCLAVE UTILIZADO NOS PROCESSOS DE ESTERILIZAÇÃO.",
+      "quantidade": 10.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 95,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO LED - PARA USO NO EQUIPAMENTO ODONTOLÓGICO FOTOPOLIMERIZADOR",
+      "quantidade": 12.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 96,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO MOTOREDUTOR DA BASE UNIK - PARA USO CADEIRA ODONTOLOGICA",
+      "quantidade": 5.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 97,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO ORING 3,8 DX 1,1 D2 - PARA USO NO MICROMOTOR",
+      "quantidade": 70.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 98,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO PRESSOSTATO (HWSC22140A) (R) - PARA USO COMPRESSOR DE AR ODONTOLOGICO",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 99,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO REGISTRO DE AGUA MONTADO PARA UNIDADE DE ÁGUA, GUSPIDEIRA, SUCTOR DE CADEIRA ODONTOLÓGICA",
+      "quantidade": 15.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 100,
+      "descricao": "MANUNTENÇÃO PREVENTIVA E CORRETIVA NO ROTOR DE REPOSIÇÃO - PARA ALTA ROTAÇÃO, PEÇA DE MAO",
+      "quantidade": 20.0,
+      "unidade": "SERVIÇO",
+      "valor_unit_estimado": 0,
+      "valor_total": 0,
+      "beneficio_me_epp": "Sem benefício",
+      "criterio": "Menor preço"
+    }
+  ],
+  "documentos": [],
+  "historico_do_orgao": {
+    "contratos_do_nicho": [],
+    "aviso": null,
+    "total_contratos_periodo": 78,
+    "fornecedores_frequentes_do_orgao": [
+      [
+        "WV SERVICOS DE CONSTRUCAO CIVIL E CONSULTORIA LTDA",
+        7
+      ],
+      [
+        "W A CONSTRUTORA LTDA",
+        6
+      ],
+      [
+        "AMAZON CONSTRUCOES, SERVICOS DE TERRAPLENAGEM LTDA",
+        5
+      ],
+      [
+        "JC SERVICOS DE ENGENHARIA LTDA",
+        4
+      ],
+      [
+        "L F DA S LIMA LTDA",
+        4
+      ],
+      [
+        "MANUPA COMERCIO EXPORTACAO IMPORTACAO DE EQUIPAMENTOS E VEICULOS ADAPTADOS LTDA",
+        3
+      ],
+      [
+        "E N GONZAGA",
+        3
+      ],
+      [
+        "BEATRIZ DA SILVA DOMINGUES",
+        2
+      ],
+      [
+        "R H M R LOCACOES E SERVICOS AUTOMOTIVOS LTDA",
+        2
+      ],
+      [
+        "SPEEDY COMERCIO DE VEICULOS EIRELI",
+        2
+      ]
+    ],
+    "compras_do_nicho_com_resultados": [
+      {
+        "id": "04477600000104-1-000067/2026",
+        "objeto": "REGISTRO DE PREÇOS PARA FUTURA E EVENTUAL CONTRATAÇÃO, SOB DEMANDA, DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS CONTINUADOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA EM EQUIPAMENTOS HOSPITALARES E  ODONTOLÓGICOS DE INTERESSE DA SECRETARIA MUNICIPAL DE SAÚDE DE NOVA OLINDA DO NORTE/AM, COM FORNECIMENTO DE PEÇAS, CONFORME ESPECIFICAÇÕES, CONDIÇÕES, QUANTIDADES E EXIGÊNCIAS A SEREM ESTABELECIDAS NO TERMO DE REFERÊNCIA.",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-12-16T13:48:15",
+        "resultados": []
+      }
+    ]
+  },
+  "historico_de_orgaos_semelhantes": {
+    "contratacoes_semelhantes": [
+      {
+        "id": "04241980000175-1-000086/2026",
+        "orgao": "MUNICIPIO DE ITACOATIARA",
+        "municipio": "Itacoatiara",
+        "uf": "AM",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "[LICITANET] - Registro De Preços Para Futura E Eventual Contratação De Empresa Especializada Na Manutenção Preventiva E Corretiva De Equipamentos Odontológicos Da Secretaria Municipal De Saúde De Itacoatiara/AM, Com Fornecimento Das Peças Abrangidas Pelas Especificações, Mão De Obra, Materiais, Testes E Logística.",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-12-11T12:55:54",
+        "resultados": []
+      },
+      {
+        "id": "04011805000191-1-000062/2026",
+        "orgao": "MUNICIPIO DE TABATINGA",
+        "municipio": "Tabatinga",
+        "uf": "AM",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA DE EQUIPAMENTOS ODONTOLÓGICOS, COM FORNECIMENTO DE PEÇAS E ACESSÓRIOS SOB DEMANDA, INCLUINDO SERVIÇOS DE INSTALAÇÃO, DESMONTAGEM E REMONTAGEM DE EQUIPAMENTOS, PARA ATENDER ÀS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE DE TABATINGA/AM.",
+        "valor_estimado": 306272.4,
+        "valor_homologado": null,
+        "publicacao": "2026-11-27T17:51:25",
+        "resultados": []
+      },
+      {
+        "id": "04241980000175-1-000131/2025",
+        "orgao": "MUNICIPIO DE ITACOATIARA",
+        "municipio": "Itacoatiara",
+        "uf": "AM",
+        "modalidade": "Dispensa",
+        "objeto": "[LICITANET] - Contratação de Serviços de Manutenção Preventiva, Corretiva e Instalação de Equipamentos Odontológicos, com Fornecimento e Reposição de Peças e Acessórios, em Caráter de Urgência, para atender\nàs necessidades da Secretaria Municipal de Saúde da Prefeitura de Itacoatiara/AM",
+        "valor_estimado": 62725.6,
+        "valor_homologado": 62725.6,
+        "publicacao": "2025-10-29T17:06:05",
+        "resultados": [
+          {
+            "item": "Contratação de serviços de manutenção preventiva e corretiva, com reposição de peças e acessórios, abrangendo todos os equipamentos odontológicos listados, destinados aos 21 consultórios odontológicos do Município de Itacoatiara/AM, em regime de pacote. Equipamentos incluídos: Cadeira odontológica completa, Amalgador, Mocho odontológico,\nCompressor odontológico, Fotopolimerizador, Autoclave, Caneta de alta rotação, Contra-ângulo, Peça reta de mão, Destiladora, Aparelho de RX intraoral, Localizador apical, Micro-motor endodôntico com localizador apical, Negatoscópio, Seladora e Ultrassom odontológico.",
+            "qtd": 40.0,
+            "unit_estimado": 1568.14,
+            "unit_homologado": 1568.14,
+            "total_homologado": 62725.6,
+            "vencedor": "ELIS REGINA BENEZAR SIMPLICIO",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "04011805000191-1-000034/2025",
+        "orgao": "MUNICIPIO DE TABATINGA",
+        "municipio": "Tabatinga",
+        "uf": "AM",
+        "modalidade": "Dispensa",
+        "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM MANUTENÇÃO DE EQUIPAMENTOS ODONTOLÓGICOS – INSTALAÇÃO, DESMONTAGEM E MÃO DE OBRA – HORA TÉCNICA COM FORNECIMENTO DE PEÇAS PARA ATENDER AS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE.",
+        "valor_estimado": 34040.0,
+        "valor_homologado": 34040.0,
+        "publicacao": "2025-06-20T13:45:56",
+        "resultados": [
+          {
+            "item": "Montagem/Instalação de cadeira odontológica",
+            "qtd": 2.0,
+            "unit_estimado": 1260.0,
+            "unit_homologado": 1260.0,
+            "total_homologado": 2520.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Desmontagem de cadeira odontológico",
+            "qtd": 1.0,
+            "unit_estimado": 530.0,
+            "unit_homologado": 530.0,
+            "total_homologado": 530.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Instalação de ultrassom odontológica",
+            "qtd": 4.0,
+            "unit_estimado": 435.0,
+            "unit_homologado": 435.0,
+            "total_homologado": 1740.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Manutenção Corretiva  hora técnica com fornecimento de peça em equipamento odontológico  ",
+            "qtd": 130.0,
+            "unit_estimado": 225.0,
+            "unit_homologado": 225.0,
+            "total_homologado": 29250.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "04241980000175-1-000085/2026",
+        "orgao": "MUNICIPIO DE ITACOATIARA",
+        "municipio": "Itacoatiara",
+        "uf": "AM",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "[LICITANET] - Locação de Equipamentos Laboratoriais com Fornecimento de Insumos E Reagentes, Manutenção Preventiva E Corretiva E Suporte Técnico Para A Secretaria Municipal De Saúde De Itacoatiara/AM.",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-12-11T11:49:40",
+        "resultados": []
+      },
+      {
+        "id": "63678320000115-1-000138/2026",
+        "orgao": "FUNDACAO HOSPITALAR DE HEMATOLOGIA E HEMOTERAPIA DO AMAZONAS",
+        "municipio": "Manaus",
+        "uf": "AM",
+        "modalidade": "Dispensa",
+        "objeto": "SERVIÇO DE ENGENHARIA CLÍNICA-HEMOAM",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-11-30T09:21:18",
+        "resultados": []
+      }
+    ],
+    "desconto_medio_sobre_estimado": 0.0,
+    "desconto_mediano_sobre_estimado": 0.0,
+    "amostras_desconto": 2,
+    "vencedores_mais_frequentes": [
+      [
+        "ORNEY HILARIO",
+        4
+      ],
+      [
+        "ELIS REGINA BENEZAR SIMPLICIO",
+        1
+      ]
+    ],
+    "aviso": "Base local vazia ou pequena: rode `python radar.py historico` para enriquecer."
+  },
+  "empresa": {
+    "nome": "PCM Serviços de Manutenção",
+    "cidade_base": "Manaus/AM",
+    "porte": "confirmar (provável ME/EPP)",
+    "especialidades": [
+      "raio-x",
+      "arco cirúrgico",
+      "mamógrafo",
+      "autoclave"
+    ],
+    "atende_interior": true,
+    "observacoes": "Empresa aberta em 2025. Preencher: certidões em dia, atestados disponíveis, registro em conselho, regime tributário."
+  }
+}
