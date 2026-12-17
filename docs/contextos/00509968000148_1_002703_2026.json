@@ -1,0 +1,1473 @@
+{
+  "licitacao": {
+    "id": "00509968000148-1-002703/2026",
+    "cnpj": "00509968000148",
+    "ano": 2026,
+    "seq": 2703,
+    "uf": "AM",
+    "municipio": "Manaus",
+    "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+    "unidade": "TRIBUNAL REGIONAL DO TRABALHO DA 11A.REGIAO",
+    "esfera": "F",
+    "modalidade": "Pregão - Eletrônico",
+    "objeto": "Contratação de empresa especializada na prestação de serviço de manutenção preventiva trimestral e corretiva, incluindo peças, sob demanda, em equipamentos de inspeção de bagagens por raio-x e pórticos detectores de metais, conforme especificações e condições constantes no edital e seus anexos.",
+    "valor_estimado": 179845.2,
+    "valor_homologado": null,
+    "situacao": "Divulgada no PNCP",
+    "abertura": "2026-12-18T09:00:00",
+    "encerramento": "2027-01-06T10:00:00",
+    "publicacao": "2026-08-19T04:00:14",
+    "link": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=08000205000852026",
+    "pontos": 3,
+    "motivos": "manutencao, raio-x",
+    "visto_em": "2026-12-17T17:03:02",
+    "origem": "aberta"
+  },
+  "itens": [
+    {
+      "numero": 1,
+      "descricao": "Manutenção de Aparelho de Raio - X (exceto os de uso Médico-Hospitalar) MANUTENÇÃO PREVENTIVA E CORRETIVA PARA EQUIPAMENTO DE INSPEÇÃO DE BAGAGENS POR RAIOS-X, MARCA NUCTECH, MODELO 6040BI.\n",
+      "quantidade": 60.0,
+      "unidade": "UNIDADE",
+      "valor_unit_estimado": 1918.82,
+      "valor_total": 115129.2,
+      "beneficio_me_epp": "Não se aplica",
+      "criterio": "Menor preço"
+    },
+    {
+      "numero": 2,
+      "descricao": "Aferição / Controle de Qualidade de Aparelhos Detectores/Emissores - Luz / Calor / Radiação / Som / Vibração MANUTENÇÃO PREVENTIVA E CORRETIVA PARA PÓRTICOS DETECTORES DE METAIS, MARCA DETRONIX.\n",
+      "quantidade": 60.0,
+      "unidade": "UNIDADE",
+      "valor_unit_estimado": 1078.6,
+      "valor_total": 64716.0,
+      "beneficio_me_epp": "Não se aplica",
+      "criterio": "Menor preço"
+    }
+  ],
+  "documentos": [],
+  "historico_do_orgao": {
+    "contratos_do_nicho": [
+      {
+        "objeto": "O objeto do presente contrato consiste na contratação de empresa especializada para prestação de serviços de manutenção corretiva e preventiva, com fornecimento de peças de reposição, para os equipamentos médicos e odontológicos do Núcleo de Saúde e Programas Assistenciais (NSPAS)",
+        "fornecedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+        "valor_global": 40594.65,
+        "assinatura": "2026-03-25",
+        "vigencia_fim": "2028-09-25",
+        "do_nicho": true,
+        "controle": "00509968000148-2-000524/2026"
+      },
+      {
+        "objeto": "Contratação de mão de obra especializada para manutenção de equipamento de Raio X Foro de Canoas.",
+        "fornecedor": "VMI SISTEMAS DE SEGURANÇA LTDA",
+        "valor_global": 6832.44,
+        "assinatura": "2026-04-09",
+        "vigencia_fim": "2026-12-31",
+        "do_nicho": true,
+        "controle": "00509968000148-2-000644/2026"
+      }
+    ],
+    "aviso": null,
+    "total_contratos_periodo": 3000,
+    "fornecedores_frequentes_do_orgao": [
+      [
+        "ZENITE INFORMACAO E CONSULTORIA S/A",
+        43
+      ],
+      [
+        "PIRES DE MIRANDA E CIA LTDA",
+        29
+      ],
+      [
+        "INSTITUTO NEGOCIOS PUBLICOS DO BRASIL - ESTUDOS E PESQUISAS NA ADMNIISTRACAO PUB",
+        24
+      ],
+      [
+        "MUNICIPIO DA ESTANCIA TURISTICA DE OLIMPIA",
+        20
+      ],
+      [
+        "EDITORA REVISTA DOS TRIBUNAIS LTDA",
+        15
+      ],
+      [
+        "P ADDISSON DA S DINIZ",
+        15
+      ],
+      [
+        "XP ON CONSULTORIA LTDA",
+        15
+      ],
+      [
+        "DELL COMPUTADORES DO BRASIL LTDA",
+        14
+      ],
+      [
+        "LEX EDITORA S A",
+        12
+      ],
+      [
+        "OPEN SOLUCOES TRIBUTARIAS LTDA",
+        12
+      ]
+    ],
+    "compras_do_nicho_com_resultados": [
+      {
+        "id": "00509968000148-1-001498/2024",
+        "objeto": "Prestação de serviços de manutenção preventiva e corretiva em aparelho autoclave",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 39600.0,
+        "valor_homologado": 22680.0,
+        "publicacao": "2024-05-29T07:11:26",
+        "resultados": [
+          {
+            "item": "Manutenção em Equipamentos de Consultório Odontológico",
+            "unit_estimado": 3300.0,
+            "unit_homologado": 1890.0,
+            "total_homologado": 22680.0,
+            "vencedor": "MEDIC VITALL COMERCIO E SERVICOS HOSPITALARES LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-003253/2024",
+        "objeto": "Prestação de serviços de manutenção preventiva e corretiva em aparelho autoclave",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 21472.92,
+        "valor_homologado": 19200.0,
+        "publicacao": "2024-10-04T07:02:12",
+        "resultados": [
+          {
+            "item": "Manutenção em Equipamentos de Consultório Odontológico",
+            "unit_estimado": 1789.41,
+            "unit_homologado": 1600.0,
+            "total_homologado": 19200.0,
+            "vencedor": "MEDIC VITALL COMERCIO E SERVICOS HOSPITALARES LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-003267/2024",
+        "objeto": "Contratação de empresa especializada para manutenção corretiva do Scanner de inspeção de raio-x, patrimônio nº 90653, instalado na sede do Tribunal. (EM CASO DE DIVERGÊNCIA ENTRE AS ESPECIFICAÇÕES DO OBJETO DESCRITAS NO SISTEMA ELETRÔNICO E AS CONSTANTES DO TERMO DE REFERÊNCIA, PREVALECERÃO AS DO TERMO DE REFERÊNCIA)  ",
+        "modalidade": "Dispensa",
+        "valor_estimado": 12177.79,
+        "valor_homologado": null,
+        "publicacao": "2024-10-04T15:54:55",
+        "resultados": []
+      },
+      {
+        "id": "00509968000148-1-000316/2025",
+        "objeto": "Contratação de Empresa Especializada para Manutenção de Equipamentos médicos e odontológicos na Coordenadoria de Saúde do TRT 8ª Região.",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 58000.0,
+        "valor_homologado": 29900.0,
+        "publicacao": "2025-02-05T09:06:11",
+        "resultados": [
+          {
+            "item": "Manutenção e reparo em equipamento - uso médico",
+            "unit_estimado": 58000.0,
+            "unit_homologado": 29900.0,
+            "total_homologado": 29900.0,
+            "vencedor": "TC COMERCIO DE SERVICOS E TECNOLOGIA LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-001651/2025",
+        "objeto": "Contratação de pessoa jurídica especializada para a prestação de serviços de manutenção preventiva e corretiva para equipamentos de scanner de bagagem (raio-x), com fornecimento de peças",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 1520648.98,
+        "valor_homologado": 1184829.0,
+        "publicacao": "2025-06-04T09:22:37",
+        "resultados": [
+          {
+            "item": "Manutenção de Aparelho de Raio - X (exceto os de uso Médico-Hospitalar)",
+            "unit_estimado": 1520648.98,
+            "unit_homologado": 1184829.0,
+            "total_homologado": 1184829.0,
+            "vencedor": "TECHSCAN IMPORTADORA E SERVICOS LTDA",
+            "porte": "Demais"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-001005/2025",
+        "objeto": "Serviço de calibração e manutenção de Equipamento microcontrolado de laser terapêutico com caneta, Equipamento de ultrassom terapêutico, Aparelho de estimulação elétrica neuromuscular transcutânea, Aparelho de estimulação elétrica neuromuscular transcutânea, Aparelho de Eletrocardiografia (ECG).",
+        "modalidade": "Dispensa",
+        "valor_estimado": 4800.0,
+        "valor_homologado": 4800.0,
+        "publicacao": "2025-04-11T10:28:31",
+        "resultados": [
+          {
+            "item": "Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos",
+            "unit_estimado": 1300.0,
+            "unit_homologado": 1300.0,
+            "total_homologado": 2600.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos",
+            "unit_estimado": 350.0,
+            "unit_homologado": 350.0,
+            "total_homologado": 700.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos",
+            "unit_estimado": 350.0,
+            "unit_homologado": 350.0,
+            "total_homologado": 700.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos",
+            "unit_estimado": 400.0,
+            "unit_homologado": 400.0,
+            "total_homologado": 800.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-002365/2025",
+        "objeto": "Prestação de serviços de manutenção preventiva e corretiva em equipamentos odontológicos, com fornecimento de peças",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 150408.52,
+        "valor_homologado": 27600.0,
+        "publicacao": "2025-08-01T07:07:32",
+        "resultados": [
+          {
+            "item": "Manutenção em Equipamentos de Consultório Odontológico",
+            "unit_estimado": 12534.04,
+            "unit_homologado": 2300.0,
+            "total_homologado": 27600.0,
+            "vencedor": "ODONTOTEC ASSIS COMERCIO E SERVICOS LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-002367/2025",
+        "objeto": "Contratação de serviço de manutenção preventiva e corretiva para os equipamentos de inspeção de volumes de bagagem de mão com raio-x (scanner) nas dependências do TRT da 1ª Região.",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 219769.2,
+        "valor_homologado": 210627.6,
+        "publicacao": "2025-08-01T07:40:36",
+        "resultados": [
+          {
+            "item": "Manutenção de Aparelho de Raio - X (exceto os de uso Médico-Hospitalar)",
+            "unit_estimado": 32414.4,
+            "unit_homologado": 32414.4,
+            "total_homologado": 129657.6,
+            "vencedor": "TECHSCAN IMPORTADORA E SERVICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Manutenção de Aparelho de Raio - X (exceto os de uso Médico-Hospitalar)",
+            "unit_estimado": 30037.2,
+            "unit_homologado": 26990.0,
+            "total_homologado": 80970.0,
+            "vencedor": "TECHSCAN IMPORTADORA E SERVICOS LTDA",
+            "porte": "Demais"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-000395/2026",
+        "objeto": "O objeto do presente operação consiste na contratação de empresa especializada para prestação de serviços de manutenção corretiva e preventiva, com fornecimento de peças de reposição, para os equipamentos médicos e odontológicos do Núcleo Saúde e Programas Assistenciais (NSPAS), conforme as especificações e condições deste Termo de Referência (TR) e seus anexos, nos termos da Lei nº 14.133/2021. Em caso de divergência entre as especificações do objeto descritas no Sistema de Compras e as constantes do Termo de Referência, prevalecerão as do Termo de Referência.",
+        "modalidade": "Dispensa",
+        "valor_estimado": 44687.31,
+        "valor_homologado": 40594.65,
+        "publicacao": "2026-02-19T15:41:47",
+        "resultados": [
+          {
+            "item": "Manutenção equipamentos hospitalares de terapia Chamada técnica, com conserto, em dias úteis, para os equipamentos médicos do TRT 24.",
+            "unit_estimado": 236.95,
+            "unit_homologado": 190.0,
+            "total_homologado": 4750.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "unit_estimado": 797.99,
+            "unit_homologado": 682.0,
+            "total_homologado": 682.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "unit_estimado": 1216.58,
+            "unit_homologado": 988.0,
+            "total_homologado": 988.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "unit_estimado": 221.13,
+            "unit_homologado": 189.0,
+            "total_homologado": 756.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "unit_estimado": 708.16,
+            "unit_homologado": 600.0,
+            "total_homologado": 600.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "unit_estimado": 1291.95,
+            "unit_homologado": 1100.0,
+            "total_homologado": 2200.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "unit_estimado": 382.25,
+            "unit_homologado": 300.0,
+            "total_homologado": 600.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "unit_estimado": 80.82,
+            "unit_homologado": 80.82,
+            "total_homologado": 323.28,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "unit_estimado": 76.26,
+            "unit_homologado": 76.26,
+            "total_homologado": 152.52,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "unit_estimado": 115.61,
+            "unit_homologado": 95.0,
+            "total_homologado": 190.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Manutenção em equipamentos de consultório odontológico Chamada técnica, com conserto, em dias úteis, para os equipamentos odontológicos do TRT 24.",
+            "unit_estimado": 225.11,
+            "unit_homologado": 190.0,
+            "total_homologado": 4750.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 650.44,
+            "unit_homologado": 650.44,
+            "total_homologado": 650.44,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 2202.87,
+            "unit_homologado": 1800.0,
+            "total_homologado": 1800.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 218.27,
+            "unit_homologado": 180.0,
+            "total_homologado": 180.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 265.95,
+            "unit_homologado": 210.0,
+            "total_homologado": 210.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 750.71,
+            "unit_homologado": 750.71,
+            "total_homologado": 750.71,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 1337.04,
+            "unit_homologado": 1100.0,
+            "total_homologado": 1100.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 466.18,
+            "unit_homologado": 390.0,
+            "total_homologado": 390.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 299.98,
+            "unit_homologado": 240.0,
+            "total_homologado": 240.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 201.32,
+            "unit_homologado": 201.32,
+            "total_homologado": 201.32,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 112.14,
+            "unit_homologado": 112.14,
+            "total_homologado": 112.14,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 238.38,
+            "unit_homologado": 238.38,
+            "total_homologado": 238.38,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 50.91,
+            "unit_homologado": 50.91,
+            "total_homologado": 101.82,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 305.23,
+            "unit_homologado": 305.23,
+            "total_homologado": 305.23,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 168.88,
+            "unit_homologado": 168.88,
+            "total_homologado": 168.88,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 43.34,
+            "unit_homologado": 43.34,
+            "total_homologado": 86.68,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 247.64,
+            "unit_homologado": 247.64,
+            "total_homologado": 247.64,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 161.72,
+            "unit_homologado": 161.72,
+            "total_homologado": 161.72,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 181.72,
+            "unit_homologado": 181.72,
+            "total_homologado": 181.72,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "unit_estimado": 342.44,
+            "unit_homologado": 342.44,
+            "total_homologado": 342.44,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-000657/2026",
+        "objeto": "Contratação de empresa especializada para execução de serviços de manutenção corretiva com emprego de peças e materiais, para um equipamento de scanner para inspeção de bagagem (raio X), bem como portais detectores de metal, localizados nos Fóruns Trabalhistas de Ananindeua e Belém, conforme condições, quantidades e exigências estabelecidas no Termo de Referência, documento nº 3 do Processo nº 1980/2026.",
+        "modalidade": "Dispensa",
+        "valor_estimado": 45000.0,
+        "valor_homologado": 45000.0,
+        "publicacao": "2026-03-13T08:16:43",
+        "resultados": [
+          {
+            "item": "Serviços de Manutenção de Impressoras, Copiadoras, Plotter e Scanners Serviços de Manutenção de Impressoras, Copiadoras, Plotter e Scanners MANUTENCAO CORRETIVA DO SCANNER RAIOS-X DE BAGAGEM MODELO SPECTRUM 5030 S/N° 03810301001, INSTALADO NO\nPREDIO SEDE,COM A INSTALACAO E ATUALIZACAO SOFTWARE, MAO DE OBRA (HORA TECNICA), FONTE CHAVEADA 5A 24VDC E-\n110/220V, MANUTENCAO PREVENTIVA.",
+            "unit_estimado": 5000.0,
+            "unit_homologado": 5000.0,
+            "total_homologado": 5000.0,
+            "vencedor": "DINATECH COMERCIO E SERVICOS LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Serviços de Manutenção de Impressoras, Copiadoras, Plotter e Scanners Serviços de Manutenção de Impressoras, Copiadoras, Plotter e Scanners MANUTENCAO CORRETIVA DO SCANNER RAIOS-X DE BAGAGEM MODELO CX6040BI, INSTALADO NO FORUM TRABALHISTA DE ANANINDEUA, COM A INSTALACAO CPU, MAO DE OBRA (HORA TECNICA), MANUTENCAO PREVENTIVA.",
+            "unit_estimado": 40000.0,
+            "unit_homologado": 40000.0,
+            "total_homologado": 40000.0,
+            "vencedor": "DINATECH COMERCIO E SERVICOS LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-001070/2026",
+        "objeto": "Contratação de serviço objetivando a calibração e manutenção dos equipamentos de tratamentos fisioterapêuticos e médico-hospitalares (eletrocardiógrafos).",
+        "modalidade": "Dispensa",
+        "valor_estimado": 5000.0,
+        "valor_homologado": 5000.0,
+        "publicacao": "2026-04-17T10:10:27",
+        "resultados": [
+          {
+            "item": "Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos",
+            "unit_estimado": 1400.0,
+            "unit_homologado": 1400.0,
+            "total_homologado": 2800.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos",
+            "unit_estimado": 350.0,
+            "unit_homologado": 350.0,
+            "total_homologado": 700.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos",
+            "unit_estimado": 350.0,
+            "unit_homologado": 350.0,
+            "total_homologado": 700.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos",
+            "unit_estimado": 400.0,
+            "unit_homologado": 400.0,
+            "total_homologado": 800.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-002060/2026",
+        "objeto": "Contratação de empresa especializada na prestação de serviços de manutenção preventiva e corretiva dos tipos “ on-site ” e “balcão”, sem reposição de peças em equipamentos odontológicos instalados na Divisão de Saúde (DSAU) do Tribunal Regional do Trabalho/RN. Complexo Jurídico Trabalhista Ministro Francisco Fausto, situado à Av. Cap Mor Gouveia, 3104 - Lagoa Nova, Natal/RN.",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 30060.0,
+        "valor_homologado": 12375.0,
+        "publicacao": "2026-07-02T09:29:34",
+        "resultados": [
+          {
+            "item": "Manutenção em Equipamentos de Consultório Odontológico Manutenção em Equipamentos de Consultório Odontológico",
+            "unit_estimado": 30060.0,
+            "unit_homologado": 12375.0,
+            "total_homologado": 12375.0,
+            "vencedor": "TECNARQ SERVICOS LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-002370/2026",
+        "objeto": "Contratação de empresa especializada para prestação de serviços continuados sem mão de obra exclusiva  de manutenção preventiva e corretiva e assistência técnica dos equipamentos de scanner por raio X para inspeção de volumes e bagagens, com fornecimento de peças, componentes e acessórios sob demanda.",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 285447.4,
+        "valor_homologado": null,
+        "publicacao": "2026-07-27T04:00:27",
+        "resultados": []
+      },
+      {
+        "id": "00509968000148-1-002703/2026",
+        "objeto": "Contratação de empresa especializada na prestação de serviço de manutenção preventiva trimestral e corretiva, incluindo peças, sob demanda, em equipamentos de inspeção de bagagens por raio-x e pórticos detectores de metais, conforme especificações e condições constantes no edital e seus anexos.",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 179845.2,
+        "valor_homologado": null,
+        "publicacao": "2026-08-19T04:00:14",
+        "resultados": []
+      },
+      {
+        "id": "00509968000148-1-002826/2026",
+        "objeto": "Aquisição de Scanners (varredores) de Bagagem por Raios X (ITEM I) e Aquisição de Portais Detectores de Metal (ITEM II), mediante o Sistema de Registro de Preços, com respectivas instalações, configurações, treinamento de usuários e assistência técnica, nos termos e condições estabelecidas no Edital e seus anexos.",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-08-27T04:03:35",
+        "resultados": []
+      },
+      {
+        "id": "00509968000148-1-004229/2026",
+        "objeto": "Pregão para contratação de serviços continuados de manutenção preventiva, semestral, e corretiva, com fornecimento de peças, componentes e outros materiais, sob demanda, em equipamento de Scanner (Raio-X), marca NUCTECH, modelo CX5030T, conforme condições e exigências estabelecidas neste instrumento e seus anexos.",
+        "modalidade": "Pregão - Eletrônico",
+        "valor_estimado": 145454.4,
+        "valor_homologado": null,
+        "publicacao": "2026-12-01T04:00:25",
+        "resultados": []
+      }
+    ]
+  },
+  "historico_de_orgaos_semelhantes": {
+    "contratacoes_semelhantes": [
+      {
+        "id": "00509968000148-1-004229/2026",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "Curitiba",
+        "uf": "PR",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "Pregão para contratação de serviços continuados de manutenção preventiva, semestral, e corretiva, com fornecimento de peças, componentes e outros materiais, sob demanda, em equipamento de Scanner (Raio-X), marca NUCTECH, modelo CX5030T, conforme condições e exigências estabelecidas neste instrumento e seus anexos.",
+        "valor_estimado": 145454.4,
+        "valor_homologado": null,
+        "publicacao": "2026-12-01T04:00:25",
+        "resultados": []
+      },
+      {
+        "id": "00509968000148-1-002367/2025",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "Rio de Janeiro",
+        "uf": "RJ",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "Contratação de serviço de manutenção preventiva e corretiva para os equipamentos de inspeção de volumes de bagagem de mão com raio-x (scanner) nas dependências do TRT da 1ª Região.",
+        "valor_estimado": 219769.2,
+        "valor_homologado": 210627.6,
+        "publicacao": "2025-08-01T07:40:36",
+        "resultados": [
+          {
+            "item": "Manutenção de Aparelho de Raio - X (exceto os de uso Médico-Hospitalar)",
+            "qtd": 4.0,
+            "unit_estimado": 32414.4,
+            "unit_homologado": 32414.4,
+            "total_homologado": 129657.6,
+            "vencedor": "TECHSCAN IMPORTADORA E SERVICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Manutenção de Aparelho de Raio - X (exceto os de uso Médico-Hospitalar)",
+            "qtd": 3.0,
+            "unit_estimado": 30037.2,
+            "unit_homologado": 26990.0,
+            "total_homologado": 80970.0,
+            "vencedor": "TECHSCAN IMPORTADORA E SERVICOS LTDA",
+            "porte": "Demais"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-001651/2025",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "São Paulo",
+        "uf": "SP",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "Contratação de pessoa jurídica especializada para a prestação de serviços de manutenção preventiva e corretiva para equipamentos de scanner de bagagem (raio-x), com fornecimento de peças",
+        "valor_estimado": 1520648.98,
+        "valor_homologado": 1184829.0,
+        "publicacao": "2025-06-04T09:22:37",
+        "resultados": [
+          {
+            "item": "Manutenção de Aparelho de Raio - X (exceto os de uso Médico-Hospitalar)",
+            "qtd": 1.0,
+            "unit_estimado": 1520648.98,
+            "unit_homologado": 1184829.0,
+            "total_homologado": 1184829.0,
+            "vencedor": "TECHSCAN IMPORTADORA E SERVICOS LTDA",
+            "porte": "Demais"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-003267/2024",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "Florianópolis",
+        "uf": "SC",
+        "modalidade": "Dispensa",
+        "objeto": "Contratação de empresa especializada para manutenção corretiva do Scanner de inspeção de raio-x, patrimônio nº 90653, instalado na sede do Tribunal. (EM CASO DE DIVERGÊNCIA ENTRE AS ESPECIFICAÇÕES DO OBJETO DESCRITAS NO SISTEMA ELETRÔNICO E AS CONSTANTES DO TERMO DE REFERÊNCIA, PREVALECERÃO AS DO TERMO DE REFERÊNCIA)  ",
+        "valor_estimado": 12177.79,
+        "valor_homologado": null,
+        "publicacao": "2024-10-04T15:54:55",
+        "resultados": []
+      },
+      {
+        "id": "04477600000104-1-000067/2026",
+        "orgao": "MUNICIPIO DE NOVA OLINDA DO NORTE",
+        "municipio": "Nova Olinda do Norte",
+        "uf": "AM",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "REGISTRO DE PREÇOS PARA FUTURA E EVENTUAL CONTRATAÇÃO, SOB DEMANDA, DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS CONTINUADOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA EM EQUIPAMENTOS HOSPITALARES E  ODONTOLÓGICOS DE INTERESSE DA SECRETARIA MUNICIPAL DE SAÚDE DE NOVA OLINDA DO NORTE/AM, COM FORNECIMENTO DE PEÇAS, CONFORME ESPECIFICAÇÕES, CONDIÇÕES, QUANTIDADES E EXIGÊNCIAS A SEREM ESTABELECIDAS NO TERMO DE REFERÊNCIA.",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-12-16T13:48:15",
+        "resultados": []
+      },
+      {
+        "id": "04241980000175-1-000086/2026",
+        "orgao": "MUNICIPIO DE ITACOATIARA",
+        "municipio": "Itacoatiara",
+        "uf": "AM",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "[LICITANET] - Registro De Preços Para Futura E Eventual Contratação De Empresa Especializada Na Manutenção Preventiva E Corretiva De Equipamentos Odontológicos Da Secretaria Municipal De Saúde De Itacoatiara/AM, Com Fornecimento Das Peças Abrangidas Pelas Especificações, Mão De Obra, Materiais, Testes E Logística.",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-12-11T12:55:54",
+        "resultados": []
+      },
+      {
+        "id": "04241980000175-1-000085/2026",
+        "orgao": "MUNICIPIO DE ITACOATIARA",
+        "municipio": "Itacoatiara",
+        "uf": "AM",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "[LICITANET] - Locação de Equipamentos Laboratoriais com Fornecimento de Insumos E Reagentes, Manutenção Preventiva E Corretiva E Suporte Técnico Para A Secretaria Municipal De Saúde De Itacoatiara/AM.",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-12-11T11:49:40",
+        "resultados": []
+      },
+      {
+        "id": "04011805000191-1-000062/2026",
+        "orgao": "MUNICIPIO DE TABATINGA",
+        "municipio": "Tabatinga",
+        "uf": "AM",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA DE EQUIPAMENTOS ODONTOLÓGICOS, COM FORNECIMENTO DE PEÇAS E ACESSÓRIOS SOB DEMANDA, INCLUINDO SERVIÇOS DE INSTALAÇÃO, DESMONTAGEM E REMONTAGEM DE EQUIPAMENTOS, PARA ATENDER ÀS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE DE TABATINGA/AM.",
+        "valor_estimado": 306272.4,
+        "valor_homologado": null,
+        "publicacao": "2026-11-27T17:51:25",
+        "resultados": []
+      },
+      {
+        "id": "00509968000148-1-002370/2026",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "Brasília",
+        "uf": "DF",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "Contratação de empresa especializada para prestação de serviços continuados sem mão de obra exclusiva  de manutenção preventiva e corretiva e assistência técnica dos equipamentos de scanner por raio X para inspeção de volumes e bagagens, com fornecimento de peças, componentes e acessórios sob demanda.",
+        "valor_estimado": 285447.4,
+        "valor_homologado": null,
+        "publicacao": "2026-07-27T04:00:27",
+        "resultados": []
+      },
+      {
+        "id": "00509968000148-1-002060/2026",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "Natal",
+        "uf": "RN",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "Contratação de empresa especializada na prestação de serviços de manutenção preventiva e corretiva dos tipos “ on-site ” e “balcão”, sem reposição de peças em equipamentos odontológicos instalados na Divisão de Saúde (DSAU) do Tribunal Regional do Trabalho/RN. Complexo Jurídico Trabalhista Ministro Francisco Fausto, situado à Av. Cap Mor Gouveia, 3104 - Lagoa Nova, Natal/RN.",
+        "valor_estimado": 30060.0,
+        "valor_homologado": 12375.0,
+        "publicacao": "2026-07-02T09:29:34",
+        "resultados": [
+          {
+            "item": "Manutenção em Equipamentos de Consultório Odontológico Manutenção em Equipamentos de Consultório Odontológico",
+            "qtd": 1.0,
+            "unit_estimado": 30060.0,
+            "unit_homologado": 12375.0,
+            "total_homologado": 12375.0,
+            "vencedor": "TECNARQ SERVICOS LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-001070/2026",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "João Pessoa",
+        "uf": "PB",
+        "modalidade": "Dispensa",
+        "objeto": "Contratação de serviço objetivando a calibração e manutenção dos equipamentos de tratamentos fisioterapêuticos e médico-hospitalares (eletrocardiógrafos).",
+        "valor_estimado": 5000.0,
+        "valor_homologado": 5000.0,
+        "publicacao": "2026-04-17T10:10:27",
+        "resultados": [
+          {
+            "item": "Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos",
+            "qtd": 2.0,
+            "unit_estimado": 1400.0,
+            "unit_homologado": 1400.0,
+            "total_homologado": 2800.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos",
+            "qtd": 2.0,
+            "unit_estimado": 350.0,
+            "unit_homologado": 350.0,
+            "total_homologado": 700.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos",
+            "qtd": 2.0,
+            "unit_estimado": 350.0,
+            "unit_homologado": 350.0,
+            "total_homologado": 700.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos Aferição, calibração e medição de máquinas / instrumentos  /sensores / padrões / equipamentos",
+            "qtd": 2.0,
+            "unit_estimado": 400.0,
+            "unit_homologado": 400.0,
+            "total_homologado": 800.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-000657/2026",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "Belém",
+        "uf": "PA",
+        "modalidade": "Dispensa",
+        "objeto": "Contratação de empresa especializada para execução de serviços de manutenção corretiva com emprego de peças e materiais, para um equipamento de scanner para inspeção de bagagem (raio X), bem como portais detectores de metal, localizados nos Fóruns Trabalhistas de Ananindeua e Belém, conforme condições, quantidades e exigências estabelecidas no Termo de Referência, documento nº 3 do Processo nº 1980/2026.",
+        "valor_estimado": 45000.0,
+        "valor_homologado": 45000.0,
+        "publicacao": "2026-03-13T08:16:43",
+        "resultados": [
+          {
+            "item": "Serviços de Manutenção de Impressoras, Copiadoras, Plotter e Scanners Serviços de Manutenção de Impressoras, Copiadoras, Plotter e Scanners MANUTENCAO CORRETIVA DO SCANNER RAIOS-X DE BAGAGEM MODELO SPECTRUM 5030 S/N° 03810301001, INSTALADO NO\nPREDIO SEDE,COM A INSTALACAO E ATUALIZACAO SOFTWARE, MAO DE OBRA (HORA TECNICA), FONTE CHAVEADA 5A 24VDC E-\n110/220V, MANUTENCAO PREVENTIVA.",
+            "qtd": 1.0,
+            "unit_estimado": 5000.0,
+            "unit_homologado": 5000.0,
+            "total_homologado": 5000.0,
+            "vencedor": "DINATECH COMERCIO E SERVICOS LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Serviços de Manutenção de Impressoras, Copiadoras, Plotter e Scanners Serviços de Manutenção de Impressoras, Copiadoras, Plotter e Scanners MANUTENCAO CORRETIVA DO SCANNER RAIOS-X DE BAGAGEM MODELO CX6040BI, INSTALADO NO FORUM TRABALHISTA DE ANANINDEUA, COM A INSTALACAO CPU, MAO DE OBRA (HORA TECNICA), MANUTENCAO PREVENTIVA.",
+            "qtd": 1.0,
+            "unit_estimado": 40000.0,
+            "unit_homologado": 40000.0,
+            "total_homologado": 40000.0,
+            "vencedor": "DINATECH COMERCIO E SERVICOS LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-000395/2026",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "Campo Grande",
+        "uf": "MS",
+        "modalidade": "Dispensa",
+        "objeto": "O objeto do presente operação consiste na contratação de empresa especializada para prestação de serviços de manutenção corretiva e preventiva, com fornecimento de peças de reposição, para os equipamentos médicos e odontológicos do Núcleo Saúde e Programas Assistenciais (NSPAS), conforme as especificações e condições deste Termo de Referência (TR) e seus anexos, nos termos da Lei nº 14.133/2021. Em caso de divergência entre as especificações do objeto descritas no Sistema de Compras e as constantes do Termo de Referência, prevalecerão as do Termo de Referência.",
+        "valor_estimado": 44687.31,
+        "valor_homologado": 40594.65,
+        "publicacao": "2026-02-19T15:41:47",
+        "resultados": [
+          {
+            "item": "Manutenção equipamentos hospitalares de terapia Chamada técnica, com conserto, em dias úteis, para os equipamentos médicos do TRT 24.",
+            "qtd": 25.0,
+            "unit_estimado": 236.95,
+            "unit_homologado": 190.0,
+            "total_homologado": 4750.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "qtd": 1.0,
+            "unit_estimado": 797.99,
+            "unit_homologado": 682.0,
+            "total_homologado": 682.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "qtd": 1.0,
+            "unit_estimado": 1216.58,
+            "unit_homologado": 988.0,
+            "total_homologado": 988.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "qtd": 4.0,
+            "unit_estimado": 221.13,
+            "unit_homologado": 189.0,
+            "total_homologado": 756.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "qtd": 1.0,
+            "unit_estimado": 708.16,
+            "unit_homologado": 600.0,
+            "total_homologado": 600.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "qtd": 2.0,
+            "unit_estimado": 1291.95,
+            "unit_homologado": 1100.0,
+            "total_homologado": 2200.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "qtd": 2.0,
+            "unit_estimado": 382.25,
+            "unit_homologado": 300.0,
+            "total_homologado": 600.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "qtd": 4.0,
+            "unit_estimado": 80.82,
+            "unit_homologado": 80.82,
+            "total_homologado": 323.28,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "qtd": 2.0,
+            "unit_estimado": 76.26,
+            "unit_homologado": 76.26,
+            "total_homologado": 152.52,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peça Equipamento Médico compatível: compatível c/ aparelho de anestesia, tipo 3: mangueira interna do sistema",
+            "qtd": 2.0,
+            "unit_estimado": 115.61,
+            "unit_homologado": 95.0,
+            "total_homologado": 190.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Manutenção em equipamentos de consultório odontológico Chamada técnica, com conserto, em dias úteis, para os equipamentos odontológicos do TRT 24.",
+            "qtd": 25.0,
+            "unit_estimado": 225.11,
+            "unit_homologado": 190.0,
+            "total_homologado": 4750.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 650.44,
+            "unit_homologado": 650.44,
+            "total_homologado": 650.44,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 2202.87,
+            "unit_homologado": 1800.0,
+            "total_homologado": 1800.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 218.27,
+            "unit_homologado": 180.0,
+            "total_homologado": 180.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 265.95,
+            "unit_homologado": 210.0,
+            "total_homologado": 210.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 750.71,
+            "unit_homologado": 750.71,
+            "total_homologado": 750.71,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 1337.04,
+            "unit_homologado": 1100.0,
+            "total_homologado": 1100.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 466.18,
+            "unit_homologado": 390.0,
+            "total_homologado": 390.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 299.98,
+            "unit_homologado": 240.0,
+            "total_homologado": 240.0,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 201.32,
+            "unit_homologado": 201.32,
+            "total_homologado": 201.32,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 112.14,
+            "unit_homologado": 112.14,
+            "total_homologado": 112.14,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 238.38,
+            "unit_homologado": 238.38,
+            "total_homologado": 238.38,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 2.0,
+            "unit_estimado": 50.91,
+            "unit_homologado": 50.91,
+            "total_homologado": 101.82,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 305.23,
+            "unit_homologado": 305.23,
+            "total_homologado": 305.23,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 168.88,
+            "unit_homologado": 168.88,
+            "total_homologado": 168.88,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 2.0,
+            "unit_estimado": 43.34,
+            "unit_homologado": 43.34,
+            "total_homologado": 86.68,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 247.64,
+            "unit_homologado": 247.64,
+            "total_homologado": 247.64,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 161.72,
+            "unit_homologado": 161.72,
+            "total_homologado": 161.72,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 181.72,
+            "unit_homologado": 181.72,
+            "total_homologado": 181.72,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          },
+          {
+            "item": "Peças - Equipamento Odontológico aplicação: equipo odontológico, material: metal, tipo: terminal duplo borden",
+            "qtd": 1.0,
+            "unit_estimado": 342.44,
+            "unit_homologado": 342.44,
+            "total_homologado": 342.44,
+            "vencedor": "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "04241980000175-1-000131/2025",
+        "orgao": "MUNICIPIO DE ITACOATIARA",
+        "municipio": "Itacoatiara",
+        "uf": "AM",
+        "modalidade": "Dispensa",
+        "objeto": "[LICITANET] - Contratação de Serviços de Manutenção Preventiva, Corretiva e Instalação de Equipamentos Odontológicos, com Fornecimento e Reposição de Peças e Acessórios, em Caráter de Urgência, para atender\nàs necessidades da Secretaria Municipal de Saúde da Prefeitura de Itacoatiara/AM",
+        "valor_estimado": 62725.6,
+        "valor_homologado": 62725.6,
+        "publicacao": "2025-10-29T17:06:05",
+        "resultados": [
+          {
+            "item": "Contratação de serviços de manutenção preventiva e corretiva, com reposição de peças e acessórios, abrangendo todos os equipamentos odontológicos listados, destinados aos 21 consultórios odontológicos do Município de Itacoatiara/AM, em regime de pacote. Equipamentos incluídos: Cadeira odontológica completa, Amalgador, Mocho odontológico,\nCompressor odontológico, Fotopolimerizador, Autoclave, Caneta de alta rotação, Contra-ângulo, Peça reta de mão, Destiladora, Aparelho de RX intraoral, Localizador apical, Micro-motor endodôntico com localizador apical, Negatoscópio, Seladora e Ultrassom odontológico.",
+            "qtd": 40.0,
+            "unit_estimado": 1568.14,
+            "unit_homologado": 1568.14,
+            "total_homologado": 62725.6,
+            "vencedor": "ELIS REGINA BENEZAR SIMPLICIO",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-002365/2025",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "Brasília",
+        "uf": "DF",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "Prestação de serviços de manutenção preventiva e corretiva em equipamentos odontológicos, com fornecimento de peças",
+        "valor_estimado": 150408.52,
+        "valor_homologado": 27600.0,
+        "publicacao": "2025-08-01T07:07:32",
+        "resultados": [
+          {
+            "item": "Manutenção em Equipamentos de Consultório Odontológico",
+            "qtd": 12.0,
+            "unit_estimado": 12534.04,
+            "unit_homologado": 2300.0,
+            "total_homologado": 27600.0,
+            "vencedor": "ODONTOTEC ASSIS COMERCIO E SERVICOS LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "04011805000191-1-000034/2025",
+        "orgao": "MUNICIPIO DE TABATINGA",
+        "municipio": "Tabatinga",
+        "uf": "AM",
+        "modalidade": "Dispensa",
+        "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM MANUTENÇÃO DE EQUIPAMENTOS ODONTOLÓGICOS – INSTALAÇÃO, DESMONTAGEM E MÃO DE OBRA – HORA TÉCNICA COM FORNECIMENTO DE PEÇAS PARA ATENDER AS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE.",
+        "valor_estimado": 34040.0,
+        "valor_homologado": 34040.0,
+        "publicacao": "2025-06-20T13:45:56",
+        "resultados": [
+          {
+            "item": "Montagem/Instalação de cadeira odontológica",
+            "qtd": 2.0,
+            "unit_estimado": 1260.0,
+            "unit_homologado": 1260.0,
+            "total_homologado": 2520.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Desmontagem de cadeira odontológico",
+            "qtd": 1.0,
+            "unit_estimado": 530.0,
+            "unit_homologado": 530.0,
+            "total_homologado": 530.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Instalação de ultrassom odontológica",
+            "qtd": 4.0,
+            "unit_estimado": 435.0,
+            "unit_homologado": 435.0,
+            "total_homologado": 1740.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          },
+          {
+            "item": "Manutenção Corretiva  hora técnica com fornecimento de peça em equipamento odontológico  ",
+            "qtd": 130.0,
+            "unit_estimado": 225.0,
+            "unit_homologado": 225.0,
+            "total_homologado": 29250.0,
+            "vencedor": "ORNEY HILARIO",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-001005/2025",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "João Pessoa",
+        "uf": "PB",
+        "modalidade": "Dispensa",
+        "objeto": "Serviço de calibração e manutenção de Equipamento microcontrolado de laser terapêutico com caneta, Equipamento de ultrassom terapêutico, Aparelho de estimulação elétrica neuromuscular transcutânea, Aparelho de estimulação elétrica neuromuscular transcutânea, Aparelho de Eletrocardiografia (ECG).",
+        "valor_estimado": 4800.0,
+        "valor_homologado": 4800.0,
+        "publicacao": "2025-04-11T10:28:31",
+        "resultados": [
+          {
+            "item": "Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos",
+            "qtd": 2.0,
+            "unit_estimado": 1300.0,
+            "unit_homologado": 1300.0,
+            "total_homologado": 2600.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos",
+            "qtd": 2.0,
+            "unit_estimado": 350.0,
+            "unit_homologado": 350.0,
+            "total_homologado": 700.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos",
+            "qtd": 2.0,
+            "unit_estimado": 350.0,
+            "unit_homologado": 350.0,
+            "total_homologado": 700.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          },
+          {
+            "item": "Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos Aferição, Calibração e Medição de Máquinas / Instrumentos  /Sensores / Padrões / Equipamentos",
+            "qtd": 2.0,
+            "unit_estimado": 400.0,
+            "unit_homologado": 400.0,
+            "total_homologado": 800.0,
+            "vencedor": "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+            "porte": "Demais"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-000316/2025",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "Belém",
+        "uf": "PA",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "Contratação de Empresa Especializada para Manutenção de Equipamentos médicos e odontológicos na Coordenadoria de Saúde do TRT 8ª Região.",
+        "valor_estimado": 58000.0,
+        "valor_homologado": 29900.0,
+        "publicacao": "2025-02-05T09:06:11",
+        "resultados": [
+          {
+            "item": "Manutenção e reparo em equipamento - uso médico",
+            "qtd": 1.0,
+            "unit_estimado": 58000.0,
+            "unit_homologado": 29900.0,
+            "total_homologado": 29900.0,
+            "vencedor": "TC COMERCIO DE SERVICOS E TECNOLOGIA LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-003253/2024",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "Brasília",
+        "uf": "DF",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "Prestação de serviços de manutenção preventiva e corretiva em aparelho autoclave",
+        "valor_estimado": 21472.92,
+        "valor_homologado": 19200.0,
+        "publicacao": "2024-10-04T07:02:12",
+        "resultados": [
+          {
+            "item": "Manutenção em Equipamentos de Consultório Odontológico",
+            "qtd": 12.0,
+            "unit_estimado": 1789.41,
+            "unit_homologado": 1600.0,
+            "total_homologado": 19200.0,
+            "vencedor": "MEDIC VITALL COMERCIO E SERVICOS HOSPITALARES LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "00509968000148-1-001498/2024",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "Brasília",
+        "uf": "DF",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "Prestação de serviços de manutenção preventiva e corretiva em aparelho autoclave",
+        "valor_estimado": 39600.0,
+        "valor_homologado": 22680.0,
+        "publicacao": "2024-05-29T07:11:26",
+        "resultados": [
+          {
+            "item": "Manutenção em Equipamentos de Consultório Odontológico",
+            "qtd": 12.0,
+            "unit_estimado": 3300.0,
+            "unit_homologado": 1890.0,
+            "total_homologado": 22680.0,
+            "vencedor": "MEDIC VITALL COMERCIO E SERVICOS HOSPITALARES LTDA",
+            "porte": "ME"
+          }
+        ]
+      },
+      {
+        "id": "63678320000115-1-000138/2026",
+        "orgao": "FUNDACAO HOSPITALAR DE HEMATOLOGIA E HEMOTERAPIA DO AMAZONAS",
+        "municipio": "Manaus",
+        "uf": "AM",
+        "modalidade": "Dispensa",
+        "objeto": "SERVIÇO DE ENGENHARIA CLÍNICA-HEMOAM",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-11-30T09:21:18",
+        "resultados": []
+      },
+      {
+        "id": "00509968000148-1-002826/2026",
+        "orgao": "TRIBUNAL SUPERIOR DO TRABALHO",
+        "municipio": "Fortaleza",
+        "uf": "CE",
+        "modalidade": "Pregão - Eletrônico",
+        "objeto": "Aquisição de Scanners (varredores) de Bagagem por Raios X (ITEM I) e Aquisição de Portais Detectores de Metal (ITEM II), mediante o Sistema de Registro de Preços, com respectivas instalações, configurações, treinamento de usuários e assistência técnica, nos termos e condições estabelecidas no Edital e seus anexos.",
+        "valor_estimado": 0.0,
+        "valor_homologado": null,
+        "publicacao": "2026-08-27T04:03:35",
+        "resultados": []
+      }
+    ],
+    "desconto_medio_sobre_estimado": 0.214,
+    "desconto_mediano_sobre_estimado": 0.092,
+    "amostras_desconto": 13,
+    "vencedores_mais_frequentes": [
+      [
+        "C O M TECNOLOGIA HOSPITALAR E ODONTOLOGICA LTDA",
+        30
+      ],
+      [
+        "HBL - VENDAS E SERVICOS DE ARTIGOS MEDICOS E ORTOPEDICOS LTDA",
+        8
+      ],
+      [
+        "ORNEY HILARIO",
+        4
+      ],
+      [
+        "TECHSCAN IMPORTADORA E SERVICOS LTDA",
+        3
+      ],
+      [
+        "DINATECH COMERCIO E SERVICOS LTDA",
+        2
+      ],
+      [
+        "MEDIC VITALL COMERCIO E SERVICOS HOSPITALARES LTDA",
+        2
+      ],
+      [
+        "TECNARQ SERVICOS LTDA",
+        1
+      ],
+      [
+        "ELIS REGINA BENEZAR SIMPLICIO",
+        1
+      ],
+      [
+        "ODONTOTEC ASSIS COMERCIO E SERVICOS LTDA",
+        1
+      ],
+      [
+        "TC COMERCIO DE SERVICOS E TECNOLOGIA LTDA",
+        1
+      ]
+    ],
+    "aviso": null
+  },
+  "empresa": {
+    "nome": "PCM Serviços de Manutenção",
+    "cidade_base": "Manaus/AM",
+    "porte": "confirmar (provável ME/EPP)",
+    "especialidades": [
+      "raio-x",
+      "arco cirúrgico",
+      "mamógrafo",
+      "autoclave"
+    ],
+    "atende_interior": true,
+    "observacoes": "Empresa aberta em 2025. Preencher: certidões em dia, atestados disponíveis, registro em conselho, regime tributário."
+  }
+}
