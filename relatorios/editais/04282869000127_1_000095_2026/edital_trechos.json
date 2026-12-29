@@ -1,0 +1,44 @@
+{
+ "arquivos": [
+  {
+   "arquivo": "15_-_DL90015.2026_EDITAL_E_ANEXOS.pdf.pdf.pdf",
+   "paginas": 46,
+   "paginas_com_texto": 0
+  },
+  {
+   "arquivo": "15_-_DL90015.2026_TERMO_DE_REFERENCIA.pdf.pdf.pdf",
+   "paginas": 19,
+   "paginas_com_texto": 0
+  }
+ ],
+ "temas": {},
+ "titulos": {
+  "sessao": "Sessão e plataforma",
+  "modo_disputa": "Modo de disputa",
+  "prazo_atendimento": "Prazo de atendimento",
+  "visita": "Visita técnica",
+  "atestado": "Atestados de capacidade técnica",
+  "conselho": "Registro em conselho e responsável técnico",
+  "pecas": "Peças",
+  "deslocamento": "Deslocamento e despesas",
+  "pagamento": "Pagamento",
+  "multa": "Multas",
+  "garantia": "Garantias",
+  "financeiro": "Qualificação econômico-financeira",
+  "me_epp": "ME/EPP",
+  "vigencia": "Vigência e reajuste",
+  "relatorio": "Relatórios e ordem de serviço"
+ },
+ "documentos": [
+  {
+   "titulo": "15_-_DL90015.2026_EDITAL_E_ANEXOS.pdf.pdf",
+   "arquivo": "15_-_DL90015.2026_EDITAL_E_ANEXOS.pdf.pdf.pdf",
+   "url": "https://pncp.gov.br/pncp-api/v1/orgaos/04282869000127/compras/2026/95/arquivos/1"
+  },
+  {
+   "titulo": "15_-_DL90015.2026_TERMO_DE_REFERENCIA.pdf.pdf",
+   "arquivo": "15_-_DL90015.2026_TERMO_DE_REFERENCIA.pdf.pdf.pdf",
+   "url": "https://pncp.gov.br/pncp-api/v1/orgaos/04282869000127/compras/2026/95/arquivos/2"
+  }
+ ]
+}
